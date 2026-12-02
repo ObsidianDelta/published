@@ -38,6 +38,22 @@ const otherPosts = listedPosts.filter((p) => !seriesPostSlugs.has(p.slug));
 
   <section><div class="shell narrow">
 
+    {/* Newest writing first, so the latest post leads the index. */}
+    {otherPosts.length > 0 && (
+      <ul class="posts">
+        {otherPosts.map((p) => (
+          <li>
+            <p class="meta">
+              {p.date && <time datetime={new Date(p.date).toISOString()}>{formatDate(p.date)}</time>}
+              {p.draft && <span class="tag">Draft</span>}
+            </p>
+            <a href={`/blog/${p.slug}/`}>{p.title}</a>
+            {p.description && <p class="desc">{p.description}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+
     {seriesGroups.map((group) => (
       <div class="series-group">
         <p class="series-group__label">Series</p>
@@ -59,21 +75,6 @@ const otherPosts = listedPosts.filter((p) => !seriesPostSlugs.has(p.slug));
         </ol>
       </div>
     ))}
-
-    {otherPosts.length > 0 && (
-      <ul class="posts">
-        {otherPosts.map((p) => (
-          <li>
-            <p class="meta">
-              {p.date && <time datetime={new Date(p.date).toISOString()}>{formatDate(p.date)}</time>}
-              {p.draft && <span class="tag">Draft</span>}
-            </p>
-            <a href={`/blog/${p.slug}/`}>{p.title}</a>
-            {p.description && <p class="desc">{p.description}</p>}
-          </li>
-        ))}
-      </ul>
-    )}
 
     {seriesGroups.length === 0 && otherPosts.length === 0 && (
       <p class="empty">Nothing published yet.</p>

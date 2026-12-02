@@ -108,6 +108,26 @@
   .hero__line strong { color: var(--gold-soft); font-weight: 500; }
   .hero__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 36px; }
 
+  /* FEATURE — the top, latest feature banner (2026-12-02) */
+  .feature { border-top: 1px solid var(--steel); }
+  .feature__card {
+    display: block;
+    text-decoration: none;
+    position: relative;
+    padding: clamp(48px, 8vw, 104px) 0;
+    background: radial-gradient(ellipse 62% 76% at 28% 42%, rgba(201,164,90,.12), transparent 72%);
+    transition: background .3s;
+  }
+  .feature__card:hover { background: radial-gradient(ellipse 66% 82% at 28% 42%, rgba(201,164,90,.18), transparent 72%); }
+  .feature__inner { max-width: 760px; }
+  .feature__eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+  .feature__eyebrow span + span { color: var(--ash); }
+  .feature__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(46px, 8.4vw, 96px); line-height: .96; letter-spacing: -.035em; color: var(--white); margin-bottom: 12px; text-wrap: balance; }
+  .feature__sub { font-family: var(--font-display); font-weight: 400; font-size: clamp(18px, 2.6vw, 27px); line-height: 1.3; color: var(--gold-soft); margin-bottom: 26px; }
+  .feature__text { color: var(--bone); font-size: 17px; line-height: 1.7; max-width: 620px; margin-bottom: 30px; }
+  .feature__go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 13px 24px; transition: color .2s, background .2s; }
+  .feature__card:hover .feature__go { background: var(--gold); color: var(--black); }
+
   /* LATEST */
   .latest__list li { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--steel); }
   .latest__list li:last-child { border-bottom: 1px solid var(--steel); }
@@ -278,11 +298,25 @@
   <p class="hero__links go"><a href="#opening-up">What we gave &darr;</a> <a href="#latest">What's new &darr;</a></p>
 </section>
 
+<!-- FEATURE (2026-12-02): Congratulations. — the top, latest feature -->
+<section class="feature" aria-labelledby="feature-h">
+  <a class="feature__card" href="/blog/congratulations/">
+    <div class="shell"><div class="feature__inner">
+      <p class="feature__eyebrow"><span>Latest</span><span>December 2, 2026</span></p>
+      <h2 class="feature__title" id="feature-h">Congratulations.</h2>
+      <p class="feature__sub">Re. Interface I.J</p>
+      <p class="feature__text">Obsidian Delta has been granted Cloudflare credits, in part because of the DAX Education Initiative, now MetaDAX under the Foundation. A note on one click, a night shift, and what comes next.</p>
+      <span class="feature__go">Read the post &rarr;</span>
+    </div></div>
+  </a>
+</section>
+
 <!-- LATEST (2026-11-04): newest first -->
 <section class="sec" id="latest" aria-labelledby="latest-h"><div class="shell">
   <p class="kicker">Latest</p>
   <h2 class="h2" id="latest-h">What's new</h2>
   <ol class="latest__list">
+    <li><span class="latest__date">Dec 2, 2026</span><p class="latest__text">On the blog: <a href="/blog/congratulations/">Congratulations. — Re. Interface I.J</a>. Obsidian Delta has been granted Cloudflare credits.</p></li>
     <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Obsidian Delta is the DAX Foundation's first sponsor. <a href="#opening-up">What we gave</a>.</p></li>
     <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">The DAX Foundation opens two labs and an open call to universities. <a href="#with-dax">The opening</a>.</p></li>
     <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Meta DAX opens to the world: anyone can build a course. <a href="https://daxfoundation.org/metadax/">Meta DAX</a>.</p></li>
