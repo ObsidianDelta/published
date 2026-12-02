@@ -26,12 +26,15 @@
 //
 // DELIBERATELY NOT LISTED: /quote-contemplator/ (2026-11-05). It builds and serves, it
 // carries noindex, and it is linked from nowhere -- a review page for Jason. Do not add it.
+//
+// 2026-12-02: /telemetry/ added. It is a public, indexable index page (Jason's
+// media pipeline, no noindex) and belongs in the sitemap like /blog/.
 
 import { listedPosts } from './_posts.js';
 
 const SITE = 'https://jeyanandan.com';
 
-const STATIC_ROUTES = ['/', '/blog/'];
+const STATIC_ROUTES = ['/', '/blog/', '/telemetry/'];
 
 const day = (value) => {
   const d = new Date(value);
