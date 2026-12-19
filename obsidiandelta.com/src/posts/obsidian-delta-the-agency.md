@@ -1,0 +1,50 @@
+---
+title: "Obsidian Delta is open for business. Worldwide."
+subtitle: "The agency, the partner program, and the record behind both."
+description: "Obsidian Delta opens its agency and a global partner program. Pricing is public, partners can register from any country, and the work that got us here is on the record."
+date: 2026-12-18
+draft: false
+---
+Obsidian Delta is open for business. The pricing is public, the partner program takes registrations from any country, and the platform the work runs on is live today. This post says plainly what we do, what we charge, and why we think we have earned the right to ask.
+
+## What we are
+
+Obsidian Delta is a premier, premium web agency. We design one platform — a fast bilingual site, direct ordering with no marketplace commission, point-of-sale integration, in-store screens, a multilingual phone liaison and tools that AI assistants can call directly — and we run it as a single backend. You hire us directly, or you get the same platform from a certified partner in your own market for much less.
+
+Two pages carry the detail, and both are open now:
+
+- **[Pricing](/pricing/)** — the full price book in Canadian dollars, with global pricing bands so the price matches where a business actually operates.
+- **[Partners](/partners/)** — the partner program. Registration is free, from any country. Come build with us.
+
+## Why trust us
+
+Credentials matter, so here is our record. No promises, just the work, all of it already public.
+
+**Obsidian Delta, since 2017.** This is not a first attempt. We have shipped systems that businesses depend on for the better part of a decade.
+
+**Telephony at scale.** Our roots are in the phone. Delta Suite is our enterprise telephony platform for taxi dispatch, handling thousands of simultaneous calls. Delta Suite 2.0 added voice automation in 2022, built with Microsoft Research on 3CX; the company reports it cut the need for live call takers by up to 60%. That is the foundation under Phase 1 of the agency roadmap, the phone liaison: we have done telephony at scale, under load, for real operators, and we are bringing that to every business we build for.
+
+**Published, in public, on the record.** Obsidian Delta is the first sponsor of the DAX Foundation. MetaDAX publishes open learning recipes with five live showcases. [formaddie.com](https://formaddie.com) released on 21 September 2026. Cloudflare granted us startup credits in December 2026. Our site and our work are published in the open and versioned on GitHub, so what we say and what we ship are the same thing, line by line.
+
+**Who leads it.** Jason Jeyanandan leads Obsidian Delta — [LinkedIn](https://linkedin.com/in/jasonjeyanandan), [jeyanandan.com](https://jeyanandan.com). His line, and ours: *If you're not failing at something, you are not succeeding.*
+
+## What we are shipping first
+
+The platform is live. The roadmap after it is honest about sequence, not availability.
+
+- **Phase 0, now.** A fast bilingual site, direct ordering, clean listings everywhere customers search, and tools AI assistants can call.
+- **Phase 1.** The phone liaison: every call answered first, routed to the right department, and to a person when it matters. This is the telephony work, brought forward.
+- **Phase 2.** The store that knows you: opt-in in-store personalization on the screen network.
+- **Phase 3.** Network effects: loyalty and shared, consented customer identity across every client store.
+
+Each phase plugs into the same backend, so the value compounds instead of starting over.
+
+## Keeping it honest
+
+Our whole thing is trust. If a business needs something we don't do — a delivery marketplace for reach, a payments processor, bookkeeping, accessibility audits — we say so and we point to who does it well. The pricing page lists them, with no paid placements. We would rather be the honest source than the only answer.
+
+Here we are. This is what we're going with first. Come join the fun.
+
+**JR**
+
+*△→*

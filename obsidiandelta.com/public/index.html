@@ -25,8 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  /* 2026-11-04 revision ("opening up Obsidian Delta"): black ground, one gold
-     accent (#c9a45a, the DAX opening cards), orange kept only in the logo. */
+  /* 2026-12-18 (agency): accent reverted to brand orange (#E89339), red (#C73E2D)
+     the secondary. Jason: "NOT gold." --gold stays as an alias of --orange so every
+     rule on this page follows the revert without touching each one. */
   :root {
     --black: #000000;
     --ink: #0c0b09;
@@ -36,8 +37,10 @@
     --ash: #8d887d;
     --bone: #E5E5E5;
     --white: #FAFAFA;
-    --gold: #c9a45a;
-    --gold-soft: #f1d9a0;
+    --orange: #E89339;
+    --red: #C73E2D;
+    --gold: var(--orange);
+    --gold-soft: #f6b36a;
     --font-display: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -127,6 +130,11 @@
   .feature__text { color: var(--bone); font-size: 17px; line-height: 1.7; max-width: 620px; margin-bottom: 30px; }
   .feature__go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 13px 24px; transition: color .2s, background .2s; }
   .feature__card:hover .feature__go { background: var(--gold); color: var(--black); }
+  /* Open-for-business banner: same look, two CTAs, static gold glow. */
+  .feature--open { background: radial-gradient(ellipse 62% 76% at 28% 42%, rgba(201,164,90,.12), transparent 72%); padding: clamp(48px, 8vw, 104px) 0; }
+  .feature--open .feature__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .feature--open .feature__go { text-decoration: none; transition: color .2s, background .2s; }
+  .feature--open .feature__go:hover { background: var(--gold); color: var(--black); }
 
   /* LATEST */
   .latest__list li { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--steel); }
@@ -278,6 +286,8 @@
 <header class="strip"><div class="shell">
   <a class="brand" href="/"><img src="/logo-flat.png" alt="" width="28" height="28" /><span>Obsidian Delta</span></a>
   <nav class="nav" aria-label="Site">
+    <a href="/pricing/">pricing</a>
+    <a href="/partners/">partners</a>
     <a href="/blog/">blog</a>
     <a href="/opportunities/">opportunities</a>
     <a href="/blog/cognitive-companion/">the cognitive companion</a>
@@ -298,6 +308,17 @@
   <p class="hero__links go"><a href="#opening-up">What we gave &darr;</a> <a href="#latest">What's new &darr;</a></p>
 </section>
 
+<!-- OPEN FOR BUSINESS (2026-12-18): the top banner, directly under the hero -->
+<section class="feature feature--open" aria-labelledby="open-h">
+  <div class="shell"><div class="feature__inner">
+    <p class="feature__eyebrow"><span>Now open</span><span>December 18, 2026</span></p>
+    <h2 class="feature__title" id="open-h">Open for business. Worldwide.</h2>
+    <p class="feature__sub">Agency pricing and the global partner program are live.</p>
+    <p class="feature__text">Obsidian Delta is a premier, premium web agency, open today. Hire us directly, or get the same platform from a certified partner in your own market. Pricing is public and partners can register from any country.</p>
+    <p class="feature__ctas"><a class="feature__go" href="/pricing/">See the pricing &rarr;</a> <a class="feature__go" href="/partners/">Become a partner &rarr;</a></p>
+  </div></div>
+</section>
+
 <!-- FEATURE (2026-12-02): Congratulations. — the top, latest feature -->
 <section class="feature" aria-labelledby="feature-h">
   <a class="feature__card" href="/blog/congratulations/">
@@ -316,6 +337,7 @@
   <p class="kicker">Latest</p>
   <h2 class="h2" id="latest-h">What's new</h2>
   <ol class="latest__list">
+    <li><span class="latest__date">Dec 18, 2026</span><p class="latest__text">Open for business, worldwide: <a href="/pricing/">agency pricing</a> and the <a href="/partners/">global partner program</a> are live. <a href="/blog/obsidian-delta-the-agency/">Read the announcement</a>.</p></li>
     <li><span class="latest__date">Dec 2, 2026</span><p class="latest__text">On the blog: <a href="/blog/congratulations/">Congratulations. — Re. Interface I.J</a>. Obsidian Delta has been granted Cloudflare credits.</p></li>
     <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Obsidian Delta is the DAX Foundation's first sponsor. <a href="#opening-up">What we gave</a>.</p></li>
     <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">The DAX Foundation opens two labs and an open call to universities. <a href="#with-dax">The opening</a>.</p></li>
@@ -482,6 +504,8 @@
     <span>obsidian delta · since 2017</span>
   </div>
   <span class="footer__right">
+    <a href="/pricing/">pricing</a>
+    <a href="/partners/">partners</a>
     <a href="/blog/">blog</a>
     <a href="/opportunities/">opportunities</a>
     <a href="https://daxfoundation.org/">DAX Foundation</a>

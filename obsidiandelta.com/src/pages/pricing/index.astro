@@ -1,0 +1,489 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// /pricing/ -- the Obsidian Delta price book, v1 (18 Dec 2026).
+//
+// Source of truth for every figure on this page: state/cro/PRICE-BOOK-v1-20261218.md.
+// Reference design and copy: state/staging/lab-demos/index.html. Do not invent prices;
+// if a number changes it changes in the price book first, then here.
+//
+// Jason, 18 Dec 2026: Obsidian Delta is the premier, premium web agency. Local partners
+// deliver, support and maintain the work; partners are the medium-term target customer.
+//
+// Showcase rule: client names stay OFF the public site until each business consents.
+// The demos are described only as EMBER (a restaurant), SCRY (an electronics showroom
+// TV wall), TRIAD (a three-store retailer). No links to the private demos.
+//
+// WebMCP tools are registered at the bottom of this page: get_price_book and
+// get_pricing_band(country). document.modelContext first, navigator.modelContext as a
+// fallback, both feature-detected so the page never errors where neither exists.
+
+// CAD list prices. Partners quote in their local currency.
+const DIRECT = [
+  {
+    name: 'Presence',
+    who: 'Direct',
+    build: 9500,
+    monthly: 390,
+    includes: [
+      'Bilingual site, designed by the core team',
+      'Listings cleaned up everywhere customers search',
+      'WebMCP tools for AI assistants',
+      'Hosting, security and care',
+    ],
+  },
+  {
+    name: 'Signature',
+    who: 'Direct · most chosen',
+    top: true,
+    build: 15000,
+    monthly: 900,
+    includes: [
+      'Everything in Presence',
+      'Direct ordering or booking, with no marketplace commission',
+      'Point-of-sale integration',
+      'Phone liaison for one location',
+      'Loyalty',
+    ],
+  },
+  {
+    name: 'Flagship',
+    who: 'Direct',
+    build: 45000,
+    buildFrom: true,
+    monthly: 2500,
+    monthlyFrom: true,
+    includes: [
+      'Several locations, one backend',
+      'In-store screen network',
+      'Opt-in personalization',
+      'Custom integrations and priority roadmap',
+    ],
+  },
+];
+
+const PARTNER = [
+  {
+    name: 'Partner Presence',
+    who: 'Certified Partner',
+    build: 2500,
+    buildFrom: true,
+    monthly: 149,
+    monthlyFrom: true,
+    includes: ['Same platform and templates', 'Built and supported by a local partner', 'Upgrade to Direct any time'],
+  },
+  {
+    name: 'Partner Commerce',
+    who: 'Certified Partner',
+    build: 4900,
+    buildFrom: true,
+    monthly: 249,
+    monthlyFrom: true,
+    includes: ['Partner Presence, plus ordering or booking', 'Partner handles tier 2 and tier 3 support', 'Phone liaison available as an add-on'],
+  },
+];
+
+const ADDONS = [
+  ['Phone liaison: every call answered, routed to the right department and to a person when needed', '$290 a month per location, plus calls at cost'],
+  ['Screen network, per in-store screen', '$49 a month'],
+  ['Each additional language', '$750 one-time'],
+  ['Course build: a finished course from your material, on our learning platform', 'From $2,500 per course'],
+  ["Tutor's Desk: weekly parent-ready reports in the tutor's voice", '$29 a month per tutor'],
+];
+
+const BANDS = [
+  ['100%', 'Band 1', 'high-income countries'],
+  ['70%', 'Band 2', 'upper-middle-income'],
+  ['45%', 'Band 3', 'lower-middle and low-income'],
+];
+
+const MARKET = [
+  ['Basic professional site', '$1.5K–5K', 'Ambrite 2026 pricing guide'],
+  ['Agency small-business site', '$3K–20K', 'LocalFrame 2026'],
+  ['NB agency average project', '$10K–49K', 'Clutch New Brunswick listings'],
+  ['Delivery-app commission', '20–30%', 'DoorDash CA Basic 20% (CBC) — vs. direct card fees of 2.9% + $0.30'],
+];
+
+// Category comparison. Columns are CATEGORIES, never brand names. Sources and the
+// brand-level evidence behind each band live in state/cro/competitive/.
+const CATS = [
+  { key: 'atl', label: 'Atlantic Canada agencies' },
+  { key: 'prem', label: 'Canadian premium agencies' },
+  { key: 'rest', label: 'Restaurant platforms' },
+  { key: 'phone', label: 'AI phone vendors' },
+  { key: 'sign', label: 'Signage SaaS' },
+];
+// Capability rows. OD cell: 'live' (shown ✓), or 'demo' / 'Phase N'. Category cells
+// are '✓' (does it), '—' (does not), or 'part' (partial / add-on).
+const CAPS = [
+  ['Bilingual site',                  'live',    { atl:'part', prem:'✓',   rest:'part', phone:'—',   sign:'—' }],
+  ['Direct ordering, no commission',  'live',    { atl:'—',    prem:'—',   rest:'part', phone:'part',sign:'—' }],
+  ['POS integration',                 'demo',    { atl:'—',    prem:'—',   rest:'✓',    phone:'✓',   sign:'—' }],
+  ['WebMCP agent tools',              'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
+  ['Multilingual phone liaison',      'Phase 1', { atl:'—',    prem:'—',   rest:'—',    phone:'✓',   sign:'—' }],
+  ['In-store screens',                'demo',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'✓' }],
+  ['Opt-in identity personalization', 'Phase 2', { atl:'—',    prem:'part','rest':'—',  phone:'—',   sign:'—' }],
+  ['Multi-location, one backend',     'demo',    { atl:'—',    prem:'part','rest':'part',phone:'part',sign:'part' }],
+  ['Learning platform',               'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
+  ['Local partner network',           'live',    { atl:'—',    prem:'—',   rest:'part', phone:'—',   sign:'—' }],
+  ['Global pricing bands',            'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
+  ['All of the above, one backend',   'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
+];
+// CAD price-range strip per category. Every band has a source (see competitive file).
+const STRIP = [
+  ['Atlantic Canada agencies', '$600–$3,000 build', 'Elevate, Virtual Creations, ALP index (2026)'],
+  ['Canadian premium agencies', '$50K–$500K+ project', 'Dotfusion published; Clutch minimums (2026)'],
+  ['Restaurant platforms', '$0–$699 / month', 'Square, Owner.com, Popmenu, ChowNow (2026)'],
+  ['AI phone vendors', '$210–$1,399 / month', 'Maple, Slang, TakeOrder (2026)'],
+  ['Signage SaaS', '$0–$63 / screen / month', 'Yodeck, OptiSigns, ScreenCloud (2026)'],
+];
+// Why trust us — ONLY facts already public on obsidiandelta.com and jeyanandan.com.
+const TRUST = [
+  ['Obsidian Delta, since 2017', 'Nearly a decade of shipped systems, not a first attempt.'],
+  ['Telephony at scale', 'Delta Suite is our enterprise telephony platform for taxi dispatch, handling thousands of simultaneous calls. Delta Suite 2.0 added voice automation in 2022, built with Microsoft Research on 3CX; the company reports it cut the need for live call takers by up to 60%. This is the foundation under Phase 1, the phone liaison.'],
+  ['On the record', 'First sponsor of the DAX Foundation. MetaDAX publishes open learning recipes with five live showcases. formaddie.com released 21 September 2026. Cloudflare granted us startup credits in December 2026. Our site and work are published in public and versioned on GitHub.'],
+];
+// Need something we don't do? Honest, neutral, no paid placements.
+const RESOURCES = [
+  ['Delivery marketplaces, for reach', 'DoorDash', 'https://www.doordash.com/', 'Uber Eats', 'https://www.ubereats.com/'],
+  ['POS and payments', 'Square', 'https://squareup.com/', 'Stripe', 'https://stripe.com/'],
+  ['Domains and email', 'Cloudflare Registrar', 'https://www.cloudflare.com/products/registrar/', 'Google Workspace', 'https://workspace.google.com/'],
+  ['Bookkeeping', 'Wave', 'https://www.waveapps.com/', 'QuickBooks', 'https://quickbooks.intuit.com/'],
+  ['Print and signage hardware', 'Vistaprint', 'https://www.vistaprint.ca/', 'BrightSign players', 'https://www.brightsign.biz/'],
+  ['Accessibility audits', 'WCAG 2.2 (W3C)', 'https://www.w3.org/TR/WCAG22/', 'Government of Canada ARC', 'https://a11y.canada.ca/en/'],
+];
+
+const ROADMAP = [
+  { when: 'Phase 0 · now', now: true, title: 'Presence and ordering', body: 'A fast bilingual site, direct ordering, WebMCP tools for AI assistants, and clean listings everywhere customers search.' },
+  { when: 'Phase 1', title: 'The phone liaison', body: 'Every call is answered first by a liaison that routes it to the right department and, when it matters, to a person.', flow: ['Caller', 'Liaison', 'Department', 'Person or agent'] },
+  { when: 'Phase 2', title: 'The store that knows you', body: 'Opt-in in-store personalization on the screen network, with location tags added through the same interface the demos already use.' },
+  { when: 'Phase 3', title: 'Network effects', body: 'Loyalty, campaigns and shared customer identity across every client store, always with the customer’s consent.' },
+];
+
+const money = (n) => '$' + n.toLocaleString('en-CA');
+---
+<Base
+  title="Pricing — Obsidian Delta"
+  description="The Obsidian Delta price book: direct tiers (Presence, Signature, Flagship), partner-delivered reference tiers, add-ons, and global pricing bands that scale every price by World Bank income group. We design the platform; local partners deliver, support and maintain it.">
+
+  <section class="hero"><div class="shell narrow">
+    <p class="eyebrow">Price book · v1 · 18 December 2026</p>
+    <h1>Open for business. Worldwide.</h1>
+    <p class="deck">Obsidian Delta is a premier, premium web agency, open today. We design the platform; local partners deliver, support and maintain it. Hire us directly, or get the same platform from a certified partner near you for much less. Prices are in Canadian dollars and scale by region.</p>
+    <div class="rule"></div>
+  </div></section>
+
+  <div class="shell">
+
+    <!-- Obsidian Delta Direct -->
+    <section class="block" aria-labelledby="direct-h">
+      <h2 id="direct-h">Obsidian Delta Direct</h2>
+      <div class="tiers">
+        {DIRECT.map((t) => (
+          <article class={t.top ? 'tier top' : 'tier'}>
+            <div class="who">{t.who}</div>
+            <h3>{t.name}</h3>
+            <div class="price">{t.buildFrom ? 'From ' : ''}{money(t.build)}</div>
+            <div class="mo">plus {t.monthlyFrom ? 'from ' : ''}{money(t.monthly)} a month</div>
+            <ul>{t.includes.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Partner-delivered -->
+    <section class="block" aria-labelledby="partner-h">
+      <h2 id="partner-h">Partner-delivered</h2>
+      <p class="lead">Reference prices. Certified partners set their own local price; these are the floor we build the templates against. <a class="prose-link" href="/partners/">Become a partner</a>.</p>
+      <div class="tiers">
+        {PARTNER.map((t) => (
+          <article class="tier">
+            <div class="who">{t.who}</div>
+            <h3>{t.name}</h3>
+            <div class="price">{t.buildFrom ? 'From ' : ''}{money(t.build)}</div>
+            <div class="mo">plus {t.monthlyFrom ? 'from ' : ''}{money(t.monthly)} a month</div>
+            <ul>{t.includes.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Add-ons -->
+    <section class="block" aria-labelledby="addons-h">
+      <h2 id="addons-h">Add-ons</h2>
+      <p class="lead">Available on any tier.</p>
+      <table class="addons"><tbody>
+        {ADDONS.map(([label, price]) => (
+          <tr><td>{label}</td><td>{price}</td></tr>
+        ))}
+      </tbody></table>
+    </section>
+
+    <!-- Global pricing bands -->
+    <section class="block" aria-labelledby="bands-h">
+      <h2 id="bands-h">Global pricing bands</h2>
+      <p class="lead">Each country is placed in a band using the World Bank income groups. Every price on this page is multiplied by its band, so a build costs what it should cost where the business actually operates.</p>
+      <div class="bands">
+        {BANDS.map(([pct, band, note]) => (
+          <div class="band"><b>{pct}</b>{band} · {note}</div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Why trust us -->
+    <section class="block" aria-labelledby="trust-h">
+      <h2 id="trust-h">Why trust us</h2>
+      <p class="lead">Our record, in our own words. No superlatives — the work is public.</p>
+      <div class="trust">
+        {TRUST.map(([head, body]) => (
+          <div class="trust__item"><h3>{head}</h3><p>{body}</p></div>
+        ))}
+      </div>
+      <p class="lead small">Jason Jeyanandan leads Obsidian Delta — <a class="prose-link" href="https://linkedin.com/in/jasonjeyanandan">LinkedIn</a>, <a class="prose-link" href="https://jeyanandan.com">jeyanandan.com</a>. His line, and ours: “If you’re not failing at something, you are not succeeding.”</p>
+    </section>
+
+    <!-- What we do. What they do. -->
+    <section class="block" aria-labelledby="compare-h">
+      <h2 id="compare-h">What we do. What they do.</h2>
+      <p class="lead">Every category below is a single surface. We run all of it on one backend, priced by region. ✓ marks a capability a category typically offers; <span class="od-live">live</span> is shipping now, <span class="od-demo">demo</span> is running as a working simulation, and a phase label is the honest next step.</p>
+      <div class="scroll">
+        <table class="compare">
+          <thead><tr><th>Capability</th><th class="od">Obsidian Delta</th>{CATS.map((c) => <th>{c.label}</th>)}</tr></thead>
+          <tbody>
+            {CAPS.map(([label, od, cells]) => (
+              <tr>
+                <td class="cap">{label}</td>
+                <td class="od">{od === 'live' ? <span class="od-live">✓ live</span> : od === 'demo' ? <span class="od-demo">demo</span> : <span class="od-phase">{od}</span>}</td>
+                {CATS.map((c) => <td class={cells[c.key] === '✓' ? 'yes' : cells[c.key] === 'part' ? 'part' : 'no'}>{cells[c.key] === '✓' ? '✓' : cells[c.key] === 'part' ? '~' : '—'}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="strip-h">Published price ranges, by category (CAD)</h3>
+      <table class="addons market"><tbody>
+        {STRIP.map(([label, range, source]) => (
+          <tr><td>{label}<span class="src">{source}</span></td><td>{range}</td></tr>
+        ))}
+      </tbody></table>
+      <p class="lead small">Figures are published prices with sources in <code>state/cro/competitive/</code> (every number has a source URL and date, or is recorded as “not published”). Brand names stay off this page; we compare by category. Our strength is the combination, built for the medium and long term.</p>
+    </section>
+
+    <!-- Need something we don't do? -->
+    <section class="block" aria-labelledby="res-h">
+      <h2 id="res-h">Need something we don’t do?</h2>
+      <p class="lead">We would rather be an honest source than the only answer. If you need something outside what we build, here is where to look.</p>
+      <table class="addons"><tbody>
+        {RESOURCES.map(([need, a, aurl, b, burl]) => (
+          <tr><td>{need}</td><td class="res"><a class="prose-link" href={aurl}>{a}</a> · <a class="prose-link" href={burl}>{b}</a></td></tr>
+        ))}
+      </tbody></table>
+      <p class="lead small">No paid placements. We list what helps.</p>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="block" aria-labelledby="road-h">
+      <h2 id="road-h">The roadmap</h2>
+      <p class="lead">Phase 0 is the site and ordering. Each phase after that plugs into the same backend, so the value compounds instead of starting over.</p>
+      <div class="steps">
+        {ROADMAP.map((s) => (
+          <div class={s.now ? 'step now' : 'step'}>
+            <div class="when">{s.when}</div>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+            {s.flow && (
+              <div class="flow">{s.flow.map((f, i) => (
+                <>{i > 0 && <i aria-hidden="true">→</i>}<span>{f}</span></>
+              ))}</div>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Showcase (names stay off the public site until consent) -->
+    <section class="block" aria-labelledby="work-h">
+      <h2 id="work-h">The work, Phase 0</h2>
+      <p class="lead">Three local businesses, three working simulations, each running off one backend. Client names stay private until each business is ready to be named.</p>
+      <div class="showcase">
+        <div class="show"><h3>EMBER</h3><p class="mute">A restaurant. Bilingual menu and ordering with no delivery-app commission; phone orders in any language and AI-assistant orders land on the same kitchen ticket.</p></div>
+        <div class="show"><h3>SCRY</h3><p class="mute">An electronics showroom TV wall. Scan once, opt in, and the screen talks to the shopper about their room, their shows and their budget. The floor team gets a heads-up when they stop.</p></div>
+        <div class="show"><h3>TRIAD</h3><p class="mute">A three-store retailer. One control panel for every menu board, with live stock across all three stores and holds sent to the customer’s own phone, never the public screen.</p></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="block cta-block">
+      <p class="lead">Ready to talk, or to deliver this as a partner?</p>
+      <a class="cta" href="/partners/">Become a partner</a>
+    </section>
+
+  </div>
+
+  <style>
+    .deck { font-size: clamp(18px, 2.4vw, 22px); color: var(--bone); max-width: 64ch; margin-top: 18px; line-height: 1.5; }
+    .block { padding: 44px 0; border-top: 1px solid var(--steel); }
+    .block:first-of-type { border-top: none; }
+    .block h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
+    .lead { max-width: 66ch; color: var(--ash); margin: 12px 0 22px; }
+    .lead.small { font-size: 14px; margin-top: 16px; }
+    .prose-link { color: var(--orange); text-decoration: none; border-bottom: 1px solid var(--orange); }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .tier { background: var(--ink); border: 1px solid var(--steel); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; }
+    .tier.top { border: 2px solid var(--orange); }
+    .tier .who { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+    .tier h3 { font-family: var(--font-display); font-weight: 500; font-size: 25px; margin-top: 6px; }
+    .tier .price { font-family: var(--font-display); font-size: 34px; margin-top: 10px; letter-spacing: -.02em; }
+    .tier .mo { color: var(--ash); font-size: 15px; }
+    .tier ul { list-style: none; padding: 0; margin: 14px 0 0; font-size: 15px; }
+    .tier li { margin: 5px 0; padding-left: 16px; position: relative; color: var(--bone); }
+    .tier li::before { content: "›"; position: absolute; left: 0; color: var(--orange); }
+    .addons { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .addons td { padding: 12px 8px; border-bottom: 1px solid var(--steel); vertical-align: top; }
+    .addons td:last-child { text-align: right; font-weight: 500; white-space: nowrap; color: var(--white); }
+    .addons.market td:last-child { font-family: var(--font-display); }
+    .addons .src { display: block; font-size: 12px; color: var(--ash); margin-top: 4px; font-family: var(--font-mono); letter-spacing: .02em; }
+    .bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+    .band { border-left: 4px solid var(--red); padding: 12px 16px; background: var(--ink); border-radius: 6px; color: var(--ash); }
+    .band b { display: block; font-family: var(--font-display); font-size: 26px; color: var(--white); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0; border-top: 2px solid var(--steel); }
+    .step { padding: 20px 20px 0 0; position: relative; }
+    .step::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--steel); }
+    .step.now::before { background: var(--orange); }
+    .step .when { font-family: var(--font-mono); color: var(--orange); font-size: 12px; letter-spacing: .08em; }
+    .step h3 { font-family: var(--font-display); font-weight: 500; font-size: 21px; margin: 6px 0; }
+    .step p { color: var(--ash); font-size: 15px; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; }
+    .flow span { border: 1px solid var(--steel); border-radius: 8px; padding: 4px 10px; }
+    .flow i { color: var(--orange); font-style: normal; }
+    .showcase { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .show { background: var(--ink); border: 1px solid var(--steel); border-radius: 16px; padding: 22px; }
+    .show h3 { font-family: var(--font-display); font-weight: 500; font-size: 24px; color: var(--orange); }
+    .show .mute { color: var(--ash); margin-top: 8px; font-size: 15px; }
+    .cta-block { text-align: left; }
+    .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 12px; background: var(--orange); color: var(--black); font-weight: 600; text-decoration: none; font-family: var(--font-display); }
+    .cta:hover { background: var(--red); color: var(--white); }
+    .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .trust__item { background: var(--ink); border: 1px solid var(--steel); border-radius: 14px; padding: 20px; }
+    .trust__item h3 { font-family: var(--font-display); font-weight: 500; font-size: 19px; color: var(--orange); }
+    .trust__item p { color: var(--ash); font-size: 15px; margin-top: 8px; line-height: 1.6; }
+    .scroll { overflow-x: auto; }
+    .compare { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+    .compare th, .compare td { padding: 10px 10px; border-bottom: 1px solid var(--steel); text-align: center; }
+    .compare thead th { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ash); vertical-align: bottom; font-weight: 500; }
+    .compare th:first-child, .compare td.cap { text-align: left; color: var(--bone); white-space: normal; }
+    .compare th.od, .compare td.od { background: rgba(240,90,40,.08); color: var(--white); }
+    .compare td.yes { color: var(--orange); font-weight: 600; }
+    .compare td.part { color: var(--ash); }
+    .compare td.no { color: var(--steel); }
+    .od-live { color: var(--orange); font-weight: 600; }
+    .od-demo { color: var(--bone); font-style: italic; }
+    .od-phase { color: var(--red); font-family: var(--font-mono); font-size: 12px; }
+    .strip-h { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin: 28px 0 10px; }
+    .res a { white-space: nowrap; }
+    .addons td.res { text-align: right; }
+  </style>
+
+  <script type="application/json" id="od-price-book" is:inline set:html={JSON.stringify({
+    version: 'v1',
+    dated: '2026-12-18',
+    currency: 'CAD',
+    note: 'List prices in CAD. Partners quote in their local currency. Every price is multiplied by the country pricing band.',
+    direct: DIRECT.map((t) => ({ tier: t.name, build: t.build, build_from: !!t.buildFrom, monthly: t.monthly, monthly_from: !!t.monthlyFrom, most_chosen: !!t.top, includes: t.includes })),
+    partner_delivered: PARTNER.map((t) => ({ tier: t.name, build: t.build, build_from: !!t.buildFrom, monthly: t.monthly, monthly_from: !!t.monthlyFrom, includes: t.includes })),
+    add_ons: ADDONS.map(([label, price]) => ({ label, price })),
+    pricing_bands: [
+      { band: 1, group: 'high income', multiplier: 1.0 },
+      { band: 2, group: 'upper-middle income', multiplier: 0.7 },
+      { band: 3, group: 'lower-middle and low income', multiplier: 0.45 },
+    ],
+    partner_program: {
+      registered: { fee: 0, note: 'free, any country; listed in the partner directory after review' },
+      certified: { fee: 990, period: 'year', note: 'training, platform access, partner pricing, routed leads' },
+      premier: { note: 'by invitation; revenue share' },
+      economics: 'the partner keeps 100% of build fees; Obsidian Delta keeps 30% of monthly care fees as its platform fee',
+    },
+  })} />
+
+  <script is:inline>
+    // WebMCP tools for /pricing/. Feature-detect document.modelContext first, then
+    // navigator.modelContext. If neither exists (every browser today), do nothing —
+    // the page works unchanged. When an AI-assistant runtime injects the API, these
+    // tools let it read the price book and resolve a country's pricing band.
+    (function () {
+      var mc = (typeof document !== 'undefined' && document.modelContext)
+            || (typeof navigator !== 'undefined' && navigator.modelContext);
+      if (!mc || typeof mc.registerTool !== 'function') return;
+
+      var el = document.getElementById('od-price-book');
+      var book = {};
+      try { book = JSON.parse(el.textContent); } catch (e) { return; }
+
+      // World Bank income group -> pricing band. Keyed by ISO 3166-1 alpha-2.
+      // 1 = high income (100%), 2 = upper-middle (70%), 3 = lower-middle & low (45%).
+      var BAND = {
+        CA:1,US:1,GB:1,IE:1,FR:1,DE:1,NL:1,BE:1,LU:1,AT:1,CH:1,SE:1,NO:1,DK:1,FI:1,IS:1,
+        ES:1,IT:1,PT:1,GR:1,CY:1,MT:1,SI:1,SK:1,CZ:1,EE:1,LV:1,LT:1,PL:1,HR:1,HU:1,RO:1,
+        AU:1,NZ:1,JP:1,KR:1,SG:1,HK:1,TW:1,IL:1,AE:1,SA:1,QA:1,KW:1,BH:1,OM:1,BN:1,
+        CL:1,UY:1,PA:1,BS:1,BB:1,TT:1,GY:1,
+        CN:2,BR:2,MX:2,RU:2,TR:2,ZA:2,MY:2,TH:2,AR:2,CO:2,PE:2,EC:2,PY:2,DO:2,CR:2,
+        BG:2,RS:2,BA:2,ME:2,MK:2,AL:2,MD:2,AM:2,GE:2,AZ:2,KZ:2,TM:2,BY:2,
+        ID:2,JO:2,IQ:2,LB:2,LY:2,DZ:2,BW:2,NA:2,GA:2,MU:2,FJ:2,TO:2,
+        IN:3,PK:3,BD:3,LK:3,NP:3,BT:3,MM:3,KH:3,LA:3,PH:3,VN:3,MN:3,UZ:3,KG:3,TJ:3,
+        EG:3,MA:3,TN:3,UA:3,KE:3,NG:3,GH:3,TZ:3,UG:3,ET:3,RW:3,SN:3,CI:3,CM:3,ZM:3,
+        ZW:3,MZ:3,MW:3,MG:3,ML:3,BF:3,NE:3,TD:3,SD:3,SS:3,CD:3,AO:3,BI:3,SL:3,LR:3,
+        BO:3,HN:3,NI:3,GT:3,SV:3,HT:3,PG:3,
+      };
+      var NAME = {
+        'canada':'CA','united states':'US','usa':'US','united kingdom':'GB','uk':'GB',
+        'australia':'AU','new zealand':'NZ','india':'IN','china':'CN','brazil':'BR',
+        'mexico':'MX','germany':'DE','france':'FR','japan':'JP','nigeria':'NG',
+        'south africa':'ZA','indonesia':'ID','philippines':'PH','vietnam':'VN',
+        'pakistan':'PK','bangladesh':'BD','kenya':'KE','egypt':'EG','ukraine':'UA',
+      };
+      function resolve(input) {
+        var q = String(input || '').trim();
+        var code = q.toUpperCase();
+        if (BAND[code]) return { code: code, band: BAND[code], matched: true };
+        var byName = NAME[q.toLowerCase()];
+        if (byName) return { code: byName, band: BAND[byName], matched: true };
+        return { code: null, band: 1, matched: false };
+      }
+      var MULT = { 1: 1.0, 2: 0.7, 3: 0.45 };
+      var GROUP = { 1: 'high income', 2: 'upper-middle income', 3: 'lower-middle and low income' };
+
+      mc.registerTool({
+        name: 'get_price_book',
+        description: 'Return the full Obsidian Delta price book (v1, CAD): direct tiers, partner-delivered reference tiers, add-ons, global pricing bands and the partner program economics.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        async execute() {
+          return { content: [{ type: 'text', text: JSON.stringify(book, null, 2) }] };
+        },
+      });
+
+      mc.registerTool({
+        name: 'get_pricing_band',
+        description: 'Given a country (ISO 3166-1 alpha-2 code or common English name), return its Obsidian Delta pricing band (1/2/3), the multiplier, and the direct-tier build and monthly prices in CAD after the band is applied.',
+        inputSchema: {
+          type: 'object',
+          properties: { country: { type: 'string', description: 'ISO 3166-1 alpha-2 code (e.g. "CA") or country name (e.g. "Canada").' } },
+          required: ['country'],
+          additionalProperties: false,
+        },
+        async execute(args) {
+          var r = resolve(args && args.country);
+          var m = MULT[r.band];
+          var tiers = book.direct.map(function (t) {
+            return { tier: t.tier, build: Math.round(t.build * m), build_from: t.build_from, monthly: Math.round(t.monthly * m), monthly_from: t.monthly_from };
+          });
+          var out = {
+            country: r.code, matched: r.matched, band: r.band, income_group: GROUP[r.band],
+            multiplier: m, currency: 'CAD', direct_tiers_at_band: tiers,
+            note: r.matched ? 'Band from World Bank income group.' : 'Country not matched; defaulted to Band 1 (100%). Confirm the band with Obsidian Delta.',
+          };
+          return { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }] };
+        },
+      });
+    })();
+  </script>
+</Base>

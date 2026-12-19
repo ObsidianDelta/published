@@ -72,8 +72,10 @@ const ogImage = new URL('/og.png', Astro.site);
 :root{
   --black:#000000; --ink:#0A0A0A; --shade:#1A1A1A; --steel:#222222;
   --ash:#888888; --bone:#E5E5E5; --white:#FAFAFA;
-  /* 2026-11-04 revision: the accent is gold (#c9a45a, the DAX opening cards); the token keeps its old name so every page follows. */
-  --gold:#c9a45a; --orange:var(--gold); --red:#C73E2D;
+  /* 2026-12-18 (agency): accent reverted to brand orange (#E89339), red (#C73E2D)
+     the secondary. Jason: "NOT gold." --gold is kept as an alias of --orange so any
+     page still naming the old token follows the revert. */
+  --orange:#E89339; --red:#C73E2D; --gold:var(--orange);
   --font-display:'Space Grotesk',system-ui,sans-serif;
   --font-body:'Inter',system-ui,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,monospace;
@@ -142,6 +144,8 @@ h1{
   <header class="strip"><div class="shell">
     <a class="brand" href="/"><img src="/logo-flat.png" alt="" width="28" height="28" /><span>Obsidian Delta</span></a>
     <nav class="nav" aria-label="Site">
+      <a href="/pricing/" aria-current={Astro.url.pathname.startsWith('/pricing') ? 'page' : undefined}>pricing</a>
+      <a href="/partners/" aria-current={Astro.url.pathname.startsWith('/partners') ? 'page' : undefined}>partners</a>
       <a href="/blog/" aria-current={Astro.url.pathname.startsWith('/blog') && !Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>blog</a>
       <a href="/opportunities/" aria-current={Astro.url.pathname.startsWith('/opportunities') ? 'page' : undefined}>opportunities</a>
       <a href="/blog/cognitive-companion/" aria-current={Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>the cognitive companion</a>
@@ -159,6 +163,8 @@ h1{
       <span>obsidian delta · since 2017</span>
     </div>
     <span class="footer__right">
+      <a href="/pricing/">pricing</a>
+      <a href="/partners/">partners</a>
       <a href="/blog/">blog</a>
       <a href="/opportunities/">opportunities</a>
       <a href="https://daxfoundation.org/">DAX Foundation</a>

@@ -1,0 +1,392 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// /partners/ -- the Obsidian Delta partner program and a global registration form.
+//
+// Program (from state/cro/PRICE-BOOK-v1-20261218.md):
+//   Registered  free, any country; listed in the directory after review.
+//   Certified   $990/yr; training, platform access, partner pricing, routed leads.
+//   Premier     by invitation; revenue share.
+//   Economics   the partner keeps 100% of build fees; Obsidian Delta keeps 30% of
+//               the monthly care fees as its platform fee.
+//
+// The form POSTs to the Pages Function at functions/api/partner-register.js, which
+// validates and stores the submission. A honeypot field ("company_fax") and the
+// function's own rate-limit guard against bots; Turnstile is added automatically if
+// a site key is configured (see the function + the report). Secrets never reach the
+// client.
+//
+// WebMCP: a declarative register_partner form tool is bound to the form at the bottom,
+// document.modelContext first then navigator.modelContext, both feature-detected.
+
+// ISO 3166-1 alpha-2 code + English short name. Full list, for the country selects.
+const COUNTRIES: [string, string][] = [
+  ['AF','Afghanistan'],['AX','Åland Islands'],['AL','Albania'],['DZ','Algeria'],['AS','American Samoa'],['AD','Andorra'],['AO','Angola'],['AI','Anguilla'],['AQ','Antarctica'],['AG','Antigua and Barbuda'],['AR','Argentina'],['AM','Armenia'],['AW','Aruba'],['AU','Australia'],['AT','Austria'],['AZ','Azerbaijan'],['BS','Bahamas'],['BH','Bahrain'],['BD','Bangladesh'],['BB','Barbados'],['BY','Belarus'],['BE','Belgium'],['BZ','Belize'],['BJ','Benin'],['BM','Bermuda'],['BT','Bhutan'],['BO','Bolivia'],['BQ','Bonaire, Sint Eustatius and Saba'],['BA','Bosnia and Herzegovina'],['BW','Botswana'],['BV','Bouvet Island'],['BR','Brazil'],['IO','British Indian Ocean Territory'],['BN','Brunei Darussalam'],['BG','Bulgaria'],['BF','Burkina Faso'],['BI','Burundi'],['CV','Cabo Verde'],['KH','Cambodia'],['CM','Cameroon'],['CA','Canada'],['KY','Cayman Islands'],['CF','Central African Republic'],['TD','Chad'],['CL','Chile'],['CN','China'],['CX','Christmas Island'],['CC','Cocos (Keeling) Islands'],['CO','Colombia'],['KM','Comoros'],['CG','Congo'],['CD','Congo, Democratic Republic of the'],['CK','Cook Islands'],['CR','Costa Rica'],['CI','Côte d’Ivoire'],['HR','Croatia'],['CU','Cuba'],['CW','Curaçao'],['CY','Cyprus'],['CZ','Czechia'],['DK','Denmark'],['DJ','Djibouti'],['DM','Dominica'],['DO','Dominican Republic'],['EC','Ecuador'],['EG','Egypt'],['SV','El Salvador'],['GQ','Equatorial Guinea'],['ER','Eritrea'],['EE','Estonia'],['SZ','Eswatini'],['ET','Ethiopia'],['FK','Falkland Islands'],['FO','Faroe Islands'],['FJ','Fiji'],['FI','Finland'],['FR','France'],['GF','French Guiana'],['PF','French Polynesia'],['TF','French Southern Territories'],['GA','Gabon'],['GM','Gambia'],['GE','Georgia'],['DE','Germany'],['GH','Ghana'],['GI','Gibraltar'],['GR','Greece'],['GL','Greenland'],['GD','Grenada'],['GP','Guadeloupe'],['GU','Guam'],['GT','Guatemala'],['GG','Guernsey'],['GN','Guinea'],['GW','Guinea-Bissau'],['GY','Guyana'],['HT','Haiti'],['HM','Heard Island and McDonald Islands'],['VA','Holy See'],['HN','Honduras'],['HK','Hong Kong'],['HU','Hungary'],['IS','Iceland'],['IN','India'],['ID','Indonesia'],['IR','Iran'],['IQ','Iraq'],['IE','Ireland'],['IM','Isle of Man'],['IL','Israel'],['IT','Italy'],['JM','Jamaica'],['JP','Japan'],['JE','Jersey'],['JO','Jordan'],['KZ','Kazakhstan'],['KE','Kenya'],['KI','Kiribati'],['KP','Korea, Democratic People’s Republic of'],['KR','Korea, Republic of'],['KW','Kuwait'],['KG','Kyrgyzstan'],['LA','Lao People’s Democratic Republic'],['LV','Latvia'],['LB','Lebanon'],['LS','Lesotho'],['LR','Liberia'],['LY','Libya'],['LI','Liechtenstein'],['LT','Lithuania'],['LU','Luxembourg'],['MO','Macao'],['MG','Madagascar'],['MW','Malawi'],['MY','Malaysia'],['MV','Maldives'],['ML','Mali'],['MT','Malta'],['MH','Marshall Islands'],['MQ','Martinique'],['MR','Mauritania'],['MU','Mauritius'],['YT','Mayotte'],['MX','Mexico'],['FM','Micronesia'],['MD','Moldova'],['MC','Monaco'],['MN','Mongolia'],['ME','Montenegro'],['MS','Montserrat'],['MA','Morocco'],['MZ','Mozambique'],['MM','Myanmar'],['NA','Namibia'],['NR','Nauru'],['NP','Nepal'],['NL','Netherlands'],['NC','New Caledonia'],['NZ','New Zealand'],['NI','Nicaragua'],['NE','Niger'],['NG','Nigeria'],['NU','Niue'],['NF','Norfolk Island'],['MK','North Macedonia'],['MP','Northern Mariana Islands'],['NO','Norway'],['OM','Oman'],['PK','Pakistan'],['PW','Palau'],['PS','Palestine, State of'],['PA','Panama'],['PG','Papua New Guinea'],['PY','Paraguay'],['PE','Peru'],['PH','Philippines'],['PN','Pitcairn'],['PL','Poland'],['PT','Portugal'],['PR','Puerto Rico'],['QA','Qatar'],['RE','Réunion'],['RO','Romania'],['RU','Russian Federation'],['RW','Rwanda'],['BL','Saint Barthélemy'],['SH','Saint Helena, Ascension and Tristan da Cunha'],['KN','Saint Kitts and Nevis'],['LC','Saint Lucia'],['MF','Saint Martin (French part)'],['PM','Saint Pierre and Miquelon'],['VC','Saint Vincent and the Grenadines'],['WS','Samoa'],['SM','San Marino'],['ST','Sao Tome and Principe'],['SA','Saudi Arabia'],['SN','Senegal'],['RS','Serbia'],['SC','Seychelles'],['SL','Sierra Leone'],['SG','Singapore'],['SX','Sint Maarten (Dutch part)'],['SK','Slovakia'],['SI','Slovenia'],['SB','Solomon Islands'],['SO','Somalia'],['ZA','South Africa'],['GS','South Georgia and the South Sandwich Islands'],['SS','South Sudan'],['ES','Spain'],['LK','Sri Lanka'],['SD','Sudan'],['SR','Suriname'],['SJ','Svalbard and Jan Mayen'],['SE','Sweden'],['CH','Switzerland'],['SY','Syrian Arab Republic'],['TW','Taiwan'],['TJ','Tajikistan'],['TZ','Tanzania'],['TH','Thailand'],['TL','Timor-Leste'],['TG','Togo'],['TK','Tokelau'],['TO','Tonga'],['TT','Trinidad and Tobago'],['TN','Tunisia'],['TR','Türkiye'],['TM','Turkmenistan'],['TC','Turks and Caicos Islands'],['TV','Tuvalu'],['UG','Uganda'],['UA','Ukraine'],['AE','United Arab Emirates'],['GB','United Kingdom'],['US','United States'],['UM','United States Minor Outlying Islands'],['UY','Uruguay'],['UZ','Uzbekistan'],['VU','Vanuatu'],['VE','Venezuela'],['VN','Viet Nam'],['VG','Virgin Islands (British)'],['VI','Virgin Islands (U.S.)'],['WF','Wallis and Futuna'],['EH','Western Sahara'],['YE','Yemen'],['ZM','Zambia'],['ZW','Zimbabwe'],
+];
+
+// ISO 4217 currency codes partners commonly quote in. Not exhaustive; the field also
+// accepts any three-letter code the partner types.
+const CURRENCIES = ['CAD','USD','EUR','GBP','AUD','NZD','CHF','SEK','NOK','DKK','JPY','CNY','HKD','SGD','KRW','TWD','INR','PKR','BDT','LKR','NPR','IDR','MYR','THB','VND','PHP','AED','SAR','QAR','KWD','BHR','ILS','TRY','EGP','MAD','NGN','KES','GHS','ZAR','TZS','UGX','BRL','MXN','ARS','CLP','COP','PEN','UYU','BOB','GTQ','DOP','RUB','UAH','PLN','CZK','HUF','RON','BGN','RSD','GEL','AZN','KZT'];
+
+// ISO 3166-2 subdivisions for the countries we have good data for. Any other country
+// falls back to a free-text field. (code without the country prefix, display name.)
+const SUBDIVISIONS: Record<string, [string, string][]> = {
+  CA: [['AB','Alberta'],['BC','British Columbia'],['MB','Manitoba'],['NB','New Brunswick'],['NL','Newfoundland and Labrador'],['NS','Nova Scotia'],['NT','Northwest Territories'],['NU','Nunavut'],['ON','Ontario'],['PE','Prince Edward Island'],['QC','Quebec'],['SK','Saskatchewan'],['YT','Yukon']],
+  US: [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']],
+  AU: [['NSW','New South Wales'],['QLD','Queensland'],['SA','South Australia'],['TAS','Tasmania'],['VIC','Victoria'],['WA','Western Australia'],['ACT','Australian Capital Territory'],['NT','Northern Territory']],
+  GB: [['ENG','England'],['SCT','Scotland'],['WLS','Wales'],['NIR','Northern Ireland']],
+};
+
+const LANGUAGES = ['English','French','Spanish','Portuguese','German','Italian','Dutch','Arabic','Hindi','Urdu','Bengali','Tamil','Punjabi','Mandarin Chinese','Cantonese','Japanese','Korean','Vietnamese','Thai','Malay','Indonesian','Tagalog','Russian','Ukrainian','Polish','Turkish','Persian','Swahili','Hausa','Yoruba','Amharic','Somali','Other'];
+
+const SERVICES = [
+  ['web_build','Web build'],
+  ['hosting','Hosting'],
+  ['tier2','Tier 2 support'],
+  ['tier3','Tier 3 support'],
+  ['telephony','Phone / telephony'],
+  ['screens','In-store screens'],
+  ['seo','SEO / listings'],
+  ['training','Training / courses'],
+];
+
+const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
+---
+<Base
+  title="Partners — Obsidian Delta"
+  description="The Obsidian Delta partner program: Registered (free), Certified ($990/yr) and Premier (by invitation). Partners keep 100% of build fees; Obsidian Delta keeps 30% of monthly care fees. Register from any country.">
+
+  <section class="hero"><div class="shell narrow">
+    <p class="eyebrow">Partner program</p>
+    <h1>Come build with us.</h1>
+    <p class="deck">Obsidian Delta designs the platform. Local partners build on it, support it and maintain it for the businesses in their own market. You keep the relationship and the build fee; we keep the platform running underneath you. Registration is open today, from any country.</p>
+    <div class="rule"></div>
+  </div></section>
+
+  <div class="shell">
+
+    <!-- Tiers -->
+    <section class="block" aria-labelledby="tiers-h">
+      <h2 id="tiers-h">Three ways in</h2>
+      <div class="tiers">
+        <article class="tier">
+          <div class="who">Free · any country</div>
+          <h3>Registered</h3>
+          <div class="price">Free</div>
+          <ul>
+            <li>Register from anywhere in the world</li>
+            <li>Listed in the public partner directory after a short review</li>
+            <li>Access to the platform overview and the price book</li>
+          </ul>
+        </article>
+        <article class="tier top">
+          <div class="who">Most partners · per year</div>
+          <h3>Certified</h3>
+          <div class="price">$990<span class="per"> / year</span></div>
+          <ul>
+            <li>Training on the platform and the delivery playbook</li>
+            <li>Full platform access and partner pricing</li>
+            <li>Leads we route to you in your market</li>
+            <li>Listed as a Certified partner in the directory</li>
+          </ul>
+        </article>
+        <article class="tier">
+          <div class="who">By invitation</div>
+          <h3>Premier</h3>
+          <div class="price">Invitation</div>
+          <ul>
+            <li>Revenue share on the work you bring and deliver</li>
+            <li>Priority on the roadmap and on routed leads</li>
+            <li>Co-selling with the Obsidian Delta core team</li>
+          </ul>
+        </article>
+      </div>
+      <p class="econ"><strong>The economics are simple.</strong> You keep <strong>100% of the build fee</strong> on every project you deliver. Obsidian Delta keeps <strong>30% of the monthly care fee</strong> as its platform fee — hosting, security, the shared backend, and the roadmap that every build inherits. The other 70% of the monthly fee is yours for support and maintenance. You quote in your local currency; prices scale by your country’s pricing band.</p>
+    </section>
+
+    <!-- Why partner -->
+    <section class="block" aria-labelledby="why-h">
+      <h2 id="why-h">Why deliver on Obsidian Delta</h2>
+      <ul class="why">
+        <li><strong>One backend, many surfaces.</strong> A fast bilingual site, direct ordering, a phone liaison and in-store screens — all running off one platform you don’t have to build or maintain.</li>
+        <li><strong>WebMCP out of the box.</strong> Every build exposes tools AI assistants can call, so your clients are ready for the way people are starting to search and buy.</li>
+        <li><strong>Priced for your market.</strong> Global pricing bands mean the same platform is affordable whether you sell in Toronto, Lagos or Manila.</li>
+        <li><strong>You own the relationship.</strong> You are the face to the client. We stay underneath, keeping the lights on.</li>
+      </ul>
+    </section>
+
+    <!-- Registration form -->
+    <section class="block" aria-labelledby="register-h">
+      <h2 id="register-h">Register as a partner</h2>
+      <p class="lead">Registration is free, from any country. Tell us about your organisation and the markets you serve; we review every submission and come back to you. Fields marked * are required.</p>
+
+      <form id="partner-form" class="form" method="post" action="/api/partner-register" novalidate>
+        <!-- honeypot: real people never fill this; bots do. Kept visually hidden. -->
+        <div class="hp" aria-hidden="true"><label>Company fax<input type="text" name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
+
+        <fieldset>
+          <legend>Your organisation</legend>
+          <div class="row2">
+            <label>Legal name *<input name="legal_name" type="text" required maxlength="200" autocomplete="organization" /></label>
+            <label>Trading name<input name="trading_name" type="text" maxlength="200" /></label>
+          </div>
+          <div class="row2">
+            <label>Website<input name="website" type="url" maxlength="300" placeholder="https://" autocomplete="url" /></label>
+            <label>Year founded<input name="year_founded" type="number" min="1800" max="2026" inputmode="numeric" placeholder="e.g. 2019" /></label>
+          </div>
+          <label>Team size
+            <select name="team_size">
+              <option value="">Select…</option>
+              {TEAM_SIZES.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Main contact</legend>
+          <div class="row2">
+            <label>Full name *<input name="contact_name" type="text" required maxlength="160" autocomplete="name" /></label>
+            <label>Role / title<input name="contact_role" type="text" maxlength="160" autocomplete="organization-title" /></label>
+          </div>
+          <div class="row2">
+            <label>Email *<input name="contact_email" type="email" required maxlength="200" autocomplete="email" /></label>
+            <label>Phone (with country code) *<input name="contact_phone" type="tel" required maxlength="40" placeholder="+1 506 555 0199" autocomplete="tel" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Where you are</legend>
+          <div class="row2">
+            <label>Country *
+              <select id="country" name="country" required>
+                <option value="">Select a country…</option>
+                {COUNTRIES.map(([code, name]) => <option value={code}>{name}</option>)}
+              </select>
+            </label>
+            <label id="region-wrap">Province / state / region
+              <select id="region-select" name="region" hidden>
+                <option value="">Select…</option>
+              </select>
+              <input id="region-text" name="region" type="text" maxlength="160" placeholder="Province, state or region" />
+            </label>
+          </div>
+          <div class="row2">
+            <label>Locality / city<input name="locality" type="text" maxlength="160" autocomplete="address-level2" /></label>
+            <label>Postal code<input name="postal_code" type="text" maxlength="40" autocomplete="postal-code" /></label>
+          </div>
+          <label>Street address (optional)<input name="street_address" type="text" maxlength="240" autocomplete="street-address" /></label>
+          <div class="row2">
+            <label>Timezone
+              <select id="timezone" name="timezone"><option value="">Select…</option></select>
+            </label>
+            <label>Currency you quote in (ISO 4217)
+              <select name="currency">
+                <option value="">Select…</option>
+                {CURRENCIES.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>What you serve</legend>
+          <label class="group-label">Languages served (choose any)</label>
+          <div class="checks">
+            {LANGUAGES.map((l) => (
+              <label class="chk"><input type="checkbox" name="languages" value={l} /> <span>{l}</span></label>
+            ))}
+          </div>
+          <label class="group-label">Countries / regions served</label>
+          <select id="served" name="countries_served" multiple size="6">
+            {COUNTRIES.map(([code, name]) => <option value={code}>{name}</option>)}
+          </select>
+          <p class="hint">Hold Ctrl (⌘ on Mac) to select more than one.</p>
+          <label class="group-label">Services you offer</label>
+          <div class="checks">
+            {SERVICES.map(([val, label]) => (
+              <label class="chk"><input type="checkbox" name="services" value={val} /> <span>{label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>About your work</legend>
+          <label>Industries you focus on<input name="industries" type="text" maxlength="300" placeholder="e.g. restaurants, retail, clinics" /></label>
+          <label>Certifications<input name="certifications" type="text" maxlength="300" placeholder="e.g. Shopify Partner, Google Partner" /></label>
+          <label>Portfolio links<textarea name="portfolio" rows="2" maxlength="600" placeholder="One per line"></textarea></label>
+          <label>How did you hear of us?<input name="referral" type="text" maxlength="200" /></label>
+          <label>Anything else<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Consent</legend>
+          <label class="chk consent"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that Obsidian Delta may store the information above to review my application and contact me about the partner program. *</span></label>
+          <p class="privacy">We use what you submit here only to review your application and to contact you about the partner program. We don’t sell it, and we don’t share it outside Obsidian Delta. Ask us any time to see or delete what you’ve sent.</p>
+        </fieldset>
+
+        <div id="turnstile-slot"></div>
+        <button type="submit" class="cta">Submit registration</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </div>
+
+  <style>
+    .deck { font-size: clamp(18px, 2.4vw, 22px); color: var(--bone); max-width: 64ch; margin-top: 18px; line-height: 1.5; }
+    .block { padding: 44px 0; border-top: 1px solid var(--steel); }
+    .block:first-of-type { border-top: none; }
+    .block h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
+    .lead { max-width: 66ch; color: var(--ash); margin: 12px 0 22px; }
+    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+    .tier { background: var(--ink); border: 1px solid var(--steel); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; }
+    .tier.top { border: 2px solid var(--orange); }
+    .tier .who { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+    .tier h3 { font-family: var(--font-display); font-weight: 500; font-size: 25px; margin-top: 6px; }
+    .tier .price { font-family: var(--font-display); font-size: 34px; margin-top: 10px; letter-spacing: -.02em; }
+    .tier .price .per { font-size: 16px; color: var(--ash); }
+    .tier ul { list-style: none; padding: 0; margin: 14px 0 0; font-size: 15px; }
+    .tier li { margin: 5px 0; padding-left: 16px; position: relative; color: var(--bone); }
+    .tier li::before { content: "›"; position: absolute; left: 0; color: var(--orange); }
+    .econ { max-width: 70ch; color: var(--bone); margin-top: 22px; line-height: 1.6; }
+    .econ strong { color: var(--white); }
+    .why { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 14px; max-width: 72ch; }
+    .why li { color: var(--ash); padding-left: 18px; position: relative; }
+    .why li::before { content: "△"; position: absolute; left: 0; color: var(--orange); font-size: 12px; top: 4px; }
+    .why strong { color: var(--white); }
+
+    .form { max-width: 760px; margin-top: 8px; }
+    .form fieldset { border: 1px solid var(--steel); border-radius: 14px; padding: 20px; margin: 0 0 20px; }
+    .form legend { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); padding: 0 8px; }
+    .form label { display: block; font-size: 14px; color: var(--bone); margin: 0 0 14px; }
+    .form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    @media (max-width: 620px) { .form .row2 { grid-template-columns: 1fr; } }
+    .form input, .form select, .form textarea { display: block; width: 100%; margin-top: 6px; background: var(--black); color: var(--white); border: 1px solid var(--steel); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; }
+    .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+    .form textarea { resize: vertical; }
+    .form .group-label { margin-bottom: 8px; color: var(--white); }
+    .form .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px 14px; margin-bottom: 16px; }
+    .form .chk { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; color: var(--bone); }
+    .form .chk input { width: auto; margin-top: 3px; }
+    .form .chk.consent { align-items: flex-start; }
+    .form select[multiple] { height: auto; }
+    .form .hint { font-size: 12px; color: var(--ash); margin: -10px 0 16px; }
+    .form .privacy { font-size: 13px; color: var(--ash); margin-top: 10px; max-width: 64ch; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 12px; background: var(--orange); color: var(--black); font-weight: 600; text-decoration: none; font-family: var(--font-display); border: none; cursor: pointer; font-size: 16px; }
+    .cta:hover { background: var(--red); color: var(--white); }
+    .form-status { margin-top: 14px; font-size: 15px; min-height: 1.2em; }
+    .form-status.ok { color: var(--orange); }
+    .form-status.err { color: var(--red); }
+  </style>
+
+  <!-- Subdivision data for ISO 3166-2 countries; free text for the rest. -->
+  <script type="application/json" id="od-subdivisions" is:inline set:html={JSON.stringify(SUBDIVISIONS)} />
+
+  <script is:inline>
+    (function () {
+      // --- Timezone select, populated from the browser where supported ---
+      var tz = document.getElementById('timezone');
+      try {
+        var zones = (typeof Intl !== 'undefined' && Intl.supportedValuesOf) ? Intl.supportedValuesOf('timeZone') : [];
+        if (zones && zones.length) {
+          zones.forEach(function (z) { var o = document.createElement('option'); o.value = z; o.textContent = z; tz.appendChild(o); });
+          var guess = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (guess) tz.value = guess;
+        } else { swapTzToText(); }
+      } catch (e) { swapTzToText(); }
+      function swapTzToText() {
+        var t = document.createElement('input'); t.type = 'text'; t.name = 'timezone'; t.maxLength = 60; t.placeholder = 'e.g. America/Moncton';
+        tz.parentNode.replaceChild(t, tz);
+      }
+
+      // --- Province/state: ISO 3166-2 select where we have data, else free text ---
+      var subs = {};
+      try { subs = JSON.parse(document.getElementById('od-subdivisions').textContent); } catch (e) {}
+      var country = document.getElementById('country');
+      var regSel = document.getElementById('region-select');
+      var regTxt = document.getElementById('region-text');
+      country.addEventListener('change', function () {
+        var list = subs[country.value];
+        if (list && list.length) {
+          regSel.innerHTML = '<option value="">Select…</option>';
+          list.forEach(function (pair) { var o = document.createElement('option'); o.value = pair[0]; o.textContent = pair[1]; regSel.appendChild(o); });
+          regSel.hidden = false; regSel.disabled = false;
+          regTxt.hidden = true; regTxt.disabled = true;
+        } else {
+          regSel.hidden = true; regSel.disabled = true;
+          regTxt.hidden = false; regTxt.disabled = false;
+        }
+      });
+
+      // --- Submit over fetch so the visitor stays on the page ---
+      var form = document.getElementById('partner-form');
+      var status = document.getElementById('form-status');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        status.className = 'form-status'; status.textContent = 'Sending…';
+        var fd = new FormData(form);
+        fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
+          .then(function (data) {
+            if (data && data.ok) {
+              status.className = 'form-status ok';
+              status.textContent = 'Thank you — your registration is in. We review every submission and reply to each one.';
+              form.reset();
+            } else {
+              status.className = 'form-status err';
+              status.textContent = (data && data.error) ? data.error : 'Something went wrong. Please email jason@obsidiandelta.com.';
+            }
+          })
+          .catch(function () {
+            status.className = 'form-status err';
+            status.textContent = 'Could not reach the server. Please email jason@obsidiandelta.com.';
+          });
+      });
+
+      // --- WebMCP: declarative register_partner tool bound to the form ---
+      var mc = (typeof document !== 'undefined' && document.modelContext)
+            || (typeof navigator !== 'undefined' && navigator.modelContext);
+      if (mc && typeof mc.registerTool === 'function') {
+        mc.registerTool({
+          name: 'register_partner',
+          description: 'Register an organisation for the Obsidian Delta partner program. Fills and submits the registration form on this page. Required: legal_name, contact_name, contact_email, contact_phone, country (ISO 3166-1 alpha-2) and consent.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              legal_name: { type: 'string' }, trading_name: { type: 'string' }, website: { type: 'string' },
+              year_founded: { type: 'string' }, team_size: { type: 'string' },
+              contact_name: { type: 'string' }, contact_role: { type: 'string' },
+              contact_email: { type: 'string' }, contact_phone: { type: 'string' },
+              country: { type: 'string', description: 'ISO 3166-1 alpha-2' }, region: { type: 'string' },
+              locality: { type: 'string' }, postal_code: { type: 'string' }, street_address: { type: 'string' },
+              timezone: { type: 'string' }, currency: { type: 'string', description: 'ISO 4217' },
+              languages: { type: 'array', items: { type: 'string' } },
+              countries_served: { type: 'array', items: { type: 'string' } },
+              services: { type: 'array', items: { type: 'string' } },
+              industries: { type: 'string' }, certifications: { type: 'string' }, portfolio: { type: 'string' },
+              referral: { type: 'string' }, notes: { type: 'string' },
+              consent: { type: 'boolean', description: 'Must be true to submit.' },
+            },
+            required: ['legal_name', 'contact_name', 'contact_email', 'contact_phone', 'country', 'consent'],
+            additionalProperties: false,
+          },
+          async execute(args) {
+            args = args || {};
+            if (!args.consent) return { content: [{ type: 'text', text: 'Consent is required: set consent=true to submit.' }], isError: true };
+            var body = new FormData();
+            Object.keys(args).forEach(function (k) {
+              var v = args[k];
+              if (Array.isArray(v)) v.forEach(function (x) { body.append(k, x); });
+              else if (k === 'consent') body.append('consent', v ? 'yes' : '');
+              else if (v != null) body.append(k, String(v));
+            });
+            var res = await fetch(form.action, { method: 'POST', body: body, headers: { 'Accept': 'application/json' } });
+            var data = await res.json().catch(function () { return { ok: res.ok }; });
+            return { content: [{ type: 'text', text: JSON.stringify(data) }], isError: !(data && data.ok) };
+          },
+        });
+      }
+    })();
+  </script>
+</Base>
