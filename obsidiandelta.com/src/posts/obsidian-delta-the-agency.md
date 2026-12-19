@@ -45,6 +45,8 @@ Our whole thing is trust. If a business needs something we don't do — a delive
 
 Here we are. This is what we're going with first. Come join the fun.
 
+Updated December 18, 2026.
+
 **JR**
 
 *△→*
