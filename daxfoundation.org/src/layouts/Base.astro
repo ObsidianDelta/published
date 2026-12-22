@@ -3,6 +3,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SeoJsonLd from "../components/SeoJsonLd.astro";
 import WhereThisFits from "../components/WhereThisFits.astro";
 import ShareBar from "../components/ShareBar.astro";
+import { isReleased } from "../../lib-functions/released.js";
 interface Props {
   title?: string;
   description?: string;
@@ -52,6 +53,8 @@ const ogImage = image ? new URL(`/og/${image}.png`, Astro.site) : new URL('/og.p
 // 2026-10-05: Meta DAX has its own section of the site (/metadax/, with the
 // showcase and the page for parents who homeschool), so the masthead leads
 // with it. Pages may pass `wide` for a slightly wider column.
+// 2026-12-22: a released page leaves pages still in preview out of its footer.
+const show = (href: string) => !isReleased(Astro.url.pathname) || isReleased(href);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -96,12 +99,12 @@ const ogImage = image ? new URL(`/og/${image}.png`, Astro.site) : new URL('/og.p
       <span>DAX Foundation</span>
       <span class="foot-links">
         {/* 2026-10-23 (Jason): Definitions and About live in the footer of every page */}
-        <a href="/definitions/">Definitions</a>
-        <a href="/about/">About</a>
+        {show("/definitions/") && <a href="/definitions/">Definitions</a>}
+        {show("/about/") && <a href="/about/">About</a>}
         {/* 2026-11-06 (Jason): the general contact area -- Contact is the hub,
             and links on to What this is, Press and Partners. These pages are
             findable by link, not promoted in search (noindex, follow). */}
-        <a href="/contact/">Contact</a>
+        {show("/contact/") && <a href="/contact/">Contact</a>}
         <a href="https://github.com/ObsidianDelta/published/tree/main/daxfoundation.org">Versioned, in public</a>
         <a href="https://jeyanandan.com/blog/how-i-publish/">How this is published</a>
         {/* 2026-11-05 (Jason): the Privacy and Security Policies are linked from every page */}

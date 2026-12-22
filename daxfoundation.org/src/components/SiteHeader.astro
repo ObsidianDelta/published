@@ -17,6 +17,7 @@ import "../styles/tokens.css";
 import "../styles/colour.css";
 import lenses from "../data/lenses.json";
 import runRoutes from "../data/run-routes.json";
+import { isReleased } from "../../lib-functions/released.js";
 
 const path = Astro.url.pathname;
 const RUNS = [
@@ -28,11 +29,15 @@ const RUNS = [
 // 2026-10-23 (Jason, late): only Meta DAX stands in the menu; Nova DAX, Skippy DAX
 // and the Constraint Protocol sit in one drop-down; Writing is called Publications
 // (the address stays /writing/); Definitions and About moved to every page's footer.
-const LEAD = RUNS[0];
-const DROP = RUNS.slice(1);
+// 2026-12-22: on a released page the menu shows only what is released, so Meta DAX
+// opens its own section and the runs still in preview are left out. Preview pages keep
+// the whole menu.
+const open = isReleased(path);
+const LEAD = open ? { ...RUNS[0], href: "/metadax/" } : RUNS[0];
+const DROP = open ? RUNS.slice(1).filter((r) => isReleased(r.href)) : RUNS.slice(1);
 const MORE = [
   { label: "Publications", href: "/writing/" },
-];
+].filter((m) => !open || isReleased(m.href));
 const here = (href: string) => path === href || (href !== "/" && path.startsWith(href));
 // 2026-10-24 (Jason): a new visitor starts on "Give it to me straight" (lens id kid)
 const start = lenses.find((l) => l.id === "kid")!;
@@ -75,7 +80,7 @@ const start = lenses.find((l) => l.id === "kid")!;
   <nav class="nav" aria-label="Site">
     <a class:list={["run", { on: here(LEAD.href) }]} href={LEAD.href} style={`--c: var(${LEAD.colour})`}
       aria-current={here(LEAD.href) ? "page" : undefined}>{LEAD.label}</a>
-    <details class:list={["drop", { on: DROP.some((r) => here(r.href)) }]} data-drop>
+    {DROP.length > 0 && <details class:list={["drop", { on: DROP.some((r) => here(r.href)) }]} data-drop>
       <summary>
         <span class="drop-dots" aria-hidden="true">{DROP.map((r) => <i style={`--c: var(${r.colour})`}></i>)}</span>
         More <span class="drop-caret" aria-hidden="true">▾</span>
@@ -86,8 +91,8 @@ const start = lenses.find((l) => l.id === "kid")!;
             aria-current={here(r.href) ? "page" : undefined}>{r.label}</a>
         ))}
       </div>
-    </details>
-    <span class="sep" aria-hidden="true"></span>
+    </details>}
+    {MORE.length > 0 && <span class="sep" aria-hidden="true"></span>}
     {MORE.map((m) => (
       <a class:list={["more", { on: here(m.href) }]} href={m.href}
         aria-current={here(m.href) ? "page" : undefined}>{m.label}</a>

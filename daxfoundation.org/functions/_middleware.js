@@ -6,6 +6,7 @@
 //   - keeps /gift/ and everything the gift needs working exactly as before
 //     (the gift is a self-contained SPA under /gift/**; its only out-of-tree
 //     dependency is /favicon.svg, and crawlers need /robots.txt);
+//   - serves whatever lib-functions/released.js lists (2026-12-22: /metadax/ and the policies);
 //   - redirects every other path with 302 -> /gift/;
 //   - stamps X-Robots-Tag: noindex, nofollow on every response (redirects AND
 //     the gift's own pages/assets), so nothing on the host is indexable.
@@ -23,23 +24,15 @@
 // the page's Open Graph tags. The per-share OG card Function (functions/gift/
 // index.js) still runs for /gift/ via context.next().
 
+import { isReleased } from '../lib-functions/released.js';
+
 const NOINDEX = 'noindex, nofollow';
 
 /**
- * True for paths that must keep being served (not redirected):
- *   - the gift SPA and all of its assets under /gift/** (plus the bare /gift);
- *   - /favicon.svg, the only root asset the gift page references;
- *   - /robots.txt, which crawlers must be able to read as "Disallow: /".
- * Everything else is redirected to /gift/.
+ * True for paths that must keep being served (not redirected). The list of what is
+ * out of the preview lives in lib-functions/released.js. Everything else is redirected to /gift/.
  */
-export function isAllowed(pathname) {
-  return (
-    pathname === '/gift' ||
-    pathname.startsWith('/gift/') ||
-    pathname === '/favicon.svg' ||
-    pathname === '/robots.txt'
-  );
-}
+export const isAllowed = isReleased;
 
 export async function onRequest(context) {
   const { request } = context;

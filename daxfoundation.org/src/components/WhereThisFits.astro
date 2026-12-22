@@ -10,6 +10,7 @@
 import siteMap from "../data/site-map.json";
 import runRoutes from "../data/run-routes.json";
 import { getCollectionChapters } from "../lib/explain/chapters.js";
+import { isReleased } from "../../lib-functions/released.js";
 
 interface Props { title?: string }
 const { title = "" } = Astro.props;
@@ -68,7 +69,13 @@ if (entry && path !== "/") {
     const up = "/" + parts.slice(0, i).join("/") + "/";
     if (SECTION[up]) crumbs.push({ label: SECTION[up], href: up });
   }
-  crumbs.push({ label: SECTION[path] ?? clean(title) });
+  // 2026-12-22: a released page leaves out the steps that are still in preview, and
+  // its own section takes the run's colour and name.
+  if (isReleased(path)) {
+    crumbs = crumbs.filter((c) => c.href && isReleased(c.href));
+    if (crumbs[0]?.href === "/metadax/") crumbs[0] = { label: RUN.metadax.label, href: "/metadax/", run: true };
+  }
+  if (crumbs.length > 0 || !isReleased(path)) crumbs.push({ label: SECTION[path] ?? clean(title) });
 }
 ---
 {crumbs.length > 0 && (
