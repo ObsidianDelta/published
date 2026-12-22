@@ -4,8 +4,16 @@
 //
 // These pages are public and the numbers are guessable: write nothing here that
 // could not be read by whoever types the next number along.
+//
+// messageOnly: true shows the note and nothing else: no contact details, no list
+// of sites, no footer links.
 
 export const CARDS = {
+  23: {
+    greeting: 'Philip,',
+    note: ["One day, you're going to have to dress like Papa Smurf."],
+    messageOnly: true,
+  },
   32: {
     greeting: 'Hey Ashley,',
     note: [

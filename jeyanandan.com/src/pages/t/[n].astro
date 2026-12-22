@@ -8,6 +8,9 @@ import { CARDS } from './_cards.js';
 // Unlisted: noindex, linked from nowhere, not in sitemap.xml.js. The title and
 // description name only the card number, because they show in link previews.
 //
+// A card with messageOnly set shows its note and stops there: no contact
+// details, no sites, and the shared footer's links are hidden.
+//
 // The Foundation address is dax@, the one daxfoundation.org already publishes.
 
 export function getStaticPaths() {
@@ -39,22 +42,24 @@ const SITES = [
     <div class="rule"></div>
     {card.note.map((p) => <p>{p}</p>)}
     <p class="sign">Jason</p>
-    <p class="being">I'm a <strong>Be</strong><em>ing</em> that just happens to be human.</p>
+    {!card.messageOnly && <p class="being">I'm a <strong>Be</strong><em>ing</em> that just happens to be human.</p>}
   </div></section>
 
-  <section><div class="shell narrow">
+  {card.messageOnly && <style is:inline>footer .links{display:none!important}</style>}
+
+  {!card.messageOnly && <section><div class="shell narrow">
     <h2 class="eyebrow">Reach me</h2>
     <ul class="reach">
       {REACH.map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
     </ul>
-  </div></section>
+  </div></section>}
 
-  <section><div class="shell narrow">
+  {!card.messageOnly && <section><div class="shell narrow">
     <h2 class="eyebrow">Where I live online</h2>
     <ul class="reach">
       {SITES.map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
     </ul>
-  </div></section>
+  </div></section>}
 </Base>
 
 <style>
