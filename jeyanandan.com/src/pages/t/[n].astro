@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CARDS } from './_cards.js';
+
+// /t/<n>/ -- where the QR code on a printed card lands. One page per entry in
+// ./_cards.js; a number with no entry is still the site's 404.
+//
+// Unlisted: noindex, linked from nowhere, not in sitemap.xml.js. The title and
+// description name only the card number, because they show in link previews.
+//
+// The Foundation address is dax@, the one daxfoundation.org already publishes.
+
+export function getStaticPaths() {
+  return Object.entries(CARDS).map(([n, card]) => ({ params: { n }, props: { card } }));
+}
+
+const { n } = Astro.params;
+const { card } = Astro.props;
+
+const REACH = [
+  { label: 'Call or text', text: '416-294-6498', href: 'tel:+14162946498' },
+  { label: 'Email', text: 'jason@obsidiandelta.com', href: 'mailto:jason@obsidiandelta.com' },
+  { label: 'Email, Foundation', text: 'dax@daxfoundation.org', href: 'mailto:dax@daxfoundation.org' },
+  { label: 'LinkedIn', text: 'jasonjeyanandan', href: 'https://www.linkedin.com/in/jasonjeyanandan' },
+];
+
+const SITES = [
+  { label: 'Me', text: 'jeyanandan.com', href: '/' },
+  { label: 'The company', text: 'obsidiandelta.com', href: 'https://www.obsidiandelta.com' },
+  { label: 'The Foundation', text: 'daxfoundation.org', href: 'https://daxfoundation.org' },
+  { label: 'Maddie', text: 'formaddie.com', href: 'https://formaddie.com' },
+  { label: 'Ko-fi', text: 'ko-fi.com/jeyanandan', href: 'https://ko-fi.com/jeyanandan' },
+];
+---
+<Base title={`Card No. ${n}`} description="A card from Jason Jeyanandan." noindex={true}>
+  <section class="note"><div class="shell narrow">
+    <p class="eyebrow">Card No. {String(n).padStart(6, '0')}</p>
+    <h1>{card.greeting}</h1>
+    <div class="rule"></div>
+    {card.note.map((p) => <p>{p}</p>)}
+    <p class="sign">Jason</p>
+    <p class="being">I'm a <strong>Be</strong><em>ing</em> that just happens to be human.</p>
+  </div></section>
+
+  <section><div class="shell narrow">
+    <h2 class="eyebrow">Reach me</h2>
+    <ul class="reach">
+      {REACH.map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
+    </ul>
+  </div></section>
+
+  <section><div class="shell narrow">
+    <h2 class="eyebrow">Where I live online</h2>
+    <ul class="reach">
+      {SITES.map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
+    </ul>
+  </div></section>
+</Base>
+
+<style>
+.note{padding-top:clamp(2.25rem,7vw,4.5rem)}
+section{padding-bottom:clamp(1.75rem,5vw,3rem)}
+.sign{font-style:italic;font-size:1.7rem;line-height:1.2;color:var(--orange);margin:1.6rem 0 .3rem}
+.being{color:var(--strong);margin:0}
+.being strong,.being em{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:.16em}
+.reach{list-style:none;margin:0;padding:0}
+.reach li{border-top:1px solid var(--line);padding:.7rem 0}
+.reach span{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.reach a{display:block;padding:.2rem 0;font-family:var(--sans);font-weight:600;font-size:1.12rem;color:var(--strong);text-decoration:none;overflow-wrap:anywhere}
+.reach a:hover{color:var(--orange)}
+</style>
