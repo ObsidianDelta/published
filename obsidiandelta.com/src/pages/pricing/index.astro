@@ -12,7 +12,8 @@ import Base from '../../layouts/Base.astro';
 //
 // Showcase rule: client names stay OFF the public site until each business consents.
 // The demos are described only as EMBER (a restaurant), SCRY (an electronics showroom
-// TV wall), TRIAD (a three-store retailer). No links to the private demos.
+// TV wall), TRIAD (a three-store retailer). 2026-12-23 (Jason): demos public at /lab/,
+// anonymized (no client names, sample businesses and products).
 //
 // WebMCP tools are registered at the bottom of this page: get_price_book and
 // get_pricing_band(country). document.modelContext first, navigator.modelContext as a
@@ -311,11 +312,11 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
     <!-- Showcase (names stay off the public site until consent) -->
     <section class="block" aria-labelledby="work-h">
       <h2 id="work-h">The work, Phase 0</h2>
-      <p class="lead">Three local businesses, three working simulations, each running off one backend. Client names stay private until each business is ready to be named.</p>
+      <p class="lead">Three working simulations, each running off one backend. Open any of them in your browser; the businesses and products in them are sample data.</p>
       <div class="showcase">
-        <div class="show"><h3>EMBER</h3><p class="mute">A restaurant. Bilingual menu and ordering with no delivery-app commission; phone orders in any language and AI-assistant orders land on the same kitchen ticket.</p></div>
-        <div class="show"><h3>SCRY</h3><p class="mute">An electronics showroom TV wall. Scan once, opt in, and the screen talks to the shopper about their room, their shows and their budget. The floor team gets a heads-up when they stop.</p></div>
-        <div class="show"><h3>TRIAD</h3><p class="mute">A three-store retailer. One control panel for every menu board, with live stock across all three stores and holds sent to the customer’s own phone, never the public screen.</p></div>
+        <div class="show"><h3>EMBER</h3><p class="mute">A restaurant. Bilingual menu and ordering with no delivery-app commission; phone orders in any language and AI-assistant orders land on the same kitchen ticket.</p><p><a class="prose-link" href="/lab/ember.html">Try the simulation &rarr;</a></p></div>
+        <div class="show"><h3>SCRY</h3><p class="mute">An electronics showroom TV wall. Scan once, opt in, and the screen talks to the shopper about their room, their shows and their budget. The floor team gets a heads-up when they stop.</p><p><a class="prose-link" href="/lab/scry.html">Try the simulation &rarr;</a></p></div>
+        <div class="show"><h3>TRIAD</h3><p class="mute">A three-store retailer. One control panel for every menu board, with live stock across all three stores and holds sent to the customer’s own phone, never the public screen.</p><p><a class="prose-link" href="/lab/triad.html">Try the simulation &rarr;</a></p></div>
       </div>
     </section>
 

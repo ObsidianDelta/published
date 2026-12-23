@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>SCRY · TV wall concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#000);--ink:light-dark(#0f141c,#e8ecf2);--mute:light-dark(#5a6472,#97a2b3);--card:light-dark(#fff,#111);--line:light-dark(#e5e5e5,#262626);--orange:#E89339;--blue:#C73E2D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.tag{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#000;color:#e8ecf2;padding:28px 0 24px;border-bottom:3px solid var(--orange)}
+.top a{color:#e8ecf2}.crumb{font-size:14px;opacity:.8;margin-bottom:10px}
+.top h1{font-size:clamp(32px,5vw,50px)}.top p{max-width:72ch;margin:8px 0 0;opacity:.85}
+</style>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="/#delivery">Obsidian Delta</a> / SCRY</div>
+<h1>SCRY: the TV wall that walks with you</h1>
+<p>A working simulation for the TV display area of a furniture and electronics showroom. The shopper scans once and opts in. As they walk the wall, the screen in front of them shows their room, their shows and their budget, and the floor team gets a heads-up when they slow down.</p>
+</div></header>
+
+<style>
+.floor{background:#000;padding:22px 0 26px}
+.wall{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end}
+.tv{aspect-ratio:16/9;border-radius:6px;background:#0d0d0d;border:2px solid #262626;position:relative;overflow:hidden;color:#fff;transition:border-color .3s,box-shadow .3s}
+.tv .scr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6px;font-size:10px;line-height:1.2;background:#111;transition:background .5s}
+.tv .sz{position:absolute;top:4px;left:6px;font:600 10px Inter;opacity:.7}
+.tv.on{border-color:var(--orange);box-shadow:0 0 24px rgba(232,147,57,.55)}
+.tv.on .scr{background:linear-gradient(160deg,#C73E2D,#E89339)}
+.tv.on b{font-family:"Space Grotesk";font-size:clamp(10px,1.3vw,15px)}
+.lane{position:relative;height:70px;margin-top:10px;border-top:1px dashed #333}
+.who{position:absolute;top:14px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font:700 14px "Space Grotesk";color:#000;transition:left .25s linear;box-shadow:0 0 0 8px rgba(232,147,57,.18)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;color:#c9d2df}
+.ctl input[type=range]{flex:1 1 240px;accent-color:var(--orange);min-height:44px}
+.ctl button{background:#1a1a1a;color:#e8ecf2}
+.ctl button.pri{background:var(--orange);color:#000}
+.hint{color:#8d98a8;font-size:13px;margin-top:4px}
+</style>
+<section class="floor"><div class="wrap">
+ <div class="wall" id="wall"></div>
+ <div class="lane" id="lane"><div class="who" id="who" style="left:4%">?</div></div>
+ <div class="ctl">
+  <button class="pri" id="scanBtn">Scan QR at the entrance</button>
+  <label for="pos" style="font-size:14px">Walk the wall</label>
+  <input id="pos" type="range" min="0" max="100" value="4" disabled>
+  <button id="autoBtn" disabled>Auto-walk</button>
+ </div>
+ <div class="hint" id="hint">The screens play the regular store loop until someone opts in.</div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;padding:24px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{font-size:21px;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}
+.feed{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto}
+.ev{border-left:3px solid var(--blue);padding:4px 10px;font-size:14px}
+.ev.hot{border-color:var(--orange)}
+.ev small{display:block;color:var(--mute)}
+.forget{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(5,8,12,.7);display:none;place-items:center;padding:16px;z-index:9}
+.modal.show{display:grid}
+.sheet{background:var(--card);color:var(--ink);border-radius:20px;max-width:420px;width:100%;padding:22px}
+.sheet h3{font-size:24px}
+.sheet input[type=text]{width:100%;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink);margin:8px 0}
+.sheet label.c{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0}
+.sheet .row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.sheet .row button{background:var(--line);color:var(--ink)}.sheet .row .pri{background:var(--orange);color:#000}
+</style>
+<section class="wrap cols">
+ <div class="panel"><h3>Shopper (their phone)</h3><div id="prof" class="tag">Nobody has opted in yet. The wall is in normal mode.</div><button class="forget" id="forgetBtn" hidden>Forget me now</button></div>
+ <div class="panel"><h3>Floor team tablet</h3><div class="feed" id="feed" aria-live="polite"><div class="tag">Quiet floor.</div></div></div>
+ <div class="panel"><h3>How it works</h3>
+  <ol style="margin:0;padding-left:20px;font-size:15px">
+   <li>The shopper scans the QR code and enters their DAX ID or a first name, then says yes to personalization.</li>
+   <li>A location feed reports where they are along the wall. A tag-based feed (AirTag-style or UWB) plugs in later. In this demo, the slider stands in for it.</li>
+   <li>The nearest screen switches to their content. The other screens keep the regular loop.</li>
+   <li>Leaving the store, or tapping "Forget me", wipes the session.</li>
+  </ol></div>
+</section>
+
+<style>
+.dev{padding:6px 0 40px}
+.dev pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.foot{border-top:1px solid var(--line);padding:18px 0 34px;font-size:13px;color:var(--mute)}
+</style>
+<section class="wrap dev"><div class="two">
+ <div><h2 style="font-size:26px">Location interface (stub)</h2><p class="tag">This is the interface the tag hardware will plug into later. It isn't designed or built yet.</p>
+<pre>interface LocationFeed {
+  // x along the wall in metres, plus confidence 0..1
+  onPosition(cb: (p: { session: string; x: number; conf: number }) =&gt; void): void
+  stop(session: string): void
+}
+// Phase 0: SliderFeed (this page)
+// Later:  TagFeed (AirTag-style / UWB anchors per TV)</pre></div>
+ <div><h2 style="font-size:26px">WebMCP tools</h2><p class="tag" id="wm">Checking browser support…</p><pre id="toolList"></pre></div>
+</div></section>
+<footer class="wrap foot">Concept demonstration by Obsidian Delta. The showroom, models, prices and the shopper are sample data. Personalization only runs with the shopper's explicit opt-in.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
+ <h3 id="mt">Welcome to the TV wall</h3>
+ <p class="tag">Let the screens tailor what they show you. Nothing is stored after you leave.</p>
+ <label for="dax">DAX ID or first name</label><input id="dax" type="text" value="Alex" autocomplete="off">
+ <label class="c"><input type="checkbox" id="ok" checked> Show me picks for my room on the screens I walk past</label>
+ <label class="c"><input type="checkbox" id="staff" checked> Let a team member know if I want help</label>
+ <div class="row"><button id="cancel">Not now</button><button class="pri" id="go">Personalize</button></div>
+</div></div>
+
+<script>
+{
+const TV=[{s:43,p:449,n:"4K LED"},{s:50,p:549,n:"4K LED"},{s:55,p:699,n:"4K QLED"},{s:55,p:1099,n:"OLED"},{s:65,p:1199,n:"4K QLED"},{s:65,p:1899,n:"OLED"},{s:75,p:1799,n:"Mini-LED"},{s:85,p:2799,n:"Mini-LED"}];
+const LOOP=["Holiday prices","Big game ready","Movie night","Brighter rooms","Gaming at 120 Hz"];
+const P={name:"Alex",room:"Living room, couch about 11 ft from the wall",watch:"Hockey, movies, PS5",budget:"$1,500 to $2,000",ideal:65};
+let me=null,cur=-1,timer=null,lastDwell=0;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function drawWall(){$("wall").innerHTML=TV.map((t,i)=>{const on=me&&i==cur,f=on?fit(t):null;return `<div class="tv${on?" on":""}" style="height:${40+t.s*.9}px"><span class="sz">${t.s}"</span><div class="scr">${on?`<b>${esc(me.name)}, ${esc(f.h)}</b><span>${esc(f.d)}</span>`:`<span>${LOOP[i%LOOP.length]}</span><span style="opacity:.6">${t.n} · $${t.p.toLocaleString()}</span>`}</div></div>`}).join("")}
+function fit(t){const lo=1500,hi=2000;if(t.s==P.ideal&&t.p<=hi)return{h:"this is the one for your room",d:`${t.s}" ${t.n} · $${t.p.toLocaleString()} · fits an 11 ft couch. Hockey at 120 Hz.`};if(t.p>hi)return{h:"a step above your budget",d:`${t.s}" ${t.n} · $${t.p.toLocaleString()}. The ${P.ideal}" two screens back saves $${(t.p-1199).toLocaleString()}.`};if(t.s<55)return{h:"small for an 11 ft couch",d:`Most people at your distance pick 65". Keep walking →`};return{h:"close match",d:`${t.s}" ${t.n} · $${t.p.toLocaleString()}. Your PS5 plays 4K at 120 Hz on this one.`}}
+function log(t,hot){const f=$("feed");if(f.querySelector(".tag"))f.innerHTML="";const d=document.createElement("div");d.className="ev"+(hot?" hot":"");d.innerHTML=`${esc(t)}<small>${new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"})}</small>`;f.prepend(d)}
+function move(v){const el=$("who");el.style.left=v+"%";const i=Math.min(7,Math.max(0,Math.round(v/100*8-.5)));if(me&&i!=cur){cur=i;drawWall();lastDwell=Date.now();log(`${me.name} is at the ${TV[i].s}" ${TV[i].n}`)}}
+$("pos").addEventListener("input",e=>move(+e.target.value));
+$("scanBtn").addEventListener("click",()=>{$("modal").classList.add("show");$("dax").focus()});
+$("cancel").addEventListener("click",()=>$("modal").classList.remove("show"));
+$("go").addEventListener("click",()=>{if(!$("ok").checked){$("modal").classList.remove("show");return}me={name:$("dax").value.trim()||"Guest",staff:$("staff").checked};$("modal").classList.remove("show");$("who").textContent=me.name[0].toUpperCase();$("pos").disabled=false;$("autoBtn").disabled=false;$("forgetBtn").hidden=false;
+$("prof").innerHTML=`<dl class="kv"><dt>Hello</dt><dd>${esc(me.name)}</dd><dt>Room</dt><dd>${P.room}</dd><dt>Watches</dt><dd>${P.watch}</dd><dt>Budget</dt><dd>${P.budget}</dd></dl><p class="tag">Sample profile. Real profiles come from what the shopper chooses to share with their DAX ID.</p>`;
+$("hint").textContent="Drag the slider or press Auto-walk. The screen in front of them changes.";log(`${me.name} opted in at the entrance${me.staff?". Open to help.":"."}`,true);cur=-1;move(+$("pos").value)});
+$("autoBtn").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;$("autoBtn").textContent="Auto-walk";return}$("autoBtn").textContent="Stop";let v=+$("pos").value;timer=setInterval(()=>{v+=1.2;if(v>96){v=96;clearInterval(timer);timer=null;$("autoBtn").textContent="Auto-walk"}$("pos").value=v;move(v)},matchMedia("(prefers-reduced-motion:reduce)").matches?20:160)});
+setInterval(()=>{if(me&&me.staff&&cur>=0&&lastDwell&&Date.now()-lastDwell>4000){const t=TV[cur];log(`${me.name} has stopped at the ${t.s}" ${t.n} ($${t.p.toLocaleString()}). Good time to say hi.`,true);lastDwell=0}},1000);
+$("forgetBtn").addEventListener("click",()=>{log(`${me.name}'s session was wiped at their request`);me=null;cur=-1;$("who").textContent="?";$("pos").disabled=true;$("autoBtn").disabled=true;$("forgetBtn").hidden=true;$("prof").textContent="Session wiped. Nothing kept.";drawWall()});
+const tools=[{name:"recommend_tv",description:"Recommend TV sizes and models for a room.",inputSchema:{type:"object",properties:{distance_ft:{type:"number"},budget_max:{type:"number"}},required:["distance_ft"]},execute:async({distance_ft,budget_max})=>{const ideal=distance_ft>=10?65:distance_ft>=7?55:43;const r=TV.filter(t=>t.s>=ideal&&(!budget_max||t.p<=budget_max));return{content:[{type:"text",text:JSON.stringify(r)}]}}},
+{name:"compare_tvs",description:"Compare models on the wall by size.",inputSchema:{type:"object",properties:{sizes:{type:"array",items:{type:"integer"}}}},execute:async({sizes})=>({content:[{type:"text",text:JSON.stringify(TV.filter(t=>!sizes||sizes.includes(t.s)))}]})},
+{name:"request_associate",description:"Ask a floor team member to come to the shopper.",inputSchema:{type:"object",properties:{note:{type:"string"}}},execute:async({note})=>{log("Assistance requested by AI assistant: "+(note||""),true);return{content:[{type:"text",text:"A team member has been notified (simulation)."}]}}}];
+$("toolList").textContent=tools.map(t=>`${t.name}\n  ${t.description}\n  input: ${JSON.stringify(t.inputSchema.properties)}`).join("\n\n");
+try{const mc=document.modelContext||navigator.modelContext;if(mc&&mc.registerTool){tools.forEach(t=>mc.registerTool(t));$("wm").textContent="Live: these tools are registered in this browser."}else $("wm").textContent="This browser doesn't support WebMCP yet, so this shows what an agent would see."}catch(e){$("wm").textContent="WebMCP was refused in this frame, so this shows what an agent would see."}
+drawWall();
+}
+</script>
+</body>
+</html>

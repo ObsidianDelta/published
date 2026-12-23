@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>TRIAD · three-store network concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#000);--ink:light-dark(#15131f,#ebe8f4);--mute:light-dark(#5f5a72,#a29cb8);--card:light-dark(#fff,#111);--line:light-dark(#e5e5e5,#262626);--vio:#C73E2D;--orange:#E89339}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.tag{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#000;color:#FAFAFA;padding:28px 0 24px}
+.top a{color:#FAFAFA}.crumb{font-size:14px;opacity:.8;margin-bottom:10px}
+.top h1{font-size:clamp(32px,5vw,50px)}.top p{max-width:72ch;margin:8px 0 0;opacity:.88}
+</style>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="/#delivery">Obsidian Delta</a> / TRIAD</div>
+<h1>TRIAD: three stores, one screen network</h1>
+<p>A working simulation for a retailer with three stores. One control panel updates the menu boards in every store at once, stock is live across all three, and returning customers who verify their DAX ID get their picks on their own phone. Nothing personal ever goes on the public screen.</p>
+</div></header>
+
+<style>
+.net{background:#000;padding:24px 0}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.board{background:#0d0d0d;border:2px solid #2a2a2a;border-radius:10px;color:#FAFAFA;padding:14px;aspect-ratio:16/10;display:flex;flex-direction:column;transition:border-color .3s}
+.board.flash{border-color:var(--orange)}
+.board h3{font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.board h3 span{font:600 11px Inter;background:#2a2a2a;padding:2px 8px;border-radius:999px}
+.board ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;flex:1;overflow:hidden}
+.board li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #1f1f1f}
+.board li.out{opacity:.4;text-decoration:line-through}
+.board li .new{color:var(--orange);font-weight:700;font-size:11px;margin-left:6px}
+.board .ban{font-size:13px;background:var(--vio);border-radius:6px;padding:6px 8px;margin-top:6px}
+.age{font-size:11px;opacity:.7;margin-top:6px}
+</style>
+<section class="net"><div class="wrap">
+ <div class="boards" id="boards"></div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;padding:24px 0}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{font-size:21px;margin-bottom:8px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+.form label{font-size:13px;color:var(--mute);display:block}
+.form select,.form input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
+.pri{background:var(--vio);color:#fff}
+.sec{background:var(--line);color:var(--ink)}
+.stock{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.stock th,.stock td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.stock td.n{text-align:right;font-variant-numeric:tabular-nums}
+.low{color:#d4583b;font-weight:700}
+.phone{background:#08070d;border-radius:34px;padding:10px;max-width:340px;margin:0 auto}
+.ps{background:var(--card);border-radius:26px;min-height:520px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ps h4{font:700 22px "Space Grotesk";margin:0}
+.pick{border:1px solid var(--line);border-radius:12px;padding:10px}
+.pick b{display:block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+<section class="wrap cols">
+ <div class="panel">
+  <h3>Owner control panel</h3>
+  <p class="tag" style="margin-top:0">Change something once and it goes to one store or all three, in seconds.</p>
+  <div class="form">
+   <div><label for="prod">Product</label><select id="prod"></select></div>
+   <div><label for="price">New price ($)</label><input id="price" type="number" step="0.01" min="0"></div>
+   <div><label for="where">Send to</label><select id="where"><option value="all">All three stores</option><option value="0">Store A</option><option value="1">Store B</option><option value="2">Store C</option></select></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+   <button class="pri" id="pushPrice">Update price</button>
+   <button class="sec" id="markNew">Mark as new arrival</button>
+   <button class="sec" id="banner">Send store notice</button>
+  </div>
+  <table class="stock stack" id="stock"></table>
+  <p class="tag">Sample products and stock.</p>
+ </div>
+ <div>
+  <div class="phone"><div class="ps" id="ps"></div></div>
+  <p class="tag" style="text-align:center">The customer's own phone, after they scan the QR code at the counter.</p>
+ </div>
+</section>
+
+<style>
+.dev{padding:0 0 40px}
+.dev pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.note{border-left:4px solid var(--orange);padding:10px 14px;background:var(--card);border-radius:8px}
+.foot{border-top:1px solid var(--line);padding:18px 0 34px;font-size:13px;color:var(--mute)}
+</style>
+<section class="wrap dev"><div class="two">
+ <div><h2 style="font-size:26px">Built for privacy</h2>
+  <div class="note"><p style="margin:0 0 8px">Personalization only starts after the customer confirms their DAX ID. Where a product is age-restricted, the same check can confirm age, set per province.</p><p style="margin:0 0 8px">Public screens show the store menu only, with no names, no history and no "your usual".</p><p style="margin:0">Wording on screens follows the rules for each product category, checked with the owner before launch.</p></div></div>
+ <div><h2 style="font-size:26px">WebMCP tools</h2><p class="tag" id="wm">Checking browser support…</p><pre id="toolList"></pre></div>
+</div></section>
+<footer class="wrap foot">Concept demonstration by Obsidian Delta. The stores, products, prices, stock, store labels and the customer are sample data.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const S=["Store A","Store B","Store C"];
+let P=[{id:"pk",n:"Loose-leaf tea, 100 g",p:14.99,st:[8,3,5]},{id:"pd",n:"Cold brew, 2-pack",p:7.99,st:[22,2,14]},{id:"co",n:"Whole-bean coffee, 340 g",p:17.99,st:[10,9,0]},{id:"el",n:"Matcha tin, 30 g",p:19.99,st:[15,6,11]},{id:"bt",n:"Pour-over kettle",p:59.99,st:[4,1,3]},{id:"ch",n:"Reusable cup",p:9.99,st:[12,7,6]}];
+let neu=new Set(),notice=["","",""],me=null,here=1,holds=[];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+function boards(flash){$("boards").innerHTML=S.map((s,i)=>`<div class="board${flash&&flash.includes(i)?" flash":""}"><h3>${s}<span>${me&&here==i?"Customer at counter":"Live"}</span></h3><ul>${P.map(p=>`<li class="${p.st[i]?"":"out"}"><span>${esc(p.n)}${neu.has(p.id)?'<span class="new">NEW</span>':""}</span><span>$${p.p.toFixed(2)}</span></li>`).join("")}</ul>${notice[i]?`<div class="ban">${esc(notice[i])}</div>`:""}<div class="age">Verified customers only.</div></div>`).join("");if(flash)setTimeout(()=>document.querySelectorAll(".board.flash").forEach(b=>b.classList.remove("flash")),900)}
+function stock(){$("stock").innerHTML=`<thead><tr><th>Product</th>${S.map(s=>`<th>${s}</th>`).join("")}</tr></thead><tbody>${P.map(p=>`<tr><td>${esc(p.n)}</td>${p.st.map(n=>`<td class="n ${n<=2?"low":""}">${n}</td>`).join("")}</tr>`).join("")}</tbody>`}
+function opts(){$("prod").innerHTML=P.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join("");$("price").value=P[0].p}
+$("prod").addEventListener("change",()=>{$("price").value=P.find(p=>p.id==$("prod").value).p});
+const targets=()=>$("where").value=="all"?[0,1,2]:[+$("where").value];
+$("pushPrice").addEventListener("click",()=>{const p=P.find(x=>x.id==$("prod").value),v=parseFloat($("price").value);if(!(v>=0))return;p.p=v;boards(targets());phone();toast(`Price sent to ${targets().map(i=>S[i]).join(", ")}`)});
+$("markNew").addEventListener("click",()=>{neu.add($("prod").value);boards(targets());toast("Marked as a new arrival")});
+$("banner").addEventListener("click",()=>{targets().forEach(i=>notice[i]="Holiday hours: open until 9 PM, Dec 23");boards(targets());toast("Store notice sent")});
+function phone(){const ps=$("ps");if(!me){ps.innerHTML=`<h4>Welcome</h4><p class="tag" style="margin:0">Scan, enter your DAX ID, and your picks show up here on your phone, not on the store screens.</p><label class="tag" for="dx">DAX ID</label><input id="dx" value="DAX-S-1186" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)"><label class="tag" for="st">I'm at</label><select id="st" style="min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)">${S.map((s,i)=>`<option value="${i}"${i==here?" selected":""}>${s}</option>`).join("")}</select><button class="pri" id="verify">Verify and continue</button><p class="tag">Verified customers only. Without a DAX ID, nothing personal is shown.</p>`;$("verify").addEventListener("click",()=>{here=+$("st").value;me={name:"Sam",id:$("dx").value,usual:["pd","co"]};phone();boards([here]);toast("Verified through DAX ID (simulated)")});return}
+const rows=me.usual.map(id=>{const p=P.find(x=>x.id==id),n=p.st[here],alt=p.st.map((v,i)=>[v,i]).filter(([v,i])=>i!=here&&v>0).sort((a,b)=>b[0]-a[0])[0];return `<div class="pick"><b>${esc(p.n)}</b><span class="tag">$${p.p.toFixed(2)} · ${n?`${n} in stock here`:`<span class="low">Out of stock here</span>${alt?` · ${alt[0]} at ${S[alt[1]]}`:""}`}</span>${!n&&alt?`<button class="sec" data-hold="${p.id}" data-at="${alt[1]}" style="margin-top:6px;width:100%">Hold one at ${S[alt[1]]}</button>`:""}</div>`}).join("");
+ps.innerHTML=`<h4>Welcome back, ${esc(me.name)}</h4><span class="tag">${esc(me.id)} · verified · ${S[here]}</span><b style="margin-top:6px">Your usual</b>${rows}${holds.length?`<div class="pick"><b>Held for you</b><span class="tag">${holds.map(esc).join("<br>")}</span></div>`:""}<button class="sec" id="out" style="margin-top:auto">Sign out and forget this visit</button>`;
+ps.querySelectorAll("[data-hold]").forEach(b=>b.addEventListener("click",()=>{const p=P.find(x=>x.id==b.dataset.hold),i=+b.dataset.at;p.st[i]--;holds.push(`${p.n} at ${S[i]}, for 24 h`);stock();boards([i]);phone();toast(`Held at ${S[i]}`)}));
+$("out").addEventListener("click",()=>{me=null;holds=[];phone();boards();toast("Visit forgotten")})}
+const tools=[{name:"get_menu",description:"Products and prices at a store.",inputSchema:{type:"object",properties:{store:{type:"string",enum:S}}},execute:async({store})=>{const i=Math.max(0,S.indexOf(store));return{content:[{type:"text",text:JSON.stringify(P.map(p=>({id:p.id,name:p.n,price:p.p,in_stock:p.st[i]})))}]}}},
+{name:"check_stock",description:"Stock of one product across all three stores.",inputSchema:{type:"object",properties:{product_id:{type:"string"}},required:["product_id"]},execute:async({product_id})=>{const p=P.find(x=>x.id==product_id);return{content:[{type:"text",text:p?JSON.stringify(Object.fromEntries(S.map((s,i)=>[s,p.st[i]]))):"unknown product"}]}}},
+{name:"hold_item",description:"Hold one item for 24 hours at a store. Needs a verified customer session.",inputSchema:{type:"object",properties:{product_id:{type:"string"},store:{type:"string",enum:S}},required:["product_id","store"]},execute:async({product_id,store})=>{if(!me)return{content:[{type:"text",text:"Refused: no verified session."}]};const p=P.find(x=>x.id==product_id),i=S.indexOf(store);if(!p||i<0||!p.st[i])return{content:[{type:"text",text:"Not available."}]};p.st[i]--;holds.push(`${p.n} at ${S[i]}, for 24 h`);stock();boards([i]);phone();return{content:[{type:"text",text:"Held (simulation)."}]}}}];
+$("toolList").textContent=tools.map(t=>`${t.name}\n  ${t.description}\n  input: ${JSON.stringify(t.inputSchema.properties)}`).join("\n\n");
+try{const mc=document.modelContext||navigator.modelContext;if(mc&&mc.registerTool){tools.forEach(t=>mc.registerTool(t));$("wm").textContent="Live: these tools are registered in this browser."}else $("wm").textContent="This browser doesn't support WebMCP yet, so this shows what an agent would see."}catch(e){$("wm").textContent="WebMCP was refused in this frame, so this shows what an agent would see."}
+opts();stock();boards();phone();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em}}</style>
+</body>
+</html>

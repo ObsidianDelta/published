@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>EMBER · Restaurant ordering simulation</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#000);--ink:light-dark(#0a0a0a,#FAFAFA);--mute:light-dark(#555,#9a9a9a);--red:#C73E2D;--deep:#000;--orange:#E89339;--card:light-dark(#fff,#111);--line:light-dark(#e5e5e5,#262626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.tag{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#000;color:#fff7ea;padding:28px 0 26px}
+.top a{color:#fff7ea}
+.top h1{font-size:clamp(32px,5vw,50px)}
+.top p{max-width:70ch;margin:8px 0 0;opacity:.92}
+.crumb{font-size:14px;opacity:.85;margin-bottom:10px}
+</style>
+<header class="top"><div class="wrap">
+<div class="crumb"><a href="/#delivery">Obsidian Delta</a> / EMBER</div>
+<h1>EMBER: one kitchen ticket, every channel</h1>
+<p>A working simulation for a family restaurant and take-out. Customers order from the bilingual site, by phone in their own language, or through their AI assistant. Every order lands in the same kitchen queue, with no delivery-app commission.</p>
+</div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;padding:26px 0}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#000;border-radius:38px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-width:380px;width:100%;margin:0 auto}
+.screen{background:var(--card);border-radius:28px;height:680px;display:flex;flex-direction:column;overflow:hidden}
+.sh{background:var(--red);color:#fff;padding:16px 16px 12px}
+.sh h2{font-size:22px}
+.sh .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.lang{background:rgba(255,255,255,.18);color:#fff;padding:0 12px;min-height:36px;border-radius:999px;font-weight:600}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line)}
+.cats button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:0 12px;min-height:36px;border-radius:999px;white-space:nowrap;font-size:14px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.menu{flex:1;overflow-y:auto;padding:6px 12px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:center}
+.item b{display:block}
+.item small{color:var(--mute)}
+.add{background:var(--orange);color:#000;font-weight:700;padding:0 14px}
+.cart{border-top:1px solid var(--line);padding:12px;background:light-dark(#fafafa,#161616)}
+.cart .tot{display:flex;justify-content:space-between;font-weight:700}
+.cart select{font:inherit;font-size:16px;width:100%;min-height:44px;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.place{width:100%;background:var(--red);color:#fff;font-weight:700}
+.place:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<section class="wrap stage">
+<div>
+ <div class="phone"><div class="screen">
+  <div class="sh"><div class="row"><span id="openNow">Open now · 11 AM to 7 PM</span><button class="lang" id="langBtn" aria-label="Switch language">FR</button></div>
+   <h2 id="shTitle">Harbour Kitchen</h2><div style="font-size:13px;opacity:.9" id="shSub">Chinese food &amp; sushi · Pickup in 15 min</div></div>
+  <div class="cats" id="cats"></div>
+  <div class="menu" id="menu"></div>
+  <div class="cart">
+   <div class="tot"><span id="cartLbl">Your order</span><span id="cartTot">$0.00</span></div>
+   <div class="tag" id="cartList">Nothing yet</div>
+   <label class="tag" for="pickup" id="pickLbl">Pickup time</label>
+   <select id="pickup"></select>
+   <button class="place" id="placeBtn" disabled>Place pickup order</button>
+  </div>
+ </div></div>
+ <p class="tag" style="text-align:center">Sample menu and prices. The real menu goes in after a visit.</p>
+</div>
+
+<style>
+.side{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{font-size:22px;margin-bottom:6px}
+.chan{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chan button{background:var(--ink);color:var(--card);padding:0 16px;font-weight:600}
+.feed{margin-top:12px;display:flex;flex-direction:column;gap:6px;max-height:230px;overflow-y:auto;font-size:15px}
+.msg{padding:8px 12px;border-radius:12px;max-width:92%}
+.msg.c{background:light-dark(#f0f0f0,#1c1c1c);align-self:flex-start}
+.msg.s{background:var(--red);color:#fff;align-self:flex-end}
+.msg.t{font:13px/1.4 ui-monospace,Menlo,monospace;background:light-dark(#f0f4ff,#10172a);color:light-dark(#1b2a52,#b9c8f2);align-self:stretch;max-width:100%}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
+.tk{border-radius:12px;padding:12px;background:light-dark(#fff,#151515);border:2px dashed var(--line);animation:pop .4s ease}
+.tk.new{border-color:var(--orange)}
+.tk .h{display:flex;justify-content:space-between;font-weight:700}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--card)}
+.tk ul{margin:6px 0;padding-left:18px;font-size:14px}
+.tk button{min-height:36px;padding:0 10px;background:var(--orange);color:#000;font-weight:700;font-size:14px}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+</style>
+<div class="side">
+ <div class="panel">
+  <h3>Other ways in</h3>
+  <div class="tag">Run each channel and watch where the order ends up.</div>
+  <div class="chan">
+   <button id="callBtn">Phone call in French</button>
+   <button id="callVi">Phone call in Vietnamese</button>
+   <button id="aiBtn">AI assistant: "my usual"</button>
+  </div>
+  <div class="feed" id="feed" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <h3>Kitchen board</h3>
+  <div class="tag">One queue for everything: tablet by the wok, or printed tickets. <span id="tkCount">0 orders</span></div>
+  <div class="board" id="board"></div>
+ </div>
+</div>
+</section>
+
+<style>
+.band{background:#000;border-top:3px solid var(--orange);color:#f7ece4;padding:34px 0}
+.band h2{font-size:clamp(26px,4vw,38px)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:18px}
+.calc label{display:block;font-weight:600}
+.calc input{width:100%;accent-color:var(--orange)}
+.big{font-family:"Space Grotesk",sans-serif;font-size:42px;color:var(--orange);line-height:1}
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.bar{display:grid;grid-template-columns:120px 1fr 80px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:#e8402f}
+.bar i.g{background:var(--orange)}
+.src{font-size:13px;opacity:.75;margin-top:14px}
+.src a{color:#E89339}
+</style>
+<section class="band"><div class="wrap">
+<h2>What delivery apps take, compared with ordering direct</h2>
+<p style="max-width:70ch;opacity:.9">Delivery apps charge restaurants a 20% to 30% commission. Direct ordering costs only card processing, about 2.9% plus 30 cents. Move the sliders to match your restaurant.</p>
+<div class="calc">
+ <div><label for="ord">Online orders per week: <span id="ordV">60</span></label><input id="ord" type="range" min="10" max="300" value="60">
+ <label for="avg" style="margin-top:10px">Average order: $<span id="avgV">38</span></label><input id="avg" type="range" min="15" max="90" value="38"></div>
+ <div><div class="tag" style="color:#d9c2b8">Kept per year by ordering direct</div><div class="big" id="saved">$0</div>
+  <div class="bars" id="bars"></div></div>
+</div>
+<div class="src">Rates: DoorDash Canada Basic tier 20%; 25–30% reported by Canadian restaurants (CBC); card processing 2.9% + $0.30. These are planning figures, not a quote. <a href="https://merchants.doordash.com/en-ca/blog/which-delivery-service-is-best-for-restaurants">DoorDash</a> · <a href="https://amp.cbc.ca/news/canada/ottawa/apps-fees-hurting-restaurants-1.5557768">CBC</a></div>
+</div></section>
+
+<style>
+.tools{padding:30px 0 50px}
+.tools pre{background:light-dark(#f3f3f3,#111);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;overflow-x:auto}
+.status{font-weight:600}
+.foot{border-top:1px solid var(--line);padding:18px 0 34px;font-size:13px;color:var(--mute)}
+</style>
+<section class="wrap tools">
+<h2 style="font-size:30px">For AI assistants: WebMCP tools</h2>
+<p style="max-width:72ch">This page registers the restaurant's actions as tools, so a browser AI assistant can call them directly instead of clicking around the page. <span class="status" id="wm">Checking browser support…</span></p>
+<pre id="toolList"></pre>
+</section>
+<footer class="wrap foot">Concept demonstration by Obsidian Delta. The restaurant, menu and customers are sample data. All orders are simulated and nothing is sent anywhere.</footer>
+
+<script>
+{
+const T={en:{open:"Open now · 11 AM to 7 PM",sub:"Chinese food & sushi · Pickup in 15 min",your:"Your order",none:"Nothing yet",pick:"Pickup time",place:"Place pickup order",asap:"As soon as possible",lang:"FR"},
+fr:{open:"Ouvert · 11 h à 19 h",sub:"Cuisine chinoise et sushis · Prêt en 15 min",your:"Votre commande",none:"Rien pour l'instant",pick:"Heure de cueillette",place:"Commander pour emporter",asap:"Dès que possible",lang:"EN"}};
+const M=[
+{id:"cb",c:"Favourites",fc:"Favoris",n:"Chicken balls (10)",fn:"Boulettes de poulet (10)",p:9.95},
+{id:"bb",c:"Favourites",fc:"Favoris",n:"BooBoo balls",fn:"Boules BooBoo",p:8.5},
+{id:"er",c:"Favourites",fc:"Favoris",n:"Egg rolls (2)",fn:"Rouleaux impériaux (2)",p:4.25},
+{id:"c1",c:"Combos",fc:"Combos",n:"Combo for one, with pop",fn:"Combo pour un, avec boisson",p:13.95},
+{id:"c2",c:"Combos",fc:"Combos",n:"Family platter for four",fn:"Plateau familial pour quatre",p:49.95},
+{id:"fr",c:"Mains",fc:"Plats",n:"Chicken fried rice",fn:"Riz frit au poulet",p:10.5},
+{id:"cm",c:"Mains",fc:"Plats",n:"Chicken chow mein",fn:"Chow mein au poulet",p:11.25},
+{id:"ss",c:"Mains",fc:"Plats",n:"Sweet and sour pork",fn:"Porc aigre-doux",p:12.5},
+{id:"bc",c:"Mains",fc:"Plats",n:"Beef and broccoli",fn:"Bœuf et brocoli",p:13.25},
+{id:"sa",c:"Sushi",fc:"Sushis",n:"Smoked salmon roll (8)",fn:"Rouleau au saumon fumé (8)",p:9.5},
+{id:"ca",c:"Sushi",fc:"Sushis",n:"California roll (8)",fn:"Rouleau California (8)",p:8.5},
+{id:"st",c:"Sushi",fc:"Sushis",n:"Sushi tray (24 pieces)",fn:"Plateau de sushis (24)",p:26.95}];
+let lang="en",cat="Favourites",cart={},seq=100,orders=[];
+const $=i=>document.getElementById(i),money=v=>"$"+v.toFixed(2),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nm=m=>lang=="fr"?m.fn:m.n, cn=m=>lang=="fr"?m.fc:m.c;
+function slots(){const s=$("pickup"),now=new Date(),o=[`<option>${T[lang].asap}</option>`];for(let i=1;i<=6;i++){const d=new Date(now.getTime()+i*15*6e4);o.push(`<option>${d.toLocaleTimeString(lang=="fr"?"fr-CA":"en-CA",{hour:"numeric",minute:"2-digit"})}</option>`)}s.innerHTML=o.join("")}
+function render(){const t=T[lang];$("openNow").textContent=t.open;$("shSub").textContent=t.sub;$("cartLbl").textContent=t.your;$("pickLbl").textContent=t.pick;$("placeBtn").textContent=t.place;$("langBtn").textContent=t.lang;document.documentElement.lang=lang;
+const cs=[...new Set(M.map(m=>m.c))];$("cats").innerHTML=cs.map(c=>{const m=M.find(x=>x.c==c);return `<button data-c="${c}" aria-pressed="${c==cat}">${esc(cn(m))}</button>`}).join("");
+$("menu").innerHTML=M.filter(m=>m.c==cat).map(m=>`<div class="item"><div><b>${esc(nm(m))}</b><small>${money(m.p)}${cart[m.id]?` · ×${cart[m.id]}`:""}</small></div><button class="add" data-a="${m.id}" aria-label="Add ${esc(nm(m))}">+</button></div>`).join("");
+const ids=Object.keys(cart),tot=ids.reduce((s,i)=>s+M.find(m=>m.id==i).p*cart[i],0);$("cartTot").textContent=money(tot);$("cartList").textContent=ids.length?ids.map(i=>`${cart[i]}× ${nm(M.find(m=>m.id==i))}`).join(", "):t.none;$("placeBtn").disabled=!ids.length;slots()}
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;render()}});
+$("menu").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;render()}});
+$("langBtn").addEventListener("click",()=>{lang=lang=="en"?"fr":"en";render()});
+function ticket(src,items,who,when){const o={n:++seq,src,items,who,when:when||"ASAP",t:new Date()};orders.unshift(o);drawBoard();return o}
+function drawBoard(){$("tkCount").textContent=orders.length+(orders.length==1?" order":" orders");$("board").innerHTML=orders.map((o,i)=>`<div class="tk${i==0?" new":""}"><div class="h"><span>#${o.n}</span><span class="pill">${esc(o.src)}</span></div><div class="tag">${esc(o.who)} · pickup ${esc(o.when)}</div><ul>${o.items.map(x=>`<li>${x.q}× ${esc(x.n)}</li>`).join("")}</ul><button data-done="${o.n}">Ready</button></div>`).join("")}
+$("board").addEventListener("click",e=>{const b=e.target.closest("[data-done]");if(b){orders=orders.filter(o=>o.n!=b.dataset.done);drawBoard()}});
+$("placeBtn").addEventListener("click",()=>{const items=Object.keys(cart).map(i=>({q:cart[i],n:M.find(m=>m.id==i).n}));const o=ticket("Web",items,"Web guest",$("pickup").value);say("s",`Order #${o.n} confirmed. ${lang=="fr"?"Merci!":"Thank you!"}`);cart={};render()});
+const feed=$("feed");function say(k,t){const d=document.createElement("div");d.className="msg "+k;d.textContent=t;feed.append(d);feed.scrollTop=feed.scrollHeight}
+let busy=false;async function play(lines,done){if(busy)return;busy=true;feed.innerHTML="";for(const[k,t]of lines){say(k,t);await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?50:900))}done();busy=false}
+$("callBtn").addEventListener("click",()=>play([["t","Incoming call · (555) 010-0199 · language detected: French"],["s","Bonjour, Harbour Kitchen! Pour emporter?"],["c","Oui, un combo pour un et deux rouleaux impériaux."],["s","Parfait. Un combo pour un, deux rouleaux impériaux. Ce sera prêt dans 15 minutes. À quel nom?"],["c","Mélanie."],["s","Merci Mélanie, à tantôt!"]],()=>ticket("Phone · FR",[{q:1,n:"Combo for one, with pop"},{q:2,n:"Egg rolls (2)"}],"Mélanie","15 min")));
+$("callVi").addEventListener("click",()=>play([["t","Incoming call · language detected: Vietnamese"],["s","Xin chào, Harbour Kitchen xin nghe!"],["c","Cho tôi một khay sushi 24 miếng."],["s","Một khay sushi 24 miếng, 20 phút nữa có. Anh tên gì ạ?"],["c","Minh."],["s","Cảm ơn anh Minh!"],["t","Kitchen ticket printed in English"]],()=>ticket("Phone · VI",[{q:1,n:"Sushi tray (24 pieces)"}],"Minh","20 min")));
+$("aiBtn").addEventListener("click",()=>play([["c","\"Order my usual from Harbour Kitchen for 6 o'clock.\""],["t","→ get_menu({})  ✓ 12 items"],["t","→ get_customer_usual({customer:'dax:J-0427'})  ✓ chicken balls, fried rice"],["t","→ place_pickup_order({items:[cb×1, fr×1], time:'18:00'})  ✓ #confirmed"],["s","Done: chicken balls and chicken fried rice, pickup at 6:00 PM."]],()=>ticket("AI assistant",[{q:1,n:"Chicken balls (10)"},{q:1,n:"Chicken fried rice"}],"DAX J-0427","6:00 PM")));
+function calc(){const n=+$("ord").value,a=+$("avg").value;$("ordV").textContent=n;$("avgV").textContent=a;const yr=n*52*a,lo=yr*.20,hi=yr*.30,card=n*52*(a*.029+.3);$("saved").textContent="$"+Math.round(lo-card).toLocaleString()+" to $"+Math.round(hi-card).toLocaleString();const mx=hi;$("bars").innerHTML=[["Delivery app, 30%",hi,""],["Delivery app, 20%",lo,""],["Direct, card fees",card,"g"]].map(([l,v,c])=>`<div class="bar"><span>${l}</span><i class="${c}" style="width:${Math.max(2,v/mx*100)}%"></i><span>$${Math.round(v).toLocaleString()}</span></div>`).join("")}
+$("ord").addEventListener("input",calc);$("avg").addEventListener("input",calc);
+const tools=[{name:"get_menu",description:"List the menu with prices, in English or French.",inputSchema:{type:"object",properties:{lang:{type:"string",enum:["en","fr"]}}},execute:async({lang:l})=>({content:[{type:"text",text:JSON.stringify(M.map(m=>({id:m.id,name:l=="fr"?m.fn:m.n,price:m.p})))}]})},
+{name:"check_hours",description:"Opening hours and pickup wait.",inputSchema:{type:"object",properties:{}},execute:async()=>({content:[{type:"text",text:"Sample hours: 11 AM to 7 PM. Pickup ready in about 15 minutes."}]})},
+{name:"place_pickup_order",description:"Place a pickup order. Items are menu ids with quantities.",inputSchema:{type:"object",properties:{items:{type:"array",items:{type:"object",properties:{id:{type:"string"},qty:{type:"integer"}},required:["id","qty"]}},name:{type:"string"},time:{type:"string"}},required:["items"]},execute:async({items,name,time})=>{const it=items.filter(x=>M.find(m=>m.id==x.id)).map(x=>({q:x.qty,n:M.find(m=>m.id==x.id).n}));const o=ticket("AI assistant",it,name||"AI guest",time);return{content:[{type:"text",text:`Order #${o.n} placed (simulation).`}]}}}];
+$("toolList").textContent=tools.map(t=>`${t.name}\n  ${t.description}\n  input: ${JSON.stringify(t.inputSchema.properties)}`).join("\n\n");
+try{const mc=document.modelContext||navigator.modelContext;if(mc&&mc.registerTool){tools.forEach(t=>mc.registerTool(t));$("wm").textContent="Live: this browser supports WebMCP, and the three tools below are registered."}else $("wm").textContent="This browser doesn't support WebMCP yet. To try it, use Chrome with the WebMCP flag or the Model Context Tool Inspector extension. The tools below are what an agent would see."}catch(e){$("wm").textContent="WebMCP registration was refused in this frame. The tools below are what an agent would see."}
+render();calc();
+}
+</script>
+</body>
+</html>
