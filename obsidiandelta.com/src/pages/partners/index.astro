@@ -10,11 +10,11 @@ import Base from '../../layouts/Base.astro';
 //   Economics   the partner keeps 100% of build fees; Obsidian Delta keeps 30% of
 //               the monthly care fees as its platform fee.
 //
-// The form POSTs to the Pages Function at functions/api/partner-register.js, which
-// validates and stores the submission. A honeypot field ("company_fax") and the
-// function's own rate-limit guard against bots; Turnstile is added automatically if
-// a site key is configured (see the function + the report). Secrets never reach the
-// client.
+// The form POSTs to the od-partner-register Worker (cloudflare/workers/od-partner-register,
+// deployed by deploy-od-partner-register.yml), which validates the submission and stores
+// it in KV. It is a separate Worker because this static Pages site refuses functions/.
+// A honeypot field ("company_fax") and the Worker's rate limit guard against bots;
+// Turnstile is enforced if a secret is configured. Secrets never reach the client.
 //
 // WebMCP: a declarative register_partner form tool is bound to the form at the bottom,
 // document.modelContext first then navigator.modelContext, both feature-detected.
@@ -120,7 +120,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
       <h2 id="register-h">Register as a partner</h2>
       <p class="lead">Registration is free, from any country. Tell us about your organisation and the markets you serve; we review every submission and come back to you. Fields marked * are required.</p>
 
-      <form id="partner-form" class="form" method="post" action="/api/partner-register" novalidate>
+      <form id="partner-form" class="form" method="post" action="https://od-partner-register.jason-d22.workers.dev/api/partner-register" novalidate>
         <!-- honeypot: real people never fill this; bots do. Kept visually hidden. -->
         <div class="hp" aria-hidden="true"><label>Company fax<input type="text" name="company_fax" tabindex="-1" autocomplete="off" /></label></div>
 
