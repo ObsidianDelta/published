@@ -42,7 +42,7 @@ const DIRECT = [
       'Everything in Presence',
       'Direct ordering or booking, with no marketplace commission',
       'Point-of-sale integration',
-      'Phone liaison for one location',
+      'Phone liaison for one location (early access)',
       'Loyalty',
     ],
   },
@@ -117,7 +117,7 @@ const CATS = [
 // are '✓' (does it), '—' (does not), or 'part' (partial / add-on).
 const CAPS = [
   ['Bilingual site',                  'live',    { atl:'part', prem:'✓',   rest:'part', phone:'—',   sign:'—' }],
-  ['Direct ordering, no commission',  'live',    { atl:'—',    prem:'—',   rest:'part', phone:'part',sign:'—' }],
+  ['Direct ordering, no commission',  'demo',    { atl:'—',    prem:'—',   rest:'part', phone:'part',sign:'—' }],
   ['POS integration',                 'demo',    { atl:'—',    prem:'—',   rest:'✓',    phone:'✓',   sign:'—' }],
   ['WebMCP agent tools',              'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
   ['Multilingual phone liaison',      'Phase 1', { atl:'—',    prem:'—',   rest:'—',    phone:'✓',   sign:'—' }],
@@ -125,9 +125,9 @@ const CAPS = [
   ['Opt-in identity personalization', 'Phase 2', { atl:'—',    prem:'part','rest':'—',  phone:'—',   sign:'—' }],
   ['Multi-location, one backend',     'demo',    { atl:'—',    prem:'part','rest':'part',phone:'part',sign:'part' }],
   ['Learning platform',               'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
-  ['Local partner network',           'live',    { atl:'—',    prem:'—',   rest:'part', phone:'—',   sign:'—' }],
+  ['Local partner network',           'open',    { atl:'—',    prem:'—',   rest:'part', phone:'—',   sign:'—' }],
   ['Global pricing bands',            'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
-  ['All of the above, one backend',   'live',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
+  ['All of the above, one backend',   'demo',    { atl:'—',    prem:'—',   rest:'—',    phone:'—',   sign:'—' }],
 ];
 // CAD price-range strip per category. Every band has a source (see competitive file).
 const STRIP = [
@@ -168,8 +168,8 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
 
   <section class="hero"><div class="shell narrow">
     <p class="eyebrow">Price book · v1 · 18 December 2026</p>
-    <h1>Open for business. Worldwide.</h1>
-    <p class="deck">Obsidian Delta is a premier, premium web agency, open today. We design the platform; local partners deliver, support and maintain it. Hire us directly, or get the same platform from a certified partner near you for much less. Prices are in Canadian dollars and scale by region.</p>
+    <h1>Published prices. Delivered locally.</h1>
+    <p class="deck">We design the platform; local partners deliver, support and maintain it. Hire the core team directly in Canada, or get the same platform from a partner in your own market for less. Prices are in Canadian dollars and scale by region, so a build costs what it should where the business operates.</p>
     <div class="rule"></div>
   </div></section>
 
@@ -189,6 +189,13 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
           </article>
         ))}
       </div>
+    </section>
+
+    <!-- Principal engagement (2026-12-23): the only path to Jason's own time. No
+         price on the page until Jason sets it; plain wording about him. -->
+    <section class="block" aria-labelledby="principal-h">
+      <h2 id="principal-h">Principal engagement</h2>
+      <p class="lead">Some work needs the founder directly: the architecture of a whole system, a constraint review, or the design of a multi-location build. Jason Jeyanandan takes a small number of these engagements each quarter, by application. Each starts with a paid diagnostic run by the core team; the core team and partners carry the build after it. Priced per engagement, the same in every region. <a class="prose-link" href="mailto:jason@obsidiandelta.com?subject=Principal%20engagement">Apply for a seat</a>.</p>
     </section>
 
     <!-- Partner-delivered -->
@@ -245,7 +252,7 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
     <!-- What we do. What they do. -->
     <section class="block" aria-labelledby="compare-h">
       <h2 id="compare-h">What we do. What they do.</h2>
-      <p class="lead">Every category below is a single surface. We run all of it on one backend, priced by region. ✓ marks a capability a category typically offers; <span class="od-live">live</span> is shipping now, <span class="od-demo">demo</span> is running as a working simulation, and a phase label is the honest next step.</p>
+      <p class="lead">Every category below is a single surface. We run all of it on one backend, priced by region. ✓ marks a capability a category typically offers; <span class="od-live">live</span> is shipping now, <span class="od-demo">demo</span> is running as a working simulation, <span class="od-phase">open</span> is taking sign-ups now, and a phase label is the honest next step.</p>
       <div class="scroll">
         <table class="compare">
           <thead><tr><th>Capability</th><th class="od">Obsidian Delta</th>{CATS.map((c) => <th>{c.label}</th>)}</tr></thead>
@@ -398,9 +405,9 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
       { band: 3, group: 'lower-middle and low income', multiplier: 0.45 },
     ],
     partner_program: {
-      registered: { fee: 0, note: 'free, any country; listed in the partner directory after review' },
+      basic: { fee: 0, note: 'free, any country; no-charge card check; listed in the partner directory after review' },
       certified: { fee: 990, period: 'year', note: 'training, platform access, partner pricing, routed leads' },
-      premier: { note: 'by invitation; revenue share' },
+      premier: { note: 'founding seats per territory (reserve a seat); first offer on leads in seat order; development preview; revenue share' },
       economics: 'the partner keeps 100% of build fees; Obsidian Delta keeps 30% of monthly care fees as its platform fee',
     },
   })} />

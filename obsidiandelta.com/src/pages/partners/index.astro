@@ -4,9 +4,10 @@ import Base from '../../layouts/Base.astro';
 // /partners/ -- the Obsidian Delta partner program and a global registration form.
 //
 // Program (from state/cro/PRICE-BOOK-v1-20261218.md):
-//   Registered  free, any country; listed in the directory after review.
+//   Basic       free, any country; no-charge card check; listed after review.
 //   Certified   $990/yr; training, platform access, partner pricing, routed leads.
-//   Premier     by invitation; revenue share.
+//   Premier     founding seats per territory, "reserve a seat" (2026-12-23); first
+//               offer on leads, never "exclusive territory"; revenue share.
 //   Economics   the partner keeps 100% of build fees; Obsidian Delta keeps 30% of
 //               the monthly care fees as its platform fee.
 //
@@ -26,7 +27,7 @@ const COUNTRIES: [string, string][] = [
 
 // ISO 4217 currency codes partners commonly quote in. Not exhaustive; the field also
 // accepts any three-letter code the partner types.
-const CURRENCIES = ['CAD','USD','EUR','GBP','AUD','NZD','CHF','SEK','NOK','DKK','JPY','CNY','HKD','SGD','KRW','TWD','INR','PKR','BDT','LKR','NPR','IDR','MYR','THB','VND','PHP','AED','SAR','QAR','KWD','BHR','ILS','TRY','EGP','MAD','NGN','KES','GHS','ZAR','TZS','UGX','BRL','MXN','ARS','CLP','COP','PEN','UYU','BOB','GTQ','DOP','RUB','UAH','PLN','CZK','HUF','RON','BGN','RSD','GEL','AZN','KZT'];
+const CURRENCIES = ['CAD','USD','EUR','GBP','AUD','NZD','CHF','SEK','NOK','DKK','JPY','CNY','HKD','SGD','KRW','TWD','INR','PKR','BDT','LKR','NPR','IDR','MYR','THB','VND','PHP','AED','SAR','QAR','KWD','BHD','ILS','TRY','EGP','MAD','NGN','KES','GHS','ZAR','TZS','UGX','BRL','MXN','ARS','CLP','COP','PEN','UYU','BOB','GTQ','DOP','RUB','UAH','PLN','CZK','HUF','RON','BGN','RSD','GEL','AZN','KZT'];
 
 // ISO 3166-2 subdivisions for the countries we have good data for. Any other country
 // falls back to a free-text field. (code without the country prefix, display name.)
@@ -48,18 +49,33 @@ const SERVICES = [
   ['screens','In-store screens'],
   ['seo','SEO / listings'],
   ['training','Training / courses'],
+  ['pos_payments','Point of sale / payments'],
+  ['translation','Translation / localization'],
+  ['privacy_compliance','Privacy / security / compliance'],
+  ['marketing_loyalty','Marketing / loyalty'],
+  ['onsite_setup','On-site setup (screens, hardware)'],
+];
+
+// 2026-12-23: tier the applicant asks for. The Worker (od-partner-register, PR 236)
+// accepts basic | certified | premier and defaults to basic. Premier is "reserve a
+// seat": nothing is charged for it from this page (lawyer review first), and seat
+// prices stay off the public page until Jason fixes them.
+const TIERS = [
+  ['basic', 'Basic — free, card check only'],
+  ['certified', 'Certified — $990 a year'],
+  ['premier', 'Premier — reserve a founding seat in my territory'],
 ];
 
 const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
 ---
 <Base
   title="Partners — Obsidian Delta"
-  description="The Obsidian Delta partner program: Registered (free), Certified ($990/yr) and Premier (by invitation). Partners keep 100% of build fees; Obsidian Delta keeps 30% of monthly care fees. Register from any country.">
+  description="The Obsidian Delta partner program: Basic (free), Certified ($990/yr) and Premier (founding seats per territory). Partners keep 100% of build fees; Obsidian Delta keeps 30% of monthly care fees. Canada and the United States open first.">
 
   <section class="hero"><div class="shell narrow">
     <p class="eyebrow">Partner program</p>
     <h1>Come build with us.</h1>
-    <p class="deck">Obsidian Delta designs the platform. Local partners build on it, support it and maintain it for the businesses in their own market. You keep the relationship and the build fee; we keep the platform running underneath you. Registration is open today, from any country.</p>
+    <p class="deck">Obsidian Delta designs the platform. Local partners build on it, support it and maintain it for the businesses in their own market. You keep the relationship and the build fee; we keep the platform running underneath you. Founding territories are open in Canada and the United States first. You can register from any country, and we open new regions as partners join.</p>
     <div class="rule"></div>
   </div></section>
 
@@ -71,12 +87,12 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
       <div class="tiers">
         <article class="tier">
           <div class="who">Free · any country</div>
-          <h3>Registered</h3>
+          <h3>Basic</h3>
           <div class="price">Free</div>
           <ul>
-            <li>Register from anywhere in the world</li>
-            <li>Listed in the public partner directory after a short review</li>
-            <li>Access to the platform overview and the price book</li>
+            <li>A card check confirms a working payment card; nothing is charged</li>
+            <li>Listed in the partner directory after a short review</li>
+            <li>The platform overview and the price book</li>
           </ul>
         </article>
         <article class="tier top">
@@ -91,13 +107,14 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
           </ul>
         </article>
         <article class="tier">
-          <div class="who">By invitation</div>
+          <div class="who">Founding seats · per territory</div>
           <h3>Premier</h3>
-          <div class="price">Invitation</div>
+          <div class="price">Reserve a seat</div>
           <ul>
-            <li>Revenue share on the work you bring and deliver</li>
-            <li>Priority on the roadmap and on routed leads</li>
-            <li>Co-selling with the Obsidian Delta core team</li>
+            <li>A few seats per city or region; the earliest seat costs least</li>
+            <li>First offer on leads in your territory, in the order seats were reserved</li>
+            <li>A seat in how the platform is developed, before features ship</li>
+            <li>Co-selling with the core team and revenue share on the work you bring</li>
           </ul>
         </article>
       </div>
@@ -190,6 +207,11 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
 
         <fieldset>
           <legend>What you serve</legend>
+          <label>Tier you are applying for
+            <select name="tier" id="tier">
+              {TIERS.map(([val, label]) => <option value={val}>{label}</option>)}
+            </select>
+          </label>
           <label class="group-label">Languages served (choose any)</label>
           <div class="checks">
             {LANGUAGES.map((l) => (
@@ -221,7 +243,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
         <fieldset>
           <legend>Consent</legend>
           <label class="chk consent"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that Obsidian Delta may store the information above to review my application and contact me about the partner program. *</span></label>
-          <p class="privacy">We use what you submit here only to review your application and to contact you about the partner program. We don’t sell it, and we don’t share it outside Obsidian Delta. Ask us any time to see or delete what you’ve sent.</p>
+          <p class="privacy">We use what you submit here only to review your application and to contact you about the partner program. We don’t sell it. We share it only with the companies that run this service for us, listed in our <a href="/privacy/">privacy notice</a>. Ask us any time to see or delete what you’ve sent.</p>
         </fieldset>
 
         <div id="turnstile-slot"></div>
@@ -319,6 +341,24 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
         }
       });
 
+      // --- Back from the card check (?card=saved | unconfirmed | skipped). The Worker only
+      //     returns card_check_url to test signups until CARD_CHECK_PUBLIC is on, so real
+      //     partners are never redirected before Jason switches it on. ---
+      try {
+        var card = new URLSearchParams(window.location.search).get('card');
+        var back = document.getElementById('form-status');
+        if (card === 'saved') {
+          back.className = 'form-status ok';
+          back.textContent = 'Card confirmed, and nothing was charged. Your registration is in and your place in the territory queue is recorded. We will be in touch.';
+        } else if (card === 'unconfirmed') {
+          back.className = 'form-status';
+          back.textContent = 'We have your registration, but we couldn\u2019t confirm your card. Nothing was charged. Email jason@obsidiandelta.com and we\u2019ll sort it out.';
+        } else if (card === 'skipped') {
+          back.className = 'form-status';
+          back.textContent = 'Your registration is in, but the card check was not finished, so your place in the territory queue is not held yet. Email jason@obsidiandelta.com and we will send a fresh link.';
+        }
+        if (card) document.getElementById('register-h').scrollIntoView();
+      } catch (e) {}
       // --- Submit over fetch so the visitor stays on the page ---
       var form = document.getElementById('partner-form');
       var status = document.getElementById('form-status');
@@ -329,7 +369,11 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
         fetch(form.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
           .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
           .then(function (data) {
-            if (data && data.ok) {
+            if (data && data.ok && data.card_check_url) {
+              status.className = 'form-status ok';
+              status.textContent = 'Thank you, your registration is in. Taking you to a secure card check; nothing is charged.';
+              window.location.assign(data.card_check_url);
+            } else if (data && data.ok) {
               status.className = 'form-status ok';
               status.textContent = 'Thank you — your registration is in. We review every submission and reply to each one.';
               form.reset();
@@ -364,6 +408,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
               languages: { type: 'array', items: { type: 'string' } },
               countries_served: { type: 'array', items: { type: 'string' } },
               services: { type: 'array', items: { type: 'string' } },
+              tier: { type: 'string', enum: ['basic', 'certified', 'premier'] },
               industries: { type: 'string' }, certifications: { type: 'string' }, portfolio: { type: 'string' },
               referral: { type: 'string' }, notes: { type: 'string' },
               consent: { type: 'boolean', description: 'Must be true to submit.' },

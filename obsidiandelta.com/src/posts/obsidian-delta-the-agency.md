@@ -9,7 +9,7 @@ Obsidian Delta is open for business. The pricing is public, the partner program 
 
 ## What we are
 
-Obsidian Delta is a premier, premium web agency. We design one platform — a fast bilingual site, direct ordering with no marketplace commission, point-of-sale integration, in-store screens, a multilingual phone liaison and tools that AI assistants can call directly — and we run it as a single backend. You hire us directly, or you get the same platform from a certified partner in your own market for much less.
+Obsidian Delta is a web agency with a decade of shipped systems behind it. We design one platform — a fast bilingual site, direct ordering with no marketplace commission, point-of-sale integration, in-store screens, a multilingual phone liaison and tools that AI assistants can call directly — and we run it as a single backend. You hire us directly, or you get the same platform from a certified partner in your own market for much less.
 
 Two pages carry the detail, and both are open now:
 

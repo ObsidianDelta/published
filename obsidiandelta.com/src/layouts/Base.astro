@@ -23,11 +23,17 @@
 // github.com/ObsidianDelta/published) and the one page that explains how
 // everything on these surfaces is published, Jason's "How I Publish". The home
 // page is the pinned static file and is not touched by this.
+import Record from '../components/Record.astro';
+
+// 2026-12-23 (global credibility): every page carries the "On the record" band
+// above the footer (hideRecord for the 404), and the footer names the company,
+// a contact address and the privacy notice.
 const {
   title,
   description = 'Obsidian Delta.',
   noindex = false,
   ogType = 'website',
+  hideRecord = false,
 } = Astro.props;
 
 // 2026-10-08: a shared /blog/ link unfurled as a bare title because this layout
@@ -127,7 +133,7 @@ h1{
 
 /* ---------- footer: the front page's footer, same rhythm ---------- */
 .footer{
-  border-top:1px solid var(--steel);margin-top:64px;padding:40px 0;
+  border-top:1px solid var(--steel);margin-top:48px;padding:40px 0;
   font-family:var(--font-mono);font-size:11px;color:var(--ash);letter-spacing:.06em;
 }
 .footer .shell{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
@@ -157,10 +163,12 @@ h1{
     <slot />
   </main>
 
+  {!hideRecord && <Record />}
+
   <footer class="footer"><div class="shell">
     <div class="footer__left">
       <img src="/logo-flat.png" alt="" width="24" height="24" />
-      <span>obsidian delta · since 2017</span>
+      <span>Obsidian Delta Corp · Canada · since 2017</span>
     </div>
     <span class="footer__right">
       <a href="/pricing/">pricing</a>
@@ -168,6 +176,8 @@ h1{
       <a href="/blog/">blog</a>
       <a href="/opportunities/">opportunities</a>
       <a href="https://daxfoundation.org/">DAX Foundation</a>
+      <a href="/privacy/">privacy</a>
+      <a href="mailto:jason@obsidiandelta.com">contact</a>
       <a href="https://github.com/ObsidianDelta/published/tree/main/obsidiandelta.com">versioned, in public</a>
       <a href="https://github.com/ObsidianDelta/published">how this is published</a>
     </span>

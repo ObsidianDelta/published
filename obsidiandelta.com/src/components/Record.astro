@@ -1,0 +1,71 @@
+---
+// "On the record": the company's track record, shown above the footer on every
+// page built from Base.astro (and copied by hand into the static home page,
+// public/index.html, which does not use this layout).
+//
+// Jason, 23 Dec 2026: credibility from what we have actually done, sprinkled
+// everywhere. Rules for this band:
+//   - Only facts already published on this site, each linked to the post that
+//     carries its sources. Company-reported figures say so.
+//   - No superlatives, no third-party names (no client, vendor or research lab
+//     names here; the posts name them with their caveats).
+//   - Never the banned adjective form of "North America".
+const items = [
+  {
+    year: '2015',
+    name: 'Delta Suite',
+    text: 'Enterprise telephony for taxi dispatch. Thousands of simultaneous calls across distributed data centres, monitored around the clock.',
+    href: '/blog/the-phones-never-stopped/',
+  },
+  {
+    year: '2021',
+    name: 'DAX',
+    text: 'A personal AI agent that learns your goals and stays on your side, started years before AI was everywhere.',
+    href: '/blog/from-the-suite-to-the-substrate/',
+  },
+  {
+    year: '2022',
+    name: 'Delta Suite 2.0',
+    text: 'Voice automation in front of any dispatch backend. The company reports it cut the need for live call takers by up to 60%.',
+    href: '/blog/sixty-percent/',
+  },
+  {
+    year: '2026',
+    name: 'Given away, on purpose',
+    text: 'First sponsor of the DAX Foundation. MetaDAX and our sound engine donated. Cloudflare startup credits granted.',
+    href: '/blog/congratulations/',
+  },
+];
+---
+<section class="record" aria-labelledby="record-h"><div class="shell">
+  <p class="record__kicker">On the record</p>
+  <h2 class="record__h" id="record-h">A decade of systems that had to stay up.</h2>
+  <ol class="record__list">
+    {items.map((i) => (
+      <li class="record__item">
+        <a href={i.href}>
+          <span class="record__year">{i.year}</span>
+          <span class="record__name">{i.name}</span>
+          <span class="record__text">{i.text}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="record__note">Everything we publish is versioned in public. <a href="https://github.com/ObsidianDelta/published/tree/main/obsidiandelta.com">See the record</a>.</p>
+</div></section>
+
+<style>
+  .record { border-top: 1px solid var(--steel); margin-top: 64px; padding: 48px 0 8px; }
+  .record__kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
+  .record__h { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.02em; margin-top: 10px; color: var(--white); }
+  .record__list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 899px) { .record__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 559px) { .record__list { grid-template-columns: 1fr; } }
+  .record__item a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px; background: var(--ink); border: 1px solid var(--steel); text-decoration: none; transition: border-color .2s; }
+  .record__item a:hover { border-color: var(--orange); }
+  .record__year { font-family: var(--font-mono); font-size: 12px; color: var(--orange); letter-spacing: .1em; }
+  .record__name { font-family: var(--font-display); font-size: 18px; color: var(--white); }
+  .record__text { font-size: 14px; line-height: 1.55; color: var(--ash); }
+  .record__note { font-size: 13px; color: var(--ash); margin-top: 18px; }
+  .record__note a { color: var(--orange); }
+</style>

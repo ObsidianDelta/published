@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// /privacy/ -- plain-language privacy notice (draft, 2026-12-23).
+//
+// Written from what the code actually does (cloudflare/workers/od-partner-register and
+// this site's layout), not from a template. Every processor named here is one the
+// code calls. Needs Jason's read before it goes live, and a lawyer's read before
+// real partners' cards are saved (partner-program note, 23 Dec). Update it in the
+// same commit as any change to what the site or the Worker collects.
+const updated = '23 December 2026';
+---
+<Base
+  title="Privacy — Obsidian Delta"
+  description="What Obsidian Delta collects on this site, why, who processes it, and how to see or delete it.">
+
+  <section class="hero"><div class="shell narrow">
+    <p class="eyebrow">Privacy · updated {updated}</p>
+    <h1>Privacy is architecture, not policy.</h1>
+    <p class="deck">This page says plainly what this site collects, why, who handles it for us, and how to see or delete it. If something here is unclear, ask us.</p>
+    <div class="rule"></div>
+  </div></section>
+
+  <div class="shell narrow prose">
+    <h2>Our commitments</h2>
+    <ul>
+      <li>We collect the least we need, for one stated purpose, and say so here.</li>
+      <li>No advertising trackers, no data brokers, and we never sell what you give us.</li>
+      <li>Card details stay with Stripe; we never hold a full card number.</li>
+      <li>You can see, correct or delete what you sent, any time, by asking.</li>
+      <li>When what we collect changes, this page changes in the same release, and its history is public.</li>
+    </ul>
+
+    <h2>Who we are</h2>
+    <p>Obsidian Delta Corp, a company incorporated in Ontario, Canada, in 2017. For anything on this page, write to <a href="mailto:jason@obsidiandelta.com">jason@obsidiandelta.com</a>.</p>
+
+    <h2>Reading the site</h2>
+    <p>You can read every page without an account. We use Cloudflare Web Analytics to count visits; it does not set cookies or build a profile of you. The pages also load a small feedback widget and our fonts from Google Fonts, which see your browser's request like any web server does.</p>
+
+    <h2>Registering as a partner</h2>
+    <p>When you register on the <a href="/partners/">partners page</a>, we collect what you type into the form: your organisation, contact details, where you work, the markets, languages and services you serve, and the tier you apply for. We use it for one purpose: to review your application and contact you about the partner program. We don't sell it, and we don't share it outside Obsidian Delta except with the processors below.</p>
+    <p>With each registration we also store your network (IP) address, your browser type and the time you sent it, to keep the record trustworthy and to spot abuse. To stop spam we may check the submission with Cloudflare Turnstile and count requests from your network address; that count expires within an hour.</p>
+
+    <h2>The card check</h2>
+    <p>Some tiers ask you to confirm a payment card. That step runs on Stripe's own secure page, and nothing is charged by the check. Stripe holds your card; we never see your full card number. In Stripe we can see the name on the card, the billing address, the card type, the last four digits, the expiry date and whether the check passed. We keep Stripe's reference for you and your place in your territory's queue.</p>
+    <p>The card stays saved with Stripe until you ask us to remove it. It is charged only if you agree to a specific amount.</p>
+
+    <h2>Who processes it for us</h2>
+    <ul>
+      <li><strong>Cloudflare</strong> hosts this site and stores partner registrations.</li>
+      <li><strong>Stripe</strong> runs the card check and any payment you choose to make.</li>
+      <li><strong>Resend</strong> delivers the notification email that tells us a registration arrived.</li>
+    </ul>
+    <p>These companies may process data outside Canada, including in the United States.</p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep a registration while you are applying or in the partner program, and delete it when you ask us to or when it is no longer needed for that purpose.</p>
+
+    <h2>Your rights</h2>
+    <p>Ask us at any time to see what you sent, to correct it, or to delete it, and we will do it. You can also withdraw your consent to being contacted. If you are not satisfied with our answer, you can contact the Office of the Privacy Commissioner of Canada, or the data protection authority where you live.</p>
+  </div>
+
+  <style>
+    .deck { font-size: clamp(18px, 2.4vw, 22px); color: var(--bone); max-width: 64ch; margin-top: 18px; line-height: 1.5; }
+    .hero { padding: 56px 0 8px; }
+    .prose { padding-top: 24px; }
+    .prose h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.02em; margin: 36px 0 10px; }
+    .prose p, .prose li { color: var(--bone); max-width: 68ch; }
+    .prose p + p { margin-top: 12px; }
+    .prose ul { margin: 8px 0 0 20px; }
+    .prose li { margin: 6px 0; }
+    .prose a { color: var(--orange); }
+  </style>
+</Base>
