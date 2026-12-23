@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { CARDS } from './_cards.js';
+import { CARDS, GENERAL, LAST_CARD } from './_cards.js';
 
-// /t/<n>/ -- where the QR code on a printed card lands. One page per entry in
-// ./_cards.js; a number with no entry is still the site's 404.
+// /t/<n>/ -- where the QR code on a printed card lands. Every number from 1 to
+// LAST_CARD builds a page: a number with its own entry in CARDS (./_cards.js)
+// shows that note, and every other number shows GENERAL. Past LAST_CARD is the
+// site's 404, and /t/ with no number goes home (public/_redirects).
 //
 // Unlisted: noindex, linked from nowhere, not in sitemap.xml.js. The title and
 // description name only the card number, because they show in link previews.
@@ -11,10 +13,15 @@ import { CARDS } from './_cards.js';
 // A card with messageOnly set shows its note and stops there: no contact
 // details, no sites, and the shared footer's links are hidden.
 //
+// The general page goes to people Jason may not have met, so it shows only the
+// REACH and SITES rows marked general: email and LinkedIn, and the three sites
+// printed on the card. The phone number is only on a card with its own note.
+//
 // The Foundation address is dax@, the one daxfoundation.org already publishes.
 
 export function getStaticPaths() {
-  return Object.entries(CARDS).map(([n, card]) => ({ params: { n }, props: { card } }));
+  return Array.from({ length: LAST_CARD }, (_, i) => String(i + 1))
+    .map((n) => ({ params: { n }, props: { card: CARDS[n] || GENERAL } }));
 }
 
 const { n } = Astro.params;
@@ -22,18 +29,20 @@ const { card } = Astro.props;
 
 const REACH = [
   { label: 'Call or text', text: '416-294-6498', href: 'tel:+14162946498' },
-  { label: 'Email', text: 'jason@obsidiandelta.com', href: 'mailto:jason@obsidiandelta.com' },
+  { label: 'Email', text: 'jason@obsidiandelta.com', href: 'mailto:jason@obsidiandelta.com', general: true },
   { label: 'Email, Foundation', text: 'dax@daxfoundation.org', href: 'mailto:dax@daxfoundation.org' },
-  { label: 'LinkedIn', text: 'jasonjeyanandan', href: 'https://www.linkedin.com/in/jasonjeyanandan' },
+  { label: 'LinkedIn', text: 'jasonjeyanandan', href: 'https://www.linkedin.com/in/jasonjeyanandan', general: true },
 ];
 
 const SITES = [
-  { label: 'Me', text: 'jeyanandan.com', href: '/' },
-  { label: 'The company', text: 'obsidiandelta.com', href: 'https://www.obsidiandelta.com' },
-  { label: 'The Foundation', text: 'daxfoundation.org', href: 'https://daxfoundation.org' },
+  { label: 'Me', text: 'jeyanandan.com', href: '/', general: true },
+  { label: 'The company', text: 'obsidiandelta.com', href: 'https://www.obsidiandelta.com', general: true },
+  { label: 'The Foundation', text: 'daxfoundation.org', href: 'https://daxfoundation.org', general: true },
   { label: 'Maddie', text: 'formaddie.com', href: 'https://formaddie.com' },
   { label: 'Ko-fi', text: 'ko-fi.com/jeyanandan', href: 'https://ko-fi.com/jeyanandan' },
 ];
+
+const shown = (rows) => (card === GENERAL ? rows.filter((r) => r.general) : rows);
 ---
 <Base title={`Card No. ${n}`} description="A card from Jason Jeyanandan." noindex={true}>
   <section class="note"><div class="shell narrow">
@@ -50,14 +59,14 @@ const SITES = [
   {!card.messageOnly && <section><div class="shell narrow">
     <h2 class="eyebrow">Reach me</h2>
     <ul class="reach">
-      {REACH.map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
+      {shown(REACH).map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
     </ul>
   </div></section>}
 
   {!card.messageOnly && <section><div class="shell narrow">
     <h2 class="eyebrow">Where I live online</h2>
     <ul class="reach">
-      {SITES.map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
+      {shown(SITES).map((r) => <li><span>{r.label}</span><a href={r.href}>{r.text}</a></li>)}
     </ul>
   </div></section>}
 </Base>

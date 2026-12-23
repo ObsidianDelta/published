@@ -23,4 +23,6 @@ export const ROLLING = [
 
 export const FUNNY_BAG = [
   { text: '"I had a metamorphosis once, but it didn\'t take."', added: '2026-11-05' },
+  // Always with the credit, wherever it is used (Jason, 21 Dec 2026): "Don't be a dick" is Wheaton's Law.
+  { text: '"We are all assholes. Just don\'t be a dick." — Jason Jeyanandan, with apologies to Wil Wheaton', added: '2026-12-21' },
 ];

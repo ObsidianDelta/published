@@ -1,5 +1,6 @@
-// Personal notes for the printed QR cards. Each key is a ticket number and builds
-// /t/<number>/ through ./[n].astro. The leading underscore keeps this file from
+// Notes for the printed QR cards, built into /t/<number>/ by ./[n].astro. Each key
+// in CARDS is a ticket number with its own note; every other number up to
+// LAST_CARD gets GENERAL. The leading underscore keeps this file from
 // becoming a route.
 //
 // These pages are public and the numbers are guessable: write nothing here that
@@ -7,6 +8,19 @@
 //
 // messageOnly: true shows the note and nothing else: no contact details, no list
 // of sites, no footer links.
+
+// The highest card number with a page. Raise it before printing past it; the
+// numbers in print are logged in state/print/ticket-counter.md.
+export const LAST_CARD = 1000;
+
+// Whoever holds the card: someone Jason met, or someone it was passed on to.
+export const GENERAL = {
+  greeting: "Hi, I'm Jason.",
+  note: [
+    "You scanned the card, so we've probably met. If somebody passed it along to you, hello to you too.",
+    "What I'm working on is at the links below. If you want to talk, write to me. It's just me on the other end.",
+  ],
+};
 
 export const CARDS = {
   23: {

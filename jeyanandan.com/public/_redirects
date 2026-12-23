@@ -6,3 +6,5 @@
 /auth-callback         /        301
 /blog/neurodivergent/  /blog/   301
 /blog/neurodivergent   /blog/   301
+/t/                    /        302
+/t                     /        302
