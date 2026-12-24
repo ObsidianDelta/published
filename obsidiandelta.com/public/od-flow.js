@@ -1,15 +1,16 @@
-// 2026-12-24 showcase: light runs along the ribbons of every picture band, toward the mark.
+// 2026-12-24 showcase: light runs along the ribbons of every picture band (and the three-doors
+// picture), toward the mark.
 // The bands are plain inline SVG; this copies some of their own lines and sends a short bright
 // dash down each copy. No script, or a visitor who asks for reduced motion: the still band stays.
 (function () {
   if (!document.querySelectorAll || !window.requestAnimationFrame) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var bands = document.querySelectorAll('svg.art-band');
+  var bands = document.querySelectorAll('svg.art-band, svg.art-doors');
   if (!bands.length) return;
   var css = document.createElement('style');
   css.textContent = '@keyframes odFlow{from{stroke-dashoffset:var(--f)}to{stroke-dashoffset:var(--t)}}' +
-    '.art-band .fl{stroke-opacity:1;opacity:.95;stroke-width:1.9;stroke-linecap:round;animation:odFlow var(--d) linear var(--w) infinite;animation-play-state:paused}' +
-    '.art-band.is-flowing .fl{animation-play-state:running}';
+    'svg .fl{stroke-opacity:1;opacity:.95;stroke-width:1.9;stroke-linecap:round;animation:odFlow var(--d) linear var(--w) infinite;animation-play-state:paused}' +
+    'svg.is-flowing .fl{animation-play-state:running}';
   document.head.appendChild(css);
   var MAX = 26;
   function dress(svg) {
