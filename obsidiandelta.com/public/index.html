@@ -62,8 +62,9 @@
   .strip .shell { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 18px; padding-bottom: 18px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .brand img { width: 28px; height: 28px; }
-  .brand span { font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -0.01em; color: var(--white); }
-  .nav { display: flex; gap: 24px; }
+  .brand span { font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -0.01em; color: var(--white); white-space: nowrap; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 20px; }
+  .nav a { white-space: nowrap; }
   .nav a { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ash); text-decoration: none; transition: color 0.2s; }
   .nav a:hover, .nav a[aria-current] { color: var(--gold); }
   @media (max-width: 799px) {
@@ -303,6 +304,7 @@
     <a href="/opportunities/">opportunities</a>
     <a href="/blog/cognitive-companion/">the cognitive companion</a>
     <a href="https://daxfoundation.org/">DAX Foundation</a>
+    <a href="tel:+15065037590" style="color:var(--orange)" title="Answered by our AI liaison">+1 506 503 7590</a>
   </nav>
 </div></header>
 
@@ -414,6 +416,7 @@
     <div><dt>Partner territories</dt><dd>Canada and the United States open first. Other regions open as partners join.</dd></div>
     <div><dt>Pricing</dt><dd>Canadian dollars, scaled by World Bank income band. Partners quote in their local currency.</dd></div>
     <div><dt>Languages</dt><dd>Client builds in English and French, more on request. This site in French is next.</dd></div>
+    <div><dt>Call us</dt><dd><a class="prose-link" href="tel:+15065037590">+1 506 503 7590</a>. Our AI liaison answers, can tell you what Obsidian Delta does, and can take a message for the team.</dd></div>
     <div><dt>Joining us</dt><dd>We are looking for partners with privacy and security expertise. Privacy and security are architecture, not policy.</dd></div>
   </dl>
 </div></section>
@@ -614,7 +617,7 @@
 <footer class="footer"><div class="shell">
   <div class="footer__left">
     <img src="/logo-flat.png" alt="" width="24" height="24" />
-    <span>Obsidian Delta Corp · Canada · since 2017</span>
+    <span>Obsidian Delta Corp · Canada · since 2017 · <a href="tel:+15065037590">+1 506 503 7590</a> (answered by our AI liaison)</span>
   </div>
   <span class="footer__right">
     <a href="/pricing/">pricing</a>

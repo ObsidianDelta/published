@@ -109,10 +109,12 @@ a{color:inherit}
 .strip .shell{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:28px;height:28px}
-.brand span{font-family:var(--font-display);font-weight:500;font-size:18px;letter-spacing:-.01em;color:var(--white)}
-.nav{display:flex;gap:24px}
+.brand span{font-family:var(--font-display);font-weight:500;font-size:18px;letter-spacing:-.01em;color:var(--white);white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 20px}
+.nav a{white-space:nowrap}
 .nav a{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);text-decoration:none;transition:color .2s}
 .nav a:hover,.nav a[aria-current]{color:var(--orange)}
+.nav a.nav__call{color:var(--orange)}
 @media(max-width:799px){
   .strip .shell{flex-direction:column;align-items:flex-start;gap:10px}
   .brand span{white-space:nowrap}
@@ -156,6 +158,7 @@ h1{
       <a href="/opportunities/" aria-current={Astro.url.pathname.startsWith('/opportunities') ? 'page' : undefined}>opportunities</a>
       <a href="/blog/cognitive-companion/" aria-current={Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>the cognitive companion</a>
       <a href="https://daxfoundation.org/">DAX Foundation</a>
+      <a class="nav__call" href="tel:+15065037590" title="Answered by our AI liaison">+1 506 503 7590</a>
     </nav>
   </div></header>
 
@@ -168,7 +171,7 @@ h1{
   <footer class="footer"><div class="shell">
     <div class="footer__left">
       <img src="/logo-flat.png" alt="" width="24" height="24" />
-      <span>Obsidian Delta Corp · Canada · since 2017</span>
+      <span>Obsidian Delta Corp · Canada · since 2017 · <a href="tel:+15065037590">+1 506 503 7590</a> (answered by our AI liaison)</span>
     </div>
     <span class="footer__right">
       <a href="/pricing/">pricing</a>
