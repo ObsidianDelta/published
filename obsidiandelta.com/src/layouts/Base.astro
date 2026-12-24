@@ -124,6 +124,10 @@ a{color:inherit}
 .menu>summary:hover,.menu[open]>summary{border-color:var(--orange)}
 .menu>summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 .menu__panel{position:absolute;right:0;top:calc(100% + 12px);z-index:60;min-width:250px;background:var(--ink);border:1px solid var(--ash);border-radius:14px;padding:8px 22px 20px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.art-wrap{margin-bottom:28px;border-bottom:1px solid var(--steel);background:radial-gradient(ellipse 60% 90% at 30% 50%,rgba(232,147,57,.10),transparent 70%);overflow:hidden}
+.art-band{display:block;width:100%;height:clamp(140px,20vw,230px)}
+@media (prefers-reduced-motion:no-preference){.rb--a{animation:rb 9s ease-in-out infinite alternate}.rb--c{animation:rb 11s ease-in-out infinite alternate-reverse}}
+@keyframes rb{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
 .skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--orange);color:var(--black);padding:12px 18px;border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 .skip:focus{top:12px}
 .menu>summary{white-space:nowrap}
@@ -220,6 +224,7 @@ h1{
        Loaded here, before the widget, so a page's own inline script (in the slot above) has
        already queued its setup on window.odSetup. -->
   <script is:inline>(function(){var m=document.getElementById('menu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!e.target.closest('#menu'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
+  <script is:inline src="/od-flow.js" defer></script>
   <script is:inline src="/od-assistant.js"></script>
   <script is:inline>(window.odSetup || []).forEach(function (f) { f(window.ODAssistant); });</script>
   <script is:inline src="https://cms.daxfoundation.org/widget.js" data-tenant="jason" data-site-key="od-www-ed4c6a1173c5a352" async></script>

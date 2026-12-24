@@ -486,6 +486,31 @@
     .rb--c { animation: rb 11s ease-in-out infinite alternate-reverse; }
   }
   @keyframes rb { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+
+  /* 2026-12-24 artwork, round two: a door on each of the three ways in */
+  .doors .card__body { position: relative; }
+  .doors .door { display: block; width: 44px; height: auto; margin-bottom: 18px; }
+  .doors .card:hover .door rect { fill: rgba(232,147,57,.14); }
+
+  /* 2026-12-24 showcase hero: chaos spirals into the mark and leaves as one beam */
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero--jet { padding-top: 28px; padding-left: 0; padding-right: 0; background: none; }
+  .hero--jet .hero__since { margin-bottom: 10px; }
+  .hero--jet .hero__say { padding: 0 var(--gutter); margin-top: 6px; }
+  .jet { position: relative; width: 100%; height: clamp(340px, 50svh, 540px); margin-top: 8px; overflow: hidden; background: radial-gradient(ellipse 46% 40% at 50% 44%, rgba(232,147,57,.16), transparent 72%); }
+  .jet__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
+  .jet.is-live .jet__canvas { opacity: 1; }
+  .jet > .art-hero { position: absolute; left: 0; top: calc(44% - 100px); width: 100%; height: 220px; pointer-events: none; }
+  .jet.is-live > .art-hero { display: none; }
+  .jet > .hero__logo { position: absolute; left: 50%; top: 44%; margin: 0; transform: translate(-50%, -50%); z-index: 2; }
+  .jet__label { position: absolute; z-index: 1; font-family: var(--font-mono); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--bone); opacity: .85; pointer-events: none; }
+  .jet__label--web { left: max(14px, calc(50% - 470px)); top: calc(44% - 30px); color: #F2C14E; }
+  .jet__label--agents { right: max(14px, calc(50% - 470px)); top: calc(44% + 18px); color: var(--orange); }
+  .jet__label--phone { right: calc(50% + 16px); top: 10px; color: #EE6A55; }
+  .jet__pause { position: absolute; right: 12px; bottom: 10px; z-index: 3; min-width: 44px; min-height: 28px; padding: 4px 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--bone); background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; cursor: pointer; }
+  .jet__pause:hover, .jet__pause:focus-visible { border-color: var(--orange); color: var(--white); }
+  .od-still .art-band .fl { animation-play-state: paused !important; }
+  .jet__label--out { left: calc(50% + 18px); bottom: 26px; color: var(--white); }
 </style>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="This site, described for AI assistants" />
 </head>
@@ -521,16 +546,24 @@
 </div></header>
 
 <main id="main">
-<section class="hero">
-  <svg class="art-hero" viewBox="0 0 1200 220" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><g class="rb rb--a" fill="none" stroke-width="1"><path d="M-20 -6.6C213 -21.3 379.4 86.9 600 98.5" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M-20 -1.8C215.5 -17.1 376.9 88.4 600 98.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 2.9C218 -12.8 374.4 89.8 600 99" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 7.7C220.5 -8.5 371.9 91.3 600 99.2" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 12.5C223 -4.2 369.4 92.7 600 99.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 17.2C225.5 0.1 366.9 94.2 600 99.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 22C228 4.4 364.4 95.6 600 100" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M-20 26.8C230.5 8.7 361.9 97 600 100.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 31.5C233 13 359.4 98.5 600 100.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 36.3C235.5 17.3 356.9 99.9 600 100.8" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 41.1C238 21.6 354.4 101.4 600 101" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 45.8C240.5 25.9 351.9 102.8 600 101.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 50.6C243 30.1 349.4 104.2 600 101.5" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M-20 90.2C187 132.2 362 110 600 98.5" stroke="#E89339" stroke-opacity="0.2"/><path d="M-20 94.2C188.7 135.8 360.3 111.3 600 98.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 98.3C190.3 139.5 358.7 112.6 600 99" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 102.3C192 143.1 357 113.8 600 99.2" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 106.3C193.7 146.7 355.3 115.1 600 99.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 110.4C195.3 150.4 353.7 116.3 600 99.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 114.4C197 154 352 117.6 600 100" stroke="#E89339" stroke-opacity="0.8"/><path d="M-20 118.4C198.7 157.6 350.3 118.9 600 100.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 122.5C200.3 161.3 348.7 120.1 600 100.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 126.5C202 164.9 347 121.4 600 100.8" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 130.5C203.7 168.5 345.3 122.6 600 101" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 134.6C205.3 172.2 343.7 123.9 600 101.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 138.6C207 175.8 342 125.1 600 101.5" stroke="#E89339" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M-20 176C225.4 196.2 404.2 100.7 600 98.5" stroke="#E0503A" stroke-opacity="0.2"/><path d="M-20 180.4C227.9 200.2 401.7 102 600 98.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 184.8C230.4 204.2 399.2 103.4 600 99" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 189.2C232.9 208.1 396.7 104.8 600 99.2" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 193.6C235.4 212.1 394.2 106.1 600 99.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 198C237.9 216 391.7 107.5 600 99.8" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 202.4C240.4 220 389.2 108.8 600 100" stroke="#E0503A" stroke-opacity="0.8"/><path d="M-20 206.8C242.9 224 386.7 110.1 600 100.2" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 211.2C245.4 227.9 384.2 111.5 600 100.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 215.6C247.9 231.9 381.7 112.8 600 100.8" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 220C250.4 235.8 379.2 114.2 600 101" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 224.4C252.9 239.8 376.7 115.5 600 101.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 228.8C255.4 243.8 374.2 116.9 600 101.5" stroke="#E0503A" stroke-opacity="0.2"/></g><g class="rb rb--a" fill="none" stroke-width="1"><path d="M600 98.5C815 48.6 965 134.6 1220 75" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M600 98.8C812.5 48.9 967.5 140.5 1220 80.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 99C810 49.1 970 146.4 1220 86.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 99.2C807.5 49.3 972.5 152.3 1220 92.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M600 99.5C805 49.5 975 158.2 1220 98.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M600 99.8C802.5 49.8 977.5 164.1 1220 104.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M600 100C800 50 980 170 1220 110" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M600 100.2C797.5 50.2 982.5 175.9 1220 115.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M600 100.5C795 50.5 985 181.8 1220 121.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M600 100.8C792.5 50.7 987.5 187.7 1220 127.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M600 101C790 50.9 990 193.6 1220 133.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 101.2C787.5 51.1 992.5 199.5 1220 139.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 101.5C785 51.4 995 205.4 1220 145" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M600 98.5C810 138.7 1010 34.6 1220 115" stroke="#E0503A" stroke-opacity="0.2"/><path d="M600 98.9C812.5 139 1007.5 41 1220 121.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M600 99.2C815 139.3 1005 47.3 1220 127.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M600 99.6C817.5 139.7 1002.5 53.7 1220 133.8" stroke="#E0503A" stroke-opacity="0.6"/><path d="M600 100C820 140 1000 60 1220 140" stroke="#E0503A" stroke-opacity="0.8"/><path d="M600 100.4C822.5 140.3 997.5 66.3 1220 146.2" stroke="#E0503A" stroke-opacity="0.6"/><path d="M600 100.8C825 140.7 995 72.7 1220 152.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M600 101.1C827.5 141 992.5 79 1220 158.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M600 101.5C830 141.3 990 85.4 1220 165" stroke="#E0503A" stroke-opacity="0.2"/></g></svg>
-  <div class="hero__logo" id="heroLogo" role="button" tabindex="0" aria-label="Obsidian Delta — hover to bring the mark to life">
-    <img src="/logo-transparent.png" alt="Obsidian Delta" class="hero__logo-still" />
-    <video class="hero__logo-alive hero__logo-alive--a" id="heroLogoVideoA" poster="/logo-transparent.png" muted playsinline preload="metadata" aria-hidden="true"></video>
-    <video class="hero__logo-alive hero__logo-alive--b" id="heroLogoVideoB" poster="/logo-transparent.png" muted playsinline preload="metadata" aria-hidden="true"></video>
-  </div>
+<section class="hero hero--jet">
   <p class="hero__since"><strong>Cognition provider</strong> &middot; Since 2017</p>
   <h1 class="hero__name">Obsidian Delta</h1>
-  <div class="hero__rule"></div>
+  <div class="jet" id="jet">
+    <canvas class="jet__canvas" id="jetCanvas" aria-hidden="true"></canvas>
+  <svg class="art-hero" viewBox="0 0 1200 220" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><g class="rb rb--a" fill="none" stroke-width="1"><path d="M-20 -6.6C213 -21.3 379.4 86.9 600 98.5" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M-20 -1.8C215.5 -17.1 376.9 88.4 600 98.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 2.9C218 -12.8 374.4 89.8 600 99" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 7.7C220.5 -8.5 371.9 91.3 600 99.2" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 12.5C223 -4.2 369.4 92.7 600 99.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 17.2C225.5 0.1 366.9 94.2 600 99.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 22C228 4.4 364.4 95.6 600 100" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M-20 26.8C230.5 8.7 361.9 97 600 100.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 31.5C233 13 359.4 98.5 600 100.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 36.3C235.5 17.3 356.9 99.9 600 100.8" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 41.1C238 21.6 354.4 101.4 600 101" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 45.8C240.5 25.9 351.9 102.8 600 101.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 50.6C243 30.1 349.4 104.2 600 101.5" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M-20 90.2C187 132.2 362 110 600 98.5" stroke="#E89339" stroke-opacity="0.2"/><path d="M-20 94.2C188.7 135.8 360.3 111.3 600 98.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 98.3C190.3 139.5 358.7 112.6 600 99" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 102.3C192 143.1 357 113.8 600 99.2" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 106.3C193.7 146.7 355.3 115.1 600 99.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 110.4C195.3 150.4 353.7 116.3 600 99.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 114.4C197 154 352 117.6 600 100" stroke="#E89339" stroke-opacity="0.8"/><path d="M-20 118.4C198.7 157.6 350.3 118.9 600 100.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 122.5C200.3 161.3 348.7 120.1 600 100.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 126.5C202 164.9 347 121.4 600 100.8" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 130.5C203.7 168.5 345.3 122.6 600 101" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 134.6C205.3 172.2 343.7 123.9 600 101.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 138.6C207 175.8 342 125.1 600 101.5" stroke="#E89339" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M-20 176C225.4 196.2 404.2 100.7 600 98.5" stroke="#E0503A" stroke-opacity="0.2"/><path d="M-20 180.4C227.9 200.2 401.7 102 600 98.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 184.8C230.4 204.2 399.2 103.4 600 99" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 189.2C232.9 208.1 396.7 104.8 600 99.2" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 193.6C235.4 212.1 394.2 106.1 600 99.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 198C237.9 216 391.7 107.5 600 99.8" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 202.4C240.4 220 389.2 108.8 600 100" stroke="#E0503A" stroke-opacity="0.8"/><path d="M-20 206.8C242.9 224 386.7 110.1 600 100.2" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 211.2C245.4 227.9 384.2 111.5 600 100.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 215.6C247.9 231.9 381.7 112.8 600 100.8" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 220C250.4 235.8 379.2 114.2 600 101" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 224.4C252.9 239.8 376.7 115.5 600 101.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 228.8C255.4 243.8 374.2 116.9 600 101.5" stroke="#E0503A" stroke-opacity="0.2"/></g><g class="rb rb--a" fill="none" stroke-width="1"><path d="M600 98.5C815 48.6 965 134.6 1220 75" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M600 98.8C812.5 48.9 967.5 140.5 1220 80.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 99C810 49.1 970 146.4 1220 86.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 99.2C807.5 49.3 972.5 152.3 1220 92.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M600 99.5C805 49.5 975 158.2 1220 98.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M600 99.8C802.5 49.8 977.5 164.1 1220 104.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M600 100C800 50 980 170 1220 110" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M600 100.2C797.5 50.2 982.5 175.9 1220 115.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M600 100.5C795 50.5 985 181.8 1220 121.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M600 100.8C792.5 50.7 987.5 187.7 1220 127.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M600 101C790 50.9 990 193.6 1220 133.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 101.2C787.5 51.1 992.5 199.5 1220 139.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 101.5C785 51.4 995 205.4 1220 145" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M600 98.5C810 138.7 1010 34.6 1220 115" stroke="#E0503A" stroke-opacity="0.2"/><path d="M600 98.9C812.5 139 1007.5 41 1220 121.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M600 99.2C815 139.3 1005 47.3 1220 127.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M600 99.6C817.5 139.7 1002.5 53.7 1220 133.8" stroke="#E0503A" stroke-opacity="0.6"/><path d="M600 100C820 140 1000 60 1220 140" stroke="#E0503A" stroke-opacity="0.8"/><path d="M600 100.4C822.5 140.3 997.5 66.3 1220 146.2" stroke="#E0503A" stroke-opacity="0.6"/><path d="M600 100.8C825 140.7 995 72.7 1220 152.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M600 101.1C827.5 141 992.5 79 1220 158.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M600 101.5C830 141.3 990 85.4 1220 165" stroke="#E0503A" stroke-opacity="0.2"/></g></svg>
+    <span class="jet__label jet__label--web" aria-hidden="true">web</span>
+    <span class="jet__label jet__label--phone" aria-hidden="true">telephone</span>
+    <span class="jet__label jet__label--agents" aria-hidden="true">agents</span>
+    <span class="jet__label jet__label--out" aria-hidden="true">one system</span>
+    <button type="button" class="jet__pause" id="jetPause" aria-pressed="false" aria-label="Pause the moving picture" hidden>Pause</button>
+    <div class="hero__logo" id="heroLogo" role="button" tabindex="0" aria-label="Obsidian Delta — hover to bring the mark to life">
+      <img src="/logo-transparent.png" alt="Obsidian Delta" class="hero__logo-still" />
+      <video class="hero__logo-alive hero__logo-alive--a" id="heroLogoVideoA" poster="/logo-transparent.png" muted playsinline preload="metadata" aria-hidden="true"></video>
+      <video class="hero__logo-alive hero__logo-alive--b" id="heroLogoVideoB" poster="/logo-transparent.png" muted playsinline preload="metadata" aria-hidden="true"></video>
+    </div>
+  </div>
+  <p class="sr-only">Picture: three streams, the web, the telephone and AI agents, spiral in from every side, meet at the Obsidian Delta mark, and leave it as one bright beam.</p>
   <p class="hero__say">We put the <strong>web</strong>, the <strong>telephone</strong> and <strong>AI agents</strong> together. One system.</p>
 </section>
 
@@ -708,6 +741,7 @@
   <div class="cards">
     <a class="card" href="/partners/">
       <div class="card__body">
+        <svg class="door" viewBox="0 0 56 72" aria-hidden="true" focusable="false"><path d="M2 60C14 60 16 36 26 36" fill="none" stroke="#F2C14E" stroke-opacity=".5"/><path d="M2 66C16 66 18 40 26 40" fill="none" stroke="#F2C14E" stroke-opacity=".3"/><rect x="18" y="6" width="34" height="60" rx="4" fill="#0c0b09" stroke="#F2C14E" stroke-width="2.5"/><circle cx="44" cy="38" r="2.4" fill="#F2C14E"/></svg>
         <p class="card__tag">Partner with us</p>
         <h3 class="card__name">Deliver the platform in your market</h3>
         <p class="card__text">Build, support and maintain the platform for the businesses you already serve. You keep the client relationship and the build fee. Premier partners also take part in how the platform is developed.</p>
@@ -716,6 +750,7 @@
     </a>
     <a class="card" href="mailto:jason@obsidiandelta.com?subject=Project%20inquiry">
       <div class="card__body">
+        <svg class="door" viewBox="0 0 56 72" aria-hidden="true" focusable="false"><path d="M2 60C14 60 16 36 26 36" fill="none" stroke="#E89339" stroke-opacity=".5"/><path d="M2 66C16 66 18 40 26 40" fill="none" stroke="#E89339" stroke-opacity=".3"/><rect x="18" y="6" width="34" height="60" rx="4" fill="#0c0b09" stroke="#E89339" stroke-width="2.5"/><circle cx="44" cy="38" r="2.4" fill="#E89339"/></svg>
         <p class="card__tag">Hire us &middot; at capacity</p>
         <h3 class="card__name">Obsidian Delta Direct</h3>
         <p class="card__text">The core team is at capacity right now, so new projects go to our partner network. Tell us about your project: we will introduce you to a partner in your area as partners are approved, or tell you when the core team has room.</p>
@@ -724,6 +759,7 @@
     </a>
     <a class="card card--seat" href="mailto:jason@obsidiandelta.com?subject=Principal%20engagement">
       <div class="card__body">
+        <svg class="door" viewBox="0 0 56 72" aria-hidden="true" focusable="false"><path d="M2 60C14 60 16 36 26 36" fill="none" stroke="#E0503A" stroke-opacity=".5"/><path d="M2 66C16 66 18 40 26 40" fill="none" stroke="#E0503A" stroke-opacity=".3"/><rect x="18" y="6" width="34" height="60" rx="4" fill="#0c0b09" stroke="#E0503A" stroke-width="2.5"/><circle cx="44" cy="38" r="2.4" fill="#E0503A"/></svg>
         <p class="card__tag">Principal engagement &middot; by application</p>
         <h3 class="card__name">Work directly with Jason Jeyanandan</h3>
         <p class="card__text">Some work needs the founder directly: the architecture of a whole system, a constraint review, or the design of a multi-location build. He takes a small number of these engagements each quarter. Each starts with a paid diagnostic, and the core team and partners carry the build.</p>
@@ -1641,6 +1677,116 @@ window.HeroAudio = (function () {
   fromHash();
 })();
 </script>
+<script>
+// 2026-12-24 showcase hero. Three streams (web, telephone, agents) fall in from the left, the
+// top and the right, wind into a tilted disc around the mark, and leave as one beam. Without
+// this script, or when the visitor asks for reduced motion, the still picture stays.
+(function () {
+  var box = document.getElementById('jet'), cv = document.getElementById('jetCanvas');
+  if (!box || !cv || !cv.getContext) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, cx = 0, cy = 0, maxR = 0, dpr = 1;
+  var TILT = 0.42, CORE = 34;
+  var ARMS = [ { a: Math.PI, c: '242,193,78' }, { a: Math.PI * 1.5, c: '238,106,85' }, { a: 0, c: '232,147,57' } ];
+  var fall = [], beam = [], running = false, seen = true, raf = 0, t = 0;
+  var NB = 5, segs = [], styles = [];
+  for (var ci = 0; ci < ARMS.length; ci++) for (var kb = 0; kb < NB; kb++) {
+    segs.push([]); styles.push('rgba(' + ARMS[ci].c + ',' + (0.2 + 0.5 * kb / (NB - 1)).toFixed(2) + ')');
+  }
+  function size() {
+    var r = box.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H * 0.44; maxR = Math.min(Math.max(W * 0.62, 300), 540);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  }
+  function spawn(i) {
+    fall.push({ r: maxR * (0.96 + Math.random() * 0.14), th: ARMS[i].a + (Math.random() - 0.5) * 0.5, ci: i,
+      s: Math.random() * 6.283, f: 0.02 + Math.random() * 0.04, px: 0, py: 0, has: false });
+  }
+  // One step of the motion. draw false = move everything but paint nothing (used to run ahead).
+  function step(draw) {
+    t++;
+    var i, p, k, x, y, q;
+    for (i = 0; i < ARMS.length; i++) if (Math.random() < 0.85) spawn(i);
+    for (i = fall.length - 1; i >= 0; i--) {
+      p = fall[i];
+      var far = p.r / maxR, wild = far * far;
+      p.th += 0.0042 * Math.pow(maxR / p.r, 1.3);
+      p.r -= 0.55 + 85 / p.r;
+      if (p.r < CORE) {
+        fall[i] = fall[fall.length - 1]; fall.pop();
+        q = Math.random();
+        if (q < 0.7) beam.push({ y: cy + CORE * 0.7, v: 3.5 + Math.random() * 5, s: Math.random() * 6.283, d: 1 });
+        else if (q < 0.85) beam.push({ y: cy - CORE * 0.7, v: 2.5 + Math.random() * 3, s: Math.random() * 6.283, d: -1 });
+        continue;
+      }
+      var rr = p.r + Math.sin(t * p.f + p.s) * 26 * wild, th = p.th + Math.cos(t * p.f * 0.7 + p.s) * 0.16 * wild;
+      x = cx + Math.cos(th) * rr; y = cy + Math.sin(th) * rr * TILT + Math.sin(t * p.f * 1.3 + p.s) * 14 * wild;
+      if (draw && p.has) {
+        k = Math.min(NB - 1, Math.max(0, Math.floor((1 - far) * NB)));
+        segs[p.ci * NB + k].push(p.px, p.py, x, y);
+      }
+      p.px = x; p.py = y; p.has = true;
+    }
+    if (!draw) {
+      for (i = beam.length - 1; i >= 0; i--) { p = beam[i]; p.y += p.v * p.d; if (p.y >= H || p.y <= 0) { beam[i] = beam[beam.length - 1]; beam.pop(); } }
+      return;
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(0,0,0,0.085)'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round'; ctx.lineWidth = 1.2;
+    for (k = 0; k < segs.length; k++) {
+      var a = segs[k]; if (!a.length) continue;
+      ctx.strokeStyle = styles[k]; ctx.beginPath();
+      for (i = 0; i < a.length; i += 4) { ctx.moveTo(a[i], a[i + 1]); ctx.lineTo(a[i + 2], a[i + 3]); }
+      ctx.stroke(); a.length = 0;
+    }
+    // the beam: a steady core, and what fell in riding down it
+    var g = ctx.createLinearGradient(0, cy, 0, H);
+    g.addColorStop(0, 'rgba(255,236,190,0.55)'); g.addColorStop(0.75, 'rgba(242,193,78,0.22)'); g.addColorStop(1, 'rgba(242,193,78,0)');
+    ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, H); ctx.stroke();
+    ctx.lineWidth = 9; ctx.globalAlpha = 0.16; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, H); ctx.stroke(); ctx.globalAlpha = 1;
+    var up = ctx.createLinearGradient(0, cy, 0, 0);
+    up.addColorStop(0, 'rgba(255,236,190,0.30)'); up.addColorStop(1, 'rgba(242,193,78,0)');
+    ctx.strokeStyle = up; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, 0); ctx.stroke();
+    ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,225,160,0.6)'; ctx.beginPath();
+    for (i = beam.length - 1; i >= 0; i--) {
+      p = beam[i];
+      var y0 = p.y; p.y += p.v * p.d;
+      var run = p.d > 0 ? (p.y - cy) / (H - cy) : (cy - p.y) / cy;
+      if (run >= 1) { beam[i] = beam[beam.length - 1]; beam.pop(); continue; }
+      var amp = 2 + run * (p.d > 0 ? 9 : 5);
+      ctx.moveTo(cx + Math.sin(y0 * 0.045 + p.s) * amp, y0); ctx.lineTo(cx + Math.sin(p.y * 0.045 + p.s) * amp, p.y);
+    }
+    ctx.stroke();
+  }
+  function loop() { if (!running) return; step(true); raf = requestAnimationFrame(loop); }
+  var held = false, btn = document.getElementById('jetPause');
+  if (btn) { btn.hidden = false; btn.addEventListener('click', function () {
+    held = !held; btn.setAttribute('aria-pressed', held ? 'true' : 'false'); btn.textContent = held ? 'Play' : 'Pause';
+    document.documentElement.classList.toggle('od-still', held); set();
+  }); }
+  function set() {
+    var want = ready && seen && !document.hidden && !held;
+    if (want && !running) { running = true; raf = requestAnimationFrame(loop); }
+    else if (!want && running) { running = false; cancelAnimationFrame(raf); }
+  }
+  // Arrive mid-flow, not on an empty sky: run the motion ahead without drawing anything (in short
+  // slices so the page never stalls), then let the first live frames paint the trails while the canvas fades in.
+  var ready = false;
+  function warm(done) { var left = 700; (function go() { for (var n = 0; n < 70 && left > 0; n++, left--) step(false); if (left > 0) setTimeout(go, 0); else if (done) done(); })(); }
+  size();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; set(); }).observe(box);
+  document.addEventListener('visibilitychange', set);
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var w = W; size(); if (W !== w) { fall = []; beam = []; warm(); } }, 150); });
+  warm(function () { ready = true; box.classList.add('is-live'); set(); });
+})();
+</script>
+<script src="/od-flow.js" defer></script>
 <script src="/od-assistant.js"></script>
 <script>
 // 2026-12-24: this page's tools and its questions for the assistant view. od-assistant.js
