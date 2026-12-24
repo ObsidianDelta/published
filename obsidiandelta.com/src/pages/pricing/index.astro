@@ -355,6 +355,7 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
     .addons { width: 100%; border-collapse: collapse; font-size: 15px; }
     .addons td { padding: 12px 8px; border-bottom: 1px solid var(--steel); vertical-align: top; }
     .addons td:last-child { text-align: right; font-weight: 500; white-space: nowrap; color: var(--white); }
+    @media (max-width: 560px) { .addons td:last-child { white-space: normal; min-width: 7.5em; } }
     .addons.market td:last-child { font-family: var(--font-display); }
     .addons .src { display: block; font-size: 12px; color: var(--ash); margin-top: 4px; font-family: var(--font-mono); letter-spacing: .02em; }
     .bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
