@@ -494,10 +494,10 @@
 
   /* 2026-12-24 showcase hero: chaos spirals into the mark and leaves as one beam */
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .hero--jet { padding-top: 28px; padding-left: 0; padding-right: 0; background: none; }
+  .hero--jet { padding-top: 28px; padding-left: 0; padding-right: 0; background: none; display: flex; flex-direction: column; align-items: center; min-height: calc(100svh - 75px); padding-bottom: 84px; box-sizing: border-box; }
   .hero--jet .hero__since { margin-bottom: 10px; }
   .hero--jet .hero__say { padding: 0 var(--gutter); margin-top: 6px; }
-  .jet { position: relative; width: 100%; height: clamp(340px, 50svh, 540px); margin-top: 8px; overflow: hidden; background: radial-gradient(ellipse 46% 40% at 50% 44%, rgba(232,147,57,.16), transparent 72%); }
+  .jet { position: relative; width: 100%; flex: 1 1 auto; min-height: 260px; max-height: 620px; margin-top: 8px; overflow: hidden; background: radial-gradient(ellipse 46% 40% at 50% 44%, rgba(232,147,57,.16), transparent 72%); }
   .jet__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
   .jet.is-live .jet__canvas { opacity: 1; }
   .jet > .art-hero { position: absolute; left: 0; top: calc(44% - 100px); width: 100%; height: 220px; pointer-events: none; }
