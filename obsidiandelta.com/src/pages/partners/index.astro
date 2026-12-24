@@ -61,7 +61,7 @@ const SERVICES = [
 // seat": nothing is charged for it from this page (lawyer review first), and seat
 // prices stay off the public page until Jason fixes them.
 const TIERS = [
-  ['basic', 'Basic — free, card check only'],
+  ['basic', 'Basic'],
   ['certified', 'Certified — $990 a year'],
   ['premier', 'Premier — reserve a founding seat in my territory'],
 ];
@@ -72,6 +72,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
   title="Partners — Obsidian Delta"
   description="The Obsidian Delta partner program: Basic (free), Certified ($990/yr) and Premier (founding seats per territory). Partners keep 100% of build fees; Obsidian Delta keeps 30% of monthly care fees. Canada and the United States open first.">
 
+  <div class="art-wrap"><svg class="art-band" viewBox="0 0 1200 240" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid slice"><g class="rb rb--a" fill="none" stroke-width="1"><path d="M-20 -7.2C145 -23.3 274 105.9 430 118.5" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M-20 -2C147.5 -18.6 271.5 107.5 430 118.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 3.2C150 -13.9 269 109 430 119" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 8.4C152.5 -9.2 266.5 110.5 430 119.2" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 13.6C155 -4.6 264 112.1 430 119.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 18.8C157.5 0.1 261.5 113.7 430 119.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 24C160 4.8 259 115.2 430 120" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M-20 29.2C162.5 9.5 256.5 116.8 430 120.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 34.4C165 14.2 254 118.3 430 120.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 39.6C167.5 18.8 251.5 119.9 430 120.8" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 44.8C170 23.5 249 121.4 430 121" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 50C172.5 28.2 246.5 123 430 121.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 55.2C175 32.9 244 124.5 430 121.5" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M-20 98.4C127.5 144.2 260 131.1 430 118.5" stroke="#E89339" stroke-opacity="0.2"/><path d="M-20 102.8C129.2 148.2 258.3 132.4 430 118.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 107.2C130.8 152.2 256.7 133.8 430 119" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 111.6C132.5 156.1 255 135.1 430 119.2" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 116C134.2 160.1 253.3 136.5 430 119.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 120.4C135.8 164 251.7 137.8 430 119.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 124.8C137.5 168 250 139.2 430 120" stroke="#E89339" stroke-opacity="0.8"/><path d="M-20 129.2C139.2 172 248.3 140.5 430 120.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 133.6C140.8 175.9 246.7 141.9 430 120.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 138C142.5 179.9 245 143.2 430 120.8" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 142.4C144.2 183.8 243.3 144.6 430 121" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 146.8C145.8 187.8 241.7 145.9 430 121.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 151.2C147.5 191.8 240 147.3 430 121.5" stroke="#E89339" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M-20 192C154 214.1 292 120.9 430 118.5" stroke="#E0503A" stroke-opacity="0.2"/><path d="M-20 196.8C156.5 218.4 289.5 122.3 430 118.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 201.6C159 222.7 287 123.8 430 119" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 206.4C161.5 227 284.5 125.2 430 119.2" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 211.2C164 231.4 282 126.7 430 119.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 216C166.5 235.7 279.5 128.2 430 119.8" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 220.8C169 240 277 129.6 430 120" stroke="#E0503A" stroke-opacity="0.8"/><path d="M-20 225.6C171.5 244.3 274.5 131 430 120.2" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 230.4C174 248.6 272 132.5 430 120.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 235.2C176.5 253 269.5 133.9 430 120.8" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 240C179 257.3 267 135.4 430 121" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 244.8C181.5 261.6 264.5 136.8 430 121.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 249.6C184 265.9 262 138.3 430 121.5" stroke="#E0503A" stroke-opacity="0.2"/></g><g class="rb rb--a" fill="none" stroke-width="1"><path d="M430 118.5C630 110.1 790 28.6 1001 29" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M430 119C630 110.5 790 30.4 1001 30.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 119.5C630 111 790 32.2 1001 32.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 120C630 111.4 790 34 1001 34" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M430 120.5C630 111.9 790 35.8 1001 35.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 121C630 112.3 790 37.6 1001 37.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 121.5C630 112.8 790 39.4 1001 39" stroke="#F2C14E" stroke-opacity="0.2"/></g><circle cx="1010" cy="34" r="8" fill="#0c0b09" stroke="#F2C14E" stroke-width="2"/><g class="rb rb--b" fill="none" stroke-width="1"><path d="M430 118.5C630 114.9 870 76.6 1081 77" stroke="#E89339" stroke-opacity="0.2"/><path d="M430 119C630 115.3 870 78.4 1081 78.7" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 119.5C630 115.8 870 80.2 1081 80.3" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 120C630 116.2 870 82 1081 82" stroke="#E89339" stroke-opacity="0.8"/><path d="M430 120.5C630 116.7 870 83.8 1081 83.7" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 121C630 117.1 870 85.6 1081 85.3" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 121.5C630 117.5 870 87.4 1081 87" stroke="#E89339" stroke-opacity="0.2"/></g><circle cx="1090" cy="82" r="8" fill="#0c0b09" stroke="#E89339" stroke-width="2"/><g class="rb rb--c" fill="none" stroke-width="1"><path d="M430 118.5C630 119.5 910 122.6 1121 123" stroke="#E0503A" stroke-opacity="0.2"/><path d="M430 119C630 119.9 910 124.4 1121 124.7" stroke="#E0503A" stroke-opacity="0.3"/><path d="M430 119.5C630 120.3 910 126.2 1121 126.3" stroke="#E0503A" stroke-opacity="0.5"/><path d="M430 120C630 120.8 910 128 1121 128" stroke="#E0503A" stroke-opacity="0.8"/><path d="M430 120.5C630 121.2 910 129.8 1121 129.7" stroke="#E0503A" stroke-opacity="0.5"/><path d="M430 121C630 121.7 910 131.6 1121 131.3" stroke="#E0503A" stroke-opacity="0.3"/><path d="M430 121.5C630 122.1 910 133.4 1121 133" stroke="#E0503A" stroke-opacity="0.2"/></g><circle cx="1130" cy="128" r="8" fill="#0c0b09" stroke="#E0503A" stroke-width="2"/><g class="rb rb--a" fill="none" stroke-width="1"><path d="M430 118.5C630 124.2 860 170.6 1071 171" stroke="#E89339" stroke-opacity="0.2"/><path d="M430 119C630 124.7 860 172.4 1071 172.7" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 119.5C630 125.1 860 174.2 1071 174.3" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 120C630 125.6 860 176 1071 176" stroke="#E89339" stroke-opacity="0.8"/><path d="M430 120.5C630 126 860 177.8 1071 177.7" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 121C630 126.5 860 179.6 1071 179.3" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 121.5C630 126.9 860 181.4 1071 181" stroke="#E89339" stroke-opacity="0.2"/></g><circle cx="1080" cy="176" r="8" fill="#0c0b09" stroke="#E89339" stroke-width="2"/><g class="rb rb--b" fill="none" stroke-width="1"><path d="M430 118.5C630 128.1 780 208.6 991 209" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M430 119C630 128.5 780 210.4 991 210.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 119.5C630 129 780 212.2 991 212.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 120C630 129.4 780 214 991 214" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M430 120.5C630 129.8 780 215.8 991 215.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 121C630 130.3 780 217.6 991 217.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 121.5C630 130.8 780 219.4 991 219" stroke="#F2C14E" stroke-opacity="0.2"/></g><circle cx="1000" cy="214" r="8" fill="#0c0b09" stroke="#F2C14E" stroke-width="2"/><circle cx="430" cy="120" r="80.5" fill="#E89339" fill-opacity=".10"/><circle cx="430" cy="120" r="46" fill="#0c0b09" stroke="#E89339" stroke-width="9.2"/><path d="M430 91.5L457.1 137.7L402.9 137.7Z" fill="none" stroke="#E0503A" stroke-width="6.4" stroke-linejoin="round"/></svg></div>
   <section class="hero"><div class="shell narrow">
     <p class="eyebrow">Partner program</p>
     <h1>Come build with us.</h1>
@@ -90,7 +91,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
           <h3>Basic</h3>
           <div class="price">Free</div>
           <ul>
-            <li>A card check confirms a working payment card; nothing is charged</li>
+            <li>A person reads every registration</li>
             <li>Listed in the partner directory after a short review</li>
             <li>The platform overview and the price book</li>
           </ul>
@@ -255,6 +256,10 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
   </div>
 
   <style>
+    .art-wrap { margin-bottom: 28px; border-bottom: 1px solid var(--steel); background: radial-gradient(ellipse 60% 90% at 30% 50%, rgba(232,147,57,.10), transparent 70%); overflow: hidden; }
+    .art-band { display: block; width: 100%; height: clamp(140px, 20vw, 230px); }
+    @media (prefers-reduced-motion: no-preference) { .rb--a { animation: rb 9s ease-in-out infinite alternate; } .rb--c { animation: rb 11s ease-in-out infinite alternate-reverse; } }
+    @keyframes rb { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
     .deck { font-size: clamp(18px, 2.4vw, 22px); color: var(--bone); max-width: 64ch; margin-top: 18px; line-height: 1.5; }
     .block { padding: 44px 0; border-top: 1px solid var(--steel); }
     .block:first-of-type { border-top: none; }
@@ -389,10 +394,12 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
       });
 
       // --- WebMCP: declarative register_partner tool bound to the form ---
-      var mc = (typeof document !== 'undefined' && document.modelContext)
-            || (typeof navigator !== 'undefined' && navigator.modelContext);
-      if (mc && typeof mc.registerTool === 'function') {
-        mc.registerTool({
+      // 2026-12-24: handed to /od-assistant.js (loaded by the layout), which registers it with
+      // WebMCP. emulate: false keeps the assistant view from ever sending a registration.
+      (window.odSetup = window.odSetup || []).push(function (A) {
+        if (!A) return;
+        A.tool({
+          emulate: false,
           name: 'register_partner',
           description: 'Register an organisation for the Obsidian Delta partner program. Fills and submits the registration form on this page. Required: legal_name, contact_name, contact_email, contact_phone, country (ISO 3166-1 alpha-2) and consent.',
           inputSchema: {
@@ -431,7 +438,16 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
             return { content: [{ type: 'text', text: JSON.stringify(data) }], isError: !(data && data.ok) };
           },
         });
-      }
+        A.ask({ ask: 'How do I register as a partner?', run: async function (ui) {
+          await ui.call('register_partner');
+          var box = ui.assistant('This page offers one tool, register_partner. It sends a real registration, so an assistant only runs it when the person says so. I have not run it.');
+          ui.list(box, [
+            { title: 'What it needs', what: ['The legal name of your organisation, a contact name, an email, a phone number, your country, and your consent.'] },
+            { title: 'What happens next', what: ['A person reads every registration and replies to each one.'] }
+          ]);
+          ui.actions(box, [ui.show('register-h', 'Fill in the form yourself')]);
+        } });
+      });
     })();
   </script>
 </Base>

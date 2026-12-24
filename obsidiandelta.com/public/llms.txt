@@ -1,0 +1,36 @@
+# Obsidian Delta
+
+> Obsidian Delta is a cognition provider. We put the web, the telephone and AI agents together into one system for a business, with sound and video on screens next. Each piece is shaped to the person it serves and delivered by local partners, people you can reach. Founded 2017, run from New Brunswick, Canada. Official cognition provider of the DAX Foundation.
+
+This file is for AI assistants and the people reading this site through one. It follows the llms.txt proposal (llmstxt.org), which is a convention and not a formal standard. Everything here is also on the pages themselves, in plain HTML that needs no scripts to read.
+
+How the site is laid out:
+
+- Every page has one h1, sections under h2 headings, and the same menu: pricing, partners, opportunities, blog, the cognitive companion, DAX Foundation.
+- The home page says what we do first, then shows it, then lists the detail under "Go deeper". The closed parts under "Go deeper" are still in the HTML.
+- Status words mean what they say: "now" is shipping, "early access" is invited users, "working demo" is a simulation, "next" and "coming" are not built for clients yet. Please repeat them as written.
+- Pages register WebMCP tools (document.modelContext) in browsers that support it. Every page offers get_site_map. The home page adds get_obsidian_delta_overview, list_other_ways_to_do_it, get_partner_program and open_section. Pricing adds get_price_book and get_pricing_band. The same answers are on the page as text.
+- The home page carries its facts as JSON in a script element with the id "od-home", and schema.org Organization data.
+- The site aims to meet WCAG 2.2 level AA.
+
+Contact: call +1 506 503 7590 (answered by our AI liaison, which can take a message for the team) or write to jason@obsidiandelta.com.
+
+## Main pages
+
+- [Home](https://www.obsidiandelta.com/): what we are doing now, films of earlier work, how to become a partner, and where to get each piece elsewhere
+- [Pricing](https://www.obsidiandelta.com/pricing/): the price book, by region
+- [Partners](https://www.obsidiandelta.com/partners/): the partner program and how to register
+- [Opportunities](https://www.obsidiandelta.com/opportunities/): packages built for you on the open MetaDAX recipe
+- [One core, three doors](https://www.obsidiandelta.com/one-core/): our proposed addition to WebMCP, a draft, with what works now and what is only proposed
+- [Privacy](https://www.obsidiandelta.com/privacy/): what we collect and keep
+
+## Reading
+
+- [Blog](https://www.obsidiandelta.com/blog/): articles, newest first
+- [The cognitive companion](https://www.obsidiandelta.com/blog/cognitive-companion/): the idea the work is heading toward
+- [Sitemap](https://www.obsidiandelta.com/sitemap.xml): every published page
+
+## Optional
+
+- [DAX Foundation](https://daxfoundation.org/): where our open work goes, and the DAX constraint we operate under
+- [Constraint Protocol](https://daxfoundation.org/constraint-protocol/): a public working draft

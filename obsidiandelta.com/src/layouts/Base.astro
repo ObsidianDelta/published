@@ -115,6 +115,23 @@ a{color:inherit}
 .nav a{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash);text-decoration:none;transition:color .2s}
 .nav a:hover,.nav a[aria-current]{color:var(--orange)}
 .nav a.nav__call{color:var(--orange)}
+.strip .shell{flex-direction:row!important;align-items:center!important}
+.nav{align-items:center;flex-wrap:nowrap;position:relative}
+.menu>summary{list-style:none;cursor:pointer;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);border:1px solid var(--ash);border-radius:999px;padding:9px 16px;user-select:none}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary::after{content:" +";color:var(--orange)}
+.menu[open]>summary::after{content:" \2212"}
+.menu>summary:hover,.menu[open]>summary{border-color:var(--orange)}
+.menu>summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.menu__panel{position:absolute;right:0;top:calc(100% + 12px);z-index:60;min-width:250px;background:var(--ink);border:1px solid var(--ash);border-radius:14px;padding:8px 22px 20px;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--orange);color:var(--black);padding:12px 18px;border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:12px}
+.menu>summary{white-space:nowrap}
+.nav a.nav__call{display:inline-block;padding:6px 0}
+.footer a{display:inline-block;padding:3px 0}
+@media (max-width:560px){.nav a.nav__call{display:none}}
+.menu__h{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin:16px 0 4px}
+.menu__panel a{padding:12px 0;font-size:12px;color:var(--bone)}
 @media(max-width:799px){
   .strip .shell{flex-direction:column;align-items:flex-start;gap:10px}
   .brand span{white-space:nowrap}
@@ -144,25 +161,39 @@ h1{
 .footer__right{display:flex;flex-wrap:wrap;gap:8px 20px}
 .footer a{text-decoration:none;color:var(--ash)}
 .footer a:hover{color:var(--orange)}
+.footer{padding-bottom:96px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="This site, described for AI assistants" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the content</a>
   <header class="strip"><div class="shell">
     <a class="brand" href="/"><img src="/logo-flat.png" alt="" width="28" height="28" /><span>Obsidian Delta</span></a>
     <nav class="nav" aria-label="Site">
-      <a href="/pricing/" aria-current={Astro.url.pathname.startsWith('/pricing') ? 'page' : undefined}>pricing</a>
-      <a href="/partners/" aria-current={Astro.url.pathname.startsWith('/partners') ? 'page' : undefined}>partners</a>
-      <a href="/blog/" aria-current={Astro.url.pathname.startsWith('/blog') && !Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>blog</a>
-      <a href="/opportunities/" aria-current={Astro.url.pathname.startsWith('/opportunities') ? 'page' : undefined}>opportunities</a>
-      <a href="/blog/cognitive-companion/" aria-current={Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>the cognitive companion</a>
-      <a href="https://daxfoundation.org/">DAX Foundation</a>
       <a class="nav__call" href="tel:+15065037590" title="Answered by our AI liaison">+1 506 503 7590</a>
+      <details class="menu" id="menu">
+        <summary>Menu</summary>
+        <div class="menu__panel">
+          <p class="menu__h">Work with us</p>
+          <a href="/pricing/" aria-current={Astro.url.pathname.startsWith('/pricing') ? 'page' : undefined}>pricing</a>
+          <a href="/partners/" aria-current={Astro.url.pathname.startsWith('/partners') ? 'page' : undefined}>partners</a>
+          <a href="/opportunities/" aria-current={Astro.url.pathname.startsWith('/opportunities') ? 'page' : undefined}>opportunities</a>
+          <p class="menu__h">Read</p>
+          <a href="/blog/" aria-current={Astro.url.pathname.startsWith('/blog') && !Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>blog</a>
+          <a href="/blog/cognitive-companion/" aria-current={Astro.url.pathname.startsWith('/blog/cognitive-companion') ? 'page' : undefined}>the cognitive companion</a>
+          <p class="menu__h">Family</p>
+          <a href="https://daxfoundation.org/">DAX Foundation</a>
+          <a href="/">home</a>
+          <p class="menu__h">Call</p>
+          <a href="tel:+15065037590">+1 506 503 7590</a>
+        </div>
+      </details>
     </nav>
   </div></header>
 
-  <main>
+  <main id="main">
     <slot />
   </main>
 
@@ -185,6 +216,12 @@ h1{
       <a href="https://github.com/ObsidianDelta/published">how this is published</a>
     </span>
   </div></footer>
+  <!-- 2026-12-24: the assistant view and the one place tools are registered with WebMCP.
+       Loaded here, before the widget, so a page's own inline script (in the slot above) has
+       already queued its setup on window.odSetup. -->
+  <script is:inline>(function(){var m=document.getElementById('menu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!e.target.closest('#menu'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
+  <script is:inline src="/od-assistant.js"></script>
+  <script is:inline>(window.odSetup || []).forEach(function (f) { f(window.ODAssistant); });</script>
   <script is:inline src="https://cms.daxfoundation.org/widget.js" data-tenant="jason" data-site-key="od-www-ed4c6a1173c5a352" async></script>
 <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a9c3e26df09546a3bddc3c2c4b12ad43"}'></script>
 </body>

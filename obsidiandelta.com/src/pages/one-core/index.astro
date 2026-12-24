@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// /one-core/ -- "One core, three doors": Obsidian Delta's own proposed addition on top of
+// WebMCP (draft, 2026-12-24, Jason: "one core is now feeding all of this, including our
+// interaction with our site, which is not through a web browser").
+//
+// RULES FOR THIS PAGE
+// - It is a proposal by Obsidian Delta. It is not part of the WebMCP draft or of MCP, and it
+//   is endorsed by nobody. Never write or imply otherwise.
+// - "Working now" means it can be tried today. Do not move a row up before it is true.
+// - Facts about the two specifications were read on 2026-12-24 from the WebMCP community
+//   group draft (github.com/webmachinelearning/webmcp) and the MCP specification, revision
+//   2026-07-28. Re-read both before changing those sentences.
+// - In the sitemap since 2026-12-24 (Jason: publish), so the phone liaison learns it too.
+// - No AI model vendor is named on public pages: say "an AI assistant".
+const checked = '24 December 2026';
+---
+<Base
+  title="One core, three doors — Obsidian Delta"
+  description="A proposed addition to WebMCP from Obsidian Delta: one declaration of a site's tools and published words, served to the browser, to assistants outside the browser, and to the telephone.">
+
+  <section class="hero"><div class="shell narrow">
+    <p class="eyebrow">A proposal · draft · checked {checked}</p>
+    <h1>One core, three doors.</h1>
+    <p class="deck">A site should say the same thing to a person reading it, to an AI assistant using it, and to someone who calls. Today those are three separate builds. We propose one core that feeds all three, and we are building it on our own site first.</p>
+    <div class="rule"></div>
+  </div></section>
+
+  <div class="shell narrow"><svg class="art-doors" viewBox="0 0 720 300" role="img" aria-labelledby="doors-t doors-d"><title id="doors-t">One core, three doors</title><desc id="doors-d">The Obsidian Delta mark in the middle, labelled one core. Three streams run from it to three doors: the browser, the assistant and the telephone.</desc><g class="rb " fill="none" stroke-width="1"><path d="M150 148.5C300 134.8 430 50.6 520 51" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M150 148.9C300 135.2 430 52.5 520 52.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M150 149.2C300 135.5 430 54.3 520 54.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M150 149.6C300 135.9 430 56.2 520 56.2" stroke="#F2C14E" stroke-opacity="0.6"/><path d="M150 150C300 136.2 430 58 520 58" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M150 150.4C300 136.5 430 59.8 520 59.8" stroke="#F2C14E" stroke-opacity="0.6"/><path d="M150 150.8C300 136.9 430 61.7 520 61.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M150 151.1C300 137.2 430 63.5 520 63.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M150 151.5C300 137.5 430 65.4 520 65" stroke="#F2C14E" stroke-opacity="0.2"/></g><rect x="520" y="26" width="46" height="64" rx="5" fill="#0c0b09" stroke="#F2C14E" stroke-width="2.5"/><circle cx="556" cy="60" r="2.6" fill="#F2C14E"/><text x="582" y="64" fill="#FAFAFA" font-family="Space Grotesk, system-ui, sans-serif" font-size="19" font-weight="500">Browser</text><g class="rb " fill="none" stroke-width="1"><path d="M150 148.5C300 148.7 430 142.6 520 143" stroke="#E89339" stroke-opacity="0.2"/><path d="M150 148.9C300 149 430 144.5 520 144.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M150 149.2C300 149.3 430 146.3 520 146.5" stroke="#E89339" stroke-opacity="0.4"/><path d="M150 149.6C300 149.7 430 148.2 520 148.2" stroke="#E89339" stroke-opacity="0.6"/><path d="M150 150C300 150 430 150 520 150" stroke="#E89339" stroke-opacity="0.8"/><path d="M150 150.4C300 150.3 430 151.8 520 151.8" stroke="#E89339" stroke-opacity="0.6"/><path d="M150 150.8C300 150.7 430 153.7 520 153.5" stroke="#E89339" stroke-opacity="0.4"/><path d="M150 151.1C300 151 430 155.5 520 155.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M150 151.5C300 151.3 430 157.4 520 157" stroke="#E89339" stroke-opacity="0.2"/></g><rect x="520" y="118" width="46" height="64" rx="5" fill="#0c0b09" stroke="#E89339" stroke-width="2.5"/><circle cx="556" cy="152" r="2.6" fill="#E89339"/><text x="582" y="156" fill="#FAFAFA" font-family="Space Grotesk, system-ui, sans-serif" font-size="19" font-weight="500">Assistant</text><g class="rb " fill="none" stroke-width="1"><path d="M150 148.5C300 162.5 430 234.6 520 235" stroke="#E0503A" stroke-opacity="0.2"/><path d="M150 148.9C300 162.8 430 236.5 520 236.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M150 149.2C300 163.1 430 238.3 520 238.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M150 149.6C300 163.5 430 240.2 520 240.2" stroke="#E0503A" stroke-opacity="0.6"/><path d="M150 150C300 163.8 430 242 520 242" stroke="#E0503A" stroke-opacity="0.8"/><path d="M150 150.4C300 164.1 430 243.8 520 243.8" stroke="#E0503A" stroke-opacity="0.6"/><path d="M150 150.8C300 164.5 430 245.7 520 245.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M150 151.1C300 164.8 430 247.5 520 247.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M150 151.5C300 165.2 430 249.4 520 249" stroke="#E0503A" stroke-opacity="0.2"/></g><rect x="520" y="210" width="46" height="64" rx="5" fill="#0c0b09" stroke="#E0503A" stroke-width="2.5"/><circle cx="556" cy="244" r="2.6" fill="#E0503A"/><text x="582" y="248" fill="#FAFAFA" font-family="Space Grotesk, system-ui, sans-serif" font-size="19" font-weight="500">Telephone</text><text x="150" y="242" fill="#b9b3a6" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2" text-anchor="middle">ONE CORE</text><circle cx="150" cy="150" r="87.5" fill="#E89339" fill-opacity=".10"/><circle cx="150" cy="150" r="50" fill="#0c0b09" stroke="#E89339" stroke-width="10"/><path d="M150 119L179.4 169.2L120.5 169.2Z" fill="none" stroke="#E0503A" stroke-width="7" stroke-linejoin="round"/></svg></div>
+
+  <div class="shell narrow prose">
+    <h2>Where WebMCP stops today</h2>
+    <p>WebMCP is a draft from a W3C community group. It lets a web page offer &ldquo;tools&rdquo; to an AI assistant: small functions with a plain description, which the assistant can call while the page is open. The draft describes such pages as servers that &ldquo;implement tools in client-side script instead of on the backend&rdquo;.</p>
+    <p>That is its limit as well. The tools exist only inside a browser tab, while the page is open. An assistant that is not driving a browser cannot reach them, and neither can a telephone.</p>
+
+    <h2>What we add</h2>
+    <ol>
+      <li><strong>One declaration.</strong> A single description of the site: each tool, with its name, what it does, what it needs and whether it only reads; and each published page, word for word.</li>
+      <li><strong>Three doors, served from it.</strong>
+        <ul>
+          <li><strong>The browser.</strong> The page registers the tools with WebMCP, as the draft describes.</li>
+          <li><strong>Outside the browser.</strong> The same tools, and the same pages as readable resources, are offered by a remote server that speaks the Model Context Protocol. A person adds it to their AI assistant once, and can then ask about the site without opening it.</li>
+          <li><strong>The telephone.</strong> The liaison that answers our line speaks from the same published words.</li>
+        </ul>
+      </li>
+      <li><strong>One rule.</strong> Every door gives the same answer, because every door reads the same core. If it is not published on the site, no door says it.</li>
+    </ol>
+
+    <h2>What works now, and what is proposed</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Status table, scrolls sideways">
+    <table>
+      <caption class="sr">Each part of the proposal and its status today</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">What that means</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tools in the browser</th><td><span class="st st--now">working now</span></td><td>Every page on this site registers tools where the browser offers WebMCP. Chrome offers it as a trial.</td></tr>
+        <tr><th scope="row">The assistant view</th><td><span class="st st--now">working now</span></td><td>Any visitor, in any browser, can switch a page to question-and-answer cards that call those same tools.</td></tr>
+        <tr><th scope="row">A plain-text guide</th><td><span class="st st--now">working now</span></td><td><a href="/llms.txt">/llms.txt</a> tells an assistant how the site is laid out.</td></tr>
+        <tr><th scope="row">The telephone</th><td><span class="st">early access</span></td><td>Our line, <a href="tel:+15065037590">+1 506 503 7590</a>, is answered by an AI liaison. Moving it onto the published words of this site is in progress.</td></tr>
+        <tr><th scope="row">The server outside the browser</th><td><span class="st st--next">proposed</span></td><td>Not built yet. The first version only reads: the site map, each published page word for word, and the price book.</td></tr>
+        <tr><th scope="row">The single declaration</th><td><span class="st st--next">proposed</span></td><td>Today each page declares its own tools in its own script. The proposal moves them into one file that all three doors read.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>What it will never do</h2>
+    <ul>
+      <li>Say anything that is not published on the site.</li>
+      <li>Change anything for a person without that person confirming it. The first version changes nothing at all.</li>
+      <li>Keep what an assistant asks. The server has no memory of who asked.</li>
+    </ul>
+
+    <h2>What we are not claiming</h2>
+    <p>This is Obsidian Delta&rsquo;s own proposal. It is not part of the WebMCP draft or of the Model Context Protocol, and no standards body or company has endorsed it. We intend to submit it to the W3C community group that maintains WebMCP, as a proposed addition to the standard, with the working version as the demonstration. It has not been submitted yet, and the group may improve on it or decline it.</p>
+
+    <h2>Why we are doing it</h2>
+    <p>Putting the web, the telephone and AI agents together is our current research, and this is the middle of it. We write down what we find as we go. <a href="/#initiative">See what we are doing now</a>.</p>
+
+    <h2>Read the sources</h2>
+    <ul>
+      <li><a href="https://webmachinelearning.github.io/webmcp/" rel="noopener">The WebMCP draft</a>, from the Web Machine Learning Community Group</li>
+      <li><a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">The Model Context Protocol specification</a>, revision 2026-07-28</li>
+      <li><a href="https://llmstxt.org/" rel="noopener">The llms.txt proposal</a></li>
+    </ul>
+  </div>
+
+  <style>
+    .art-doors { display: block; width: 100%; max-width: 640px; height: auto; margin: 28px 0 8px; }
+    .deck { font-size: clamp(18px, 2.4vw, 22px); color: var(--bone); max-width: 64ch; margin-top: 18px; line-height: 1.5; }
+    .hero { padding: 56px 0 8px; }
+    .prose { padding-top: 24px; }
+    .prose h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.02em; margin: 40px 0 10px; }
+    .prose p, .prose li { color: var(--bone); max-width: 68ch; }
+    .prose p + p { margin-top: 12px; }
+    .prose ul, .prose ol { margin: 8px 0 0 22px; }
+    .prose li { margin: 8px 0; }
+    .prose a { color: var(--orange); }
+    .scroll { overflow-x: auto; margin-top: 12px; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; }
+    th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid var(--steel); color: var(--bone); font-weight: 400; }
+    thead th { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash); border-top: 0; }
+    tbody th { color: var(--white); font-weight: 500; }
+    .st { display: inline-block; white-space: nowrap; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--bone); border: 1px solid var(--ash); border-radius: 999px; padding: 3px 10px; }
+    .st--now { color: var(--black); background: var(--orange); border-color: var(--orange); }
+    .st--next { border-style: dashed; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  </style>
+</Base>

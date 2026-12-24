@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Obsidian Delta</title>
-<meta name="description" content="Obsidian Delta builds the platform; trusted local partners deliver it in their own markets. Since 2017. The DAX Foundation's first sponsor." />
+<meta name="description" content="Your website, your phone line and your screens as one system. Agentic websites and telephony together, sound and video on screens next, delivered by local partners. Since 2017." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://www.obsidiandelta.com/" />
 <meta property="og:title" content="Obsidian Delta" />
-<meta property="og:description" content="One platform, delivered by trusted local partners. Founding partner territories are open. Since 2017." />
+<meta property="og:description" content="Your website, your phone line and your screens as one system, delivered by people you can reach. Since 2017." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://obsidiandelta.com" />
 <meta property="og:site_name" content="Obsidian Delta" />
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Obsidian Delta" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Obsidian Delta" />
-<meta name="twitter:description" content="One platform, delivered by trusted local partners. Founding partner territories are open. Since 2017." />
+<meta name="twitter:description" content="Your website, your phone line and your screens as one system, delivered by people you can reach. Since 2017." />
 <meta name="twitter:image" content="https://www.obsidiandelta.com/og.png" />
 <meta name="theme-color" content="#000000" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -291,45 +291,411 @@
   .facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash); }
   .facts dd { margin: 6px 0 0; color: var(--bone); font-size: 16px; line-height: 1.6; }
   @media (max-width: 699px) { .facts { grid-template-columns: 1fr; } }
+
+  /* 2026-12-24 (integrated front page): the message first. Website, phone and screens
+     as one system; people before technology; the honest list of other ways to do it. */
+  .hero__say { font-family: var(--font-display); font-weight: 500; font-size: clamp(27px, 4.4vw, 46px); line-height: 1.12; letter-spacing: -.025em; color: var(--white); max-width: 20ch; text-wrap: balance; }
+  .hero__say strong { color: var(--gold); font-weight: 500; }
+  .hero__line { margin-top: 22px; max-width: 44ch; font-size: clamp(17px, 2vw, 20px); line-height: 1.55; }
+  .h2--wide { max-width: 22ch; }
+
+  /* The spine: five surfaces on one line. Horizontal on wide screens, vertical on phones. */
+  .spine { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 22px; margin-top: 56px; padding-top: 34px; }
+  .spine::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: linear-gradient(90deg, var(--gold) 0, var(--gold) 28%, var(--red) 62%, var(--steel) 100%); }
+  .node { position: relative; }
+  .node::before { content: ''; position: absolute; left: 0; top: -34px; width: 13px; height: 13px; border-radius: 50%; background: var(--black); border: 1px solid var(--ash); }
+  .node--live::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 5px rgba(232,147,57,.16); }
+  .node--early::before { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 0 38%, var(--black) 42%); }
+  .node--demo::before { border-color: var(--red); }
+  .node__status { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ash); margin-bottom: 10px; }
+  .node--live .node__status, .node--early .node__status { color: var(--gold); }
+  .node__name { font-family: var(--font-display); font-weight: 500; font-size: 21px; line-height: 1.2; letter-spacing: -.01em; color: var(--white); margin-bottom: 10px; }
+  .node__text { color: var(--bone); font-size: 15px; line-height: 1.6; }
+  .node__text a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .spine__foot { margin-top: 40px; }
+  @media (max-width: 899px) {
+    .spine { grid-template-columns: 1fr; gap: 30px 0; padding-top: 0; padding-left: 34px; }
+    .spine::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; background: linear-gradient(180deg, var(--gold) 0, var(--gold) 28%, var(--red) 62%, var(--steel) 100%); }
+    .node::before { left: -34px; top: 3px; }
+  }
+
+  /* Start here: four ways in, by who you are. */
+  .start { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+  @media (max-width: 899px) { .start { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 479px) { .start { grid-template-columns: 1fr; } }
+  .start a { display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 22px; background: var(--ink); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .start a:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .start__who { font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.25; color: var(--white); }
+  .start__go { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--gold); margin-top: auto; }
+
+  /* People first */
+  .people { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px 64px; align-items: start; }
+  @media (max-width: 899px) { .people { grid-template-columns: 1fr; } }
+  .people .go { margin-top: 26px; }
+  .said { border-left: 2px solid var(--gold); padding: 4px 0 4px 24px; }
+  .said + .said { margin-top: 34px; }
+  .said p { font-family: var(--font-display); font-weight: 400; font-size: clamp(21px, 2.5vw, 27px); line-height: 1.3; letter-spacing: -.01em; color: var(--white); text-wrap: balance; }
+  .said cite { display: block; margin-top: 12px; font-family: var(--font-mono); font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); }
+  .said cite a { color: var(--ash); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .said cite a:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* Demo cards under the phases */
+  .cards--demos { margin-top: 44px; margin-bottom: 30px; }
+  .cards--demos .card__name { font-size: 26px; letter-spacing: .02em; }
+
+  /* For AI assistants */
+  .tools { margin-top: 30px; border-top: 1px solid var(--line); }
+  .tools li { display: grid; grid-template-columns: 17em 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tools code { font-family: var(--font-mono); font-size: 13px; color: var(--gold-soft); overflow-wrap: anywhere; }
+  .tools span { color: var(--bone); font-size: 15px; line-height: 1.6; }
+  @media (max-width: 699px) { .tools li { grid-template-columns: 1fr; } }
+  .wm { margin-top: 22px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; line-height: 1.7; color: var(--ash); max-width: 640px; }
+  .wm[data-state="live"] { color: var(--gold); }
+  .agents__cta { margin-top: 28px; }
+  .agents__cta .feature__go { text-decoration: none; transition: color .2s, background .2s; }
+  .agents__cta .feature__go:hover { background: var(--gold); color: var(--black); }
+  .agents__sub { margin: 44px 0 0; color: var(--ash); }
+  .footer { padding-bottom: 96px; }
+
+  /* Elsewhere: the other ways to do it */
+  .else { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 40px; border-top: 1px solid var(--line); }
+  @media (max-width: 799px) { .else { grid-template-columns: 1fr; } }
+  .else__group { padding: 24px 0 26px; border-bottom: 1px solid var(--line); }
+  .else__name { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.25; color: var(--white); }
+  .else__note { color: var(--ash); font-size: 14px; line-height: 1.5; margin: 4px 0 12px; }
+  .else__links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .else__links a { font-size: 14px; line-height: 1.3; color: var(--bone); text-decoration: none; border: 1px solid var(--line); padding: 6px 11px; transition: color .2s, border-color .2s; }
+  .else__links a:hover { color: var(--gold); border-color: var(--gold); }
+  .else__foot { margin-top: 30px; }
+  @media (prefers-reduced-motion: reduce) { .start a { transition: none; } }
+
+  /* 2026-12-24 (initiative): three strands become one. The picture is one inline SVG;
+     the dots ride the lines with offset-path and stop for reduced motion. */
+  .hero__since strong { color: var(--gold); font-weight: 500; }
+  .init { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px 64px; align-items: center; margin-top: 40px; }
+  @media (max-width: 899px) { .init { grid-template-columns: 1fr; } .init__pic { order: -1; max-width: 420px; margin: 0 auto; width: 100%; } }
+  .init__pic svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .weave__line { fill: none; stroke: var(--steel); stroke-width: 1.5; transition: stroke .25s, opacity .25s; }
+  .weave__line--web, .weave__line--phone, .weave__line--agents, .weave__line--out { stroke: var(--gold); }
+  .weave__line--phone { stroke: var(--red); }
+  .weave__line--agents { stroke: var(--gold-soft); }
+  .weave__dot { fill: var(--white); offset-rotate: 0deg; animation: weave-run 3.6s linear infinite; }
+  .weave__dot--phone { animation-delay: -1.2s; }
+  .weave__dot--agents { animation-delay: -2.4s; }
+  .weave__dot--out { animation-duration: 2.4s; fill: var(--gold); }
+  @keyframes weave-run { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  .weave__node { cursor: pointer; }
+  .weave__node rect { fill: var(--ink); stroke: var(--line); stroke-width: 1; transition: stroke .25s, fill .25s; }
+  .weave__node text, .weave__cap { font-family: var(--font-display); font-weight: 500; font-size: 15px; fill: var(--white); text-anchor: middle; }
+  .weave__small { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; fill: var(--ash); text-anchor: middle; }
+  .weave__core { fill: none; stroke: var(--gold); stroke-width: 9; }
+  .weave__delta { fill: none; stroke: var(--red); stroke-width: 6; stroke-linejoin: round; }
+  .weave__glow { fill: rgba(232,147,57,.10); }
+  .init[data-pick="web"] .weave__g:not(.weave__g--web), .init[data-pick="phone"] .weave__g:not(.weave__g--phone), .init[data-pick="agents"] .weave__g:not(.weave__g--agents) { opacity: .28; }
+  .weave__g { transition: opacity .25s; }
+  .init[data-pick="web"] .weave__g--web rect, .init[data-pick="phone"] .weave__g--phone rect, .init[data-pick="agents"] .weave__g--agents rect { stroke: var(--gold); }
+  .init__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 18px; }
+  .init__tabs button { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ash); background: none; border: 1px solid var(--line); padding: 10px 14px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+  .init__tabs button:hover { color: var(--gold); border-color: var(--gold); }
+  .init__tabs button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .init__says { min-height: 9.5em; }
+  .init__say { border-left: 2px solid var(--gold); padding: 2px 0 2px 20px; }
+  .init__say + .init__say { margin-top: 18px; }
+  .init.is-live .init__say[hidden] { display: none; }
+  .init__say h3 { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--white); margin-bottom: 6px; }
+  .init__say h3 .status { margin-left: 10px; }
+  .init__say p { color: var(--bone); font-size: 16px; line-height: 1.65; max-width: 46ch; }
+  .init__say .init__call { margin-top: 10px; }
+  .init__say a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 56px; border-top: 1px solid var(--line); }
+  @media (max-width: 799px) { .pair { grid-template-columns: 1fr; } }
+  .pair > div { padding: 30px 0 0; }
+  .pair h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; letter-spacing: -.015em; color: var(--white); margin-bottom: 12px; }
+  .pair p { color: var(--bone); font-size: 16px; line-height: 1.7; max-width: 52ch; }
+  .pair p + p { margin-top: 12px; }
+  .pair a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .pair a:hover { color: var(--white); border-color: var(--white); }
+  @media (prefers-reduced-motion: reduce) { .weave__dot { animation: none; opacity: 0; } .weave__g, .weave__line, .init__tabs button { transition: none; } }
+
+  /* 2026-12-24 soften: menu, first screen, films, closed parts */
+  .strip .shell { flex-direction: row !important; align-items: center !important; }
+  .nav { align-items: center; flex-wrap: nowrap; position: relative; }
+  .nav a.nav__call { color: var(--orange); }
+  .menu { position: static; }
+  .menu > summary { list-style: none; cursor: pointer; font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--white); border: 1px solid var(--ash); border-radius: 999px; padding: 9px 16px; user-select: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: " +"; color: var(--gold); }
+  .menu[open] > summary::after { content: " \2212"; }
+  .menu > summary:hover, .menu[open] > summary { border-color: var(--gold); }
+  .menu__panel { position: absolute; right: 0; top: calc(100% + 12px); z-index: 60; min-width: 250px; background: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 8px 22px 20px; display: flex; flex-direction: column; box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+  .menu__h { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 16px 0 4px; }
+  .menu__panel a { padding: 12px 0; font-size: 12px; color: var(--bone); }
+  .hero { min-height: 0; padding: 40px var(--gutter) 28px; }
+  .hero__logo { width: 104px; height: 104px; margin-bottom: 22px; }
+  @media (min-width: 768px) { .hero__logo { width: 140px; height: 140px; } }
+  .hero__name { font-size: clamp(30px, 5vw, 54px); }
+  .hero__rule { margin: 20px auto 18px; }
+  .hero__say { max-width: 22ch; }
+  .sec--first { border-top: 0; padding-top: 0; }
+  .sec--first .init { margin-top: 0; margin-bottom: 48px; }
+  .go--left { justify-content: flex-start; }
+  .watch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+  .watch__main { grid-column: 1 / -1; }
+  @media (max-width: 699px) { .watch { grid-template-columns: 1fr; } }
+  .watch figure { margin: 0; }
+  .watch .item__inline-video { margin-top: 0; max-width: none; border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; }
+  .watch figcaption { margin-top: 12px; color: var(--ash); font-size: 15px; line-height: 1.55; }
+  .watch figcaption strong { color: var(--white); font-family: var(--font-display); font-weight: 500; font-size: 18px; }
+  .watch figcaption span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; color: var(--gold); margin-left: 8px; }
+  .deeper { padding-bottom: 28px; }
+  .sec.fold { padding: 0; border-top: 1px solid var(--line); }
+  .fold__d > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; padding: 24px 0; }
+  .fold__d > summary::-webkit-details-marker { display: none; }
+  .fold__d > summary .kicker { grid-column: 1; margin-bottom: 4px; color: var(--ash); }
+  .fold__d > summary .fold__t { grid-column: 1; margin: 0; max-width: none; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -.015em; }
+  .fold__d > summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-display); font-size: 28px; color: var(--gold); width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ash); border-radius: 50%; }
+  .fold__d[open] > summary::after { content: "\2212"; }
+  .fold__d > summary:hover .fold__t { color: var(--gold); }
+  .fold__d > summary:focus-visible, .menu > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .fold__body { padding: 8px 0 clamp(48px, 7vw, 80px); }
+
+  /* 2026-12-24 accessibility (WCAG 2.2 AA) */
+  html { scroll-padding-bottom: 96px; }
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--gold); color: var(--black); padding: 12px 18px; border-radius: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .menu > summary { white-space: nowrap; }
+  .nav a.nav__call, .go a, .hero__links a, .footer a, .menu__panel a { display: inline-block; min-height: 24px; }
+  .nav a.nav__call { padding: 6px 0; }
+  .go a, .hero__links a { padding: 3px 0; }
+  .footer a { padding: 3px 0; }
+  @media (max-width: 560px) { .nav a.nav__call { display: none; } }
+  a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* 2026-12-24 artwork: the three streams (web, telephone, agents) running into the mark */
+  .hero { position: relative; overflow: hidden; }
+  .hero > * { position: relative; z-index: 1; }
+  .hero > .art-hero { position: absolute; z-index: 0; left: 0; top: -8px; width: 100%; height: 220px; pointer-events: none; }
+  @media (min-width: 768px) { .hero > .art-hero { top: 10px; } }
+  .art-band { display: block; width: 100%; height: clamp(140px, 20vw, 230px); pointer-events: none; }
+  .feature--open { padding-top: 0; }
+  .feature--open .art-band { margin-bottom: clamp(20px, 4vw, 48px); }
+  .deeper { padding-top: 0; }
+  .deeper .art-band { margin-bottom: clamp(28px, 5vw, 56px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .rb--a { animation: rb 9s ease-in-out infinite alternate; }
+    .rb--c { animation: rb 11s ease-in-out infinite alternate-reverse; }
+  }
+  @keyframes rb { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
 </style>
+<link rel="alternate" type="text/plain" href="/llms.txt" title="This site, described for AI assistants" />
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the content</a>
 <header class="strip"><div class="shell">
   <a class="brand" href="/"><img src="/logo-flat.png" alt="" width="28" height="28" /><span>Obsidian Delta</span></a>
   <nav class="nav" aria-label="Site">
-    <a href="/pricing/">pricing</a>
-    <a href="/partners/">partners</a>
-    <a href="/blog/">blog</a>
-    <a href="/opportunities/">opportunities</a>
-    <a href="/blog/cognitive-companion/">the cognitive companion</a>
-    <a href="https://daxfoundation.org/">DAX Foundation</a>
-    <a href="tel:+15065037590" style="color:var(--orange)" title="Answered by our AI liaison">+1 506 503 7590</a>
+    <a class="nav__call" href="tel:+15065037590" title="Answered by our AI liaison">+1 506 503 7590</a>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <div class="menu__panel">
+        <p class="menu__h">On this page</p>
+        <a href="#initiative">what we are doing</a>
+        <a href="#watch">watch the work</a>
+        <a href="#founding-partners">become a partner</a>
+        <a href="#deeper">go deeper</a>
+        <p class="menu__h">Work with us</p>
+        <a href="/pricing/">pricing</a>
+        <a href="/partners/">partners</a>
+        <a href="/opportunities/">opportunities</a>
+        <p class="menu__h">Read</p>
+        <a href="/blog/">blog</a>
+        <a href="/blog/cognitive-companion/">the cognitive companion</a>
+        <p class="menu__h">Family</p>
+        <a href="https://daxfoundation.org/">DAX Foundation</a>
+        <p class="menu__h">Call</p>
+        <a href="tel:+15065037590">+1 506 503 7590</a>
+      </div>
+    </details>
   </nav>
 </div></header>
 
+<main id="main">
 <section class="hero">
+  <svg class="art-hero" viewBox="0 0 1200 220" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><g class="rb rb--a" fill="none" stroke-width="1"><path d="M-20 -6.6C213 -21.3 379.4 86.9 600 98.5" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M-20 -1.8C215.5 -17.1 376.9 88.4 600 98.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 2.9C218 -12.8 374.4 89.8 600 99" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 7.7C220.5 -8.5 371.9 91.3 600 99.2" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 12.5C223 -4.2 369.4 92.7 600 99.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 17.2C225.5 0.1 366.9 94.2 600 99.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 22C228 4.4 364.4 95.6 600 100" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M-20 26.8C230.5 8.7 361.9 97 600 100.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 31.5C233 13 359.4 98.5 600 100.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 36.3C235.5 17.3 356.9 99.9 600 100.8" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 41.1C238 21.6 354.4 101.4 600 101" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 45.8C240.5 25.9 351.9 102.8 600 101.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 50.6C243 30.1 349.4 104.2 600 101.5" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M-20 90.2C187 132.2 362 110 600 98.5" stroke="#E89339" stroke-opacity="0.2"/><path d="M-20 94.2C188.7 135.8 360.3 111.3 600 98.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 98.3C190.3 139.5 358.7 112.6 600 99" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 102.3C192 143.1 357 113.8 600 99.2" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 106.3C193.7 146.7 355.3 115.1 600 99.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 110.4C195.3 150.4 353.7 116.3 600 99.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 114.4C197 154 352 117.6 600 100" stroke="#E89339" stroke-opacity="0.8"/><path d="M-20 118.4C198.7 157.6 350.3 118.9 600 100.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 122.5C200.3 161.3 348.7 120.1 600 100.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 126.5C202 164.9 347 121.4 600 100.8" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 130.5C203.7 168.5 345.3 122.6 600 101" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 134.6C205.3 172.2 343.7 123.9 600 101.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 138.6C207 175.8 342 125.1 600 101.5" stroke="#E89339" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M-20 176C225.4 196.2 404.2 100.7 600 98.5" stroke="#E0503A" stroke-opacity="0.2"/><path d="M-20 180.4C227.9 200.2 401.7 102 600 98.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 184.8C230.4 204.2 399.2 103.4 600 99" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 189.2C232.9 208.1 396.7 104.8 600 99.2" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 193.6C235.4 212.1 394.2 106.1 600 99.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 198C237.9 216 391.7 107.5 600 99.8" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 202.4C240.4 220 389.2 108.8 600 100" stroke="#E0503A" stroke-opacity="0.8"/><path d="M-20 206.8C242.9 224 386.7 110.1 600 100.2" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 211.2C245.4 227.9 384.2 111.5 600 100.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 215.6C247.9 231.9 381.7 112.8 600 100.8" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 220C250.4 235.8 379.2 114.2 600 101" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 224.4C252.9 239.8 376.7 115.5 600 101.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 228.8C255.4 243.8 374.2 116.9 600 101.5" stroke="#E0503A" stroke-opacity="0.2"/></g><g class="rb rb--a" fill="none" stroke-width="1"><path d="M600 98.5C815 48.6 965 134.6 1220 75" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M600 98.8C812.5 48.9 967.5 140.5 1220 80.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 99C810 49.1 970 146.4 1220 86.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 99.2C807.5 49.3 972.5 152.3 1220 92.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M600 99.5C805 49.5 975 158.2 1220 98.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M600 99.8C802.5 49.8 977.5 164.1 1220 104.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M600 100C800 50 980 170 1220 110" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M600 100.2C797.5 50.2 982.5 175.9 1220 115.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M600 100.5C795 50.5 985 181.8 1220 121.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M600 100.8C792.5 50.7 987.5 187.7 1220 127.5" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M600 101C790 50.9 990 193.6 1220 133.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 101.2C787.5 51.1 992.5 199.5 1220 139.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M600 101.5C785 51.4 995 205.4 1220 145" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M600 98.5C810 138.7 1010 34.6 1220 115" stroke="#E0503A" stroke-opacity="0.2"/><path d="M600 98.9C812.5 139 1007.5 41 1220 121.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M600 99.2C815 139.3 1005 47.3 1220 127.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M600 99.6C817.5 139.7 1002.5 53.7 1220 133.8" stroke="#E0503A" stroke-opacity="0.6"/><path d="M600 100C820 140 1000 60 1220 140" stroke="#E0503A" stroke-opacity="0.8"/><path d="M600 100.4C822.5 140.3 997.5 66.3 1220 146.2" stroke="#E0503A" stroke-opacity="0.6"/><path d="M600 100.8C825 140.7 995 72.7 1220 152.5" stroke="#E0503A" stroke-opacity="0.4"/><path d="M600 101.1C827.5 141 992.5 79 1220 158.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M600 101.5C830 141.3 990 85.4 1220 165" stroke="#E0503A" stroke-opacity="0.2"/></g></svg>
   <div class="hero__logo" id="heroLogo" role="button" tabindex="0" aria-label="Obsidian Delta — hover to bring the mark to life">
     <img src="/logo-transparent.png" alt="Obsidian Delta" class="hero__logo-still" />
     <video class="hero__logo-alive hero__logo-alive--a" id="heroLogoVideoA" poster="/logo-transparent.png" muted playsinline preload="metadata" aria-hidden="true"></video>
     <video class="hero__logo-alive hero__logo-alive--b" id="heroLogoVideoB" poster="/logo-transparent.png" muted playsinline preload="metadata" aria-hidden="true"></video>
   </div>
-  <p class="hero__since">Since 2017</p>
+  <p class="hero__since"><strong>Cognition provider</strong> &middot; Since 2017</p>
   <h1 class="hero__name">Obsidian Delta</h1>
   <div class="hero__rule"></div>
-  <p class="hero__line">We build the platform. <strong>Trusted local partners</strong> deliver it in their own markets. We are the first sponsor of the DAX Foundation.</p>
-  <p class="hero__links go"><a href="#founding-partners">Claim your territory &darr;</a> <a href="#doors">Work with us &darr;</a> <a href="#latest">What's new &darr;</a></p>
+  <p class="hero__say">We put the <strong>web</strong>, the <strong>telephone</strong> and <strong>AI agents</strong> together. One system.</p>
 </section>
+
+<!-- THE INITIATIVE (2026-12-24, Jason): one plain explanation of what we are doing now,
+     with a picture. Web, telephone and agents become one system; the research is the point;
+     Obsidian Delta is a cognition provider. Status words follow the "one" section below.
+     Registration fees are not stated here: the partner pages own them. -->
+<section class="sec sec--first" id="initiative" aria-labelledby="initiative-h"><div class="shell">
+  <div class="init" id="weave" data-pick="all">
+    <div>
+      <div class="init__tabs" role="group" aria-label="Pick a part">
+        <button type="button" data-pick="all" aria-pressed="true">Together</button>
+        <button type="button" data-pick="web" aria-pressed="false">Web</button>
+        <button type="button" data-pick="phone" aria-pressed="false">Telephone</button>
+        <button type="button" data-pick="agents" aria-pressed="false">Agents</button>
+      </div>
+      <div class="init__says" aria-live="polite">
+      <div class="init__say" data-say="all">
+        <h3>One system</h3>
+        <p>Put together, they are one system. The site, the call and the agent draw on the same thinking, so they know the same business and, with consent, the same person. Nobody has to say it twice.</p>
+      </div>
+      <div class="init__say" data-say="web">
+        <h3>The web <span class="status status--live">now</span></h3>
+        <p>A website people read, and that an AI assistant can use. It is where most customers look first.</p>
+      </div>
+      <div class="init__say" data-say="phone">
+        <h3>The telephone <span class="status">early access</span></h3>
+        <p>A line that answers every call, gives each caller a liaison of their own, and brings in the right person when it matters.</p>
+        <p class="init__call">Hear ours: call <a href="tel:+15065037590">+1 506 503 7590</a>. Our AI liaison answers.</p>
+      </div>
+      <div class="init__say" data-say="agents">
+        <h3>Agents <span class="status status--live">now, on this site</span></h3>
+        <p>Software that acts for someone. An agent can ask the site a question through its tools, or be the voice that picks up the call.</p>
+      </div>
+      </div>
+    </div>
+    <div class="init__pic">
+      <svg viewBox="0 0 360 440" role="img" aria-labelledby="weave-t weave-d">
+        <title id="weave-t">Web, telephone and agents becoming one system</title>
+        <desc id="weave-d">Three lines, from the web, the telephone and agents, run down into one ring with a triangle in it, labelled cognition. One line leaves the ring and reaches one person.</desc>
+      <g class="weave__g weave__g--web">
+        <path class="weave__line weave__line--web" d="M62 62 C62 150 180 120 180 196" />
+        <circle class="weave__dot weave__dot--web" r="3.5" style="offset-path: path('M62 62 C62 150 180 120 180 196')" />
+        <g class="weave__node" data-pick="web">
+          <rect x="10" y="20" width="104" height="42" rx="21" /><text x="62" y="46">Web</text>
+        </g>
+      </g>
+      <g class="weave__g weave__g--phone">
+        <path class="weave__line weave__line--phone" d="M180 62 C180 150 180 120 180 196" />
+        <circle class="weave__dot weave__dot--phone" r="3.5" style="offset-path: path('M180 62 C180 150 180 120 180 196')" />
+        <g class="weave__node" data-pick="phone">
+          <rect x="128" y="20" width="104" height="42" rx="21" /><text x="180" y="46">Telephone</text>
+        </g>
+      </g>
+      <g class="weave__g weave__g--agents">
+        <path class="weave__line weave__line--agents" d="M298 62 C298 150 180 120 180 196" />
+        <circle class="weave__dot weave__dot--agents" r="3.5" style="offset-path: path('M298 62 C298 150 180 120 180 196')" />
+        <g class="weave__node" data-pick="agents">
+          <rect x="246" y="20" width="104" height="42" rx="21" /><text x="298" y="46">Agents</text>
+        </g>
+      </g>
+      <circle class="weave__glow" cx="180" cy="241" r="74" />
+      <circle class="weave__core" cx="180" cy="241" r="42" />
+      <path class="weave__delta" d="M180 219 L201 256 L159 256 Z" />
+      <text class="weave__small" x="180" y="312">Cognition</text>
+      <path class="weave__line weave__line--out" d="M180 322 L180 378" />
+      <circle class="weave__dot weave__dot--out" r="3.5" style="offset-path: path('M180 322 L180 378')" />
+      <text class="weave__cap" x="180" y="402">One system, for one person</text>
+      <text class="weave__small" x="180" y="424">Obsidian Delta</text>
+      </svg>
+    </div>
+  </div>
+  <p class="kicker">What we are doing now</p>
+  <h2 class="h2 h2--wide" id="initiative-h">Three things, made into one</h2>
+  <p class="lede">A business has a website, a telephone, and now AI agents arriving at both. Today those are three separate things from three separate companies. Our current work is to make them one, and to learn in the open as we do it.</p>
+  <p class="lede">That means agentic websites and telephony together now, with sound and video on your screens next. Each piece is shaped to the person it serves, and delivered by <strong>people you can reach</strong>.</p>
+  <div class="pair">
+    <div>
+      <h3>The research is the point</h3>
+      <p>Nobody has a finished answer for how the web, the telephone and agents fit together. We are working it out on our own site and our own phone line first, and writing down what we find.</p>
+      <p>What we learn goes first to the people who register for the research. Becoming a partner is separate: <a href="#founding-partners">become a partner</a>.</p>
+    </div>
+    <div>
+      <h3>We provide cognition</h3>
+      <p>Cognition is the thinking in the middle of that picture: the models, the memory and the tools, put to work for a person. Providing it is what Obsidian Delta does, and we are proud of it.</p>
+      <p>We are the official cognition provider of the <a href="https://daxfoundation.org/">DAX Foundation</a>. Behind that is <a href="#record">a decade of telephony</a> that had to stay up.</p>
+    </div>
+  </div>
+  <p class="hero__links go go--left"><a href="#watch">Watch the work &darr;</a> <a href="#founding-partners">Become a partner &darr;</a> <a href="#agents" data-open-assistant>See it as an AI assistant &rarr;</a></p>
+</div></section>
+
+<!-- WATCH (2026-12-24, Jason): the films come up from the bottom of the page. The same three
+     films as before; the timeline under "What we have built" links back up here. -->
+<section class="sec" id="watch" aria-labelledby="watch-h"><div class="shell">
+  <p class="kicker">Watch</p>
+  <h2 class="h2 h2--wide" id="watch-h">We have been at this a while</h2>
+  <p class="lede">Telephone lines that think, and an AI agent on your side. Three short films from our own work.</p>
+  <div class="watch">
+    <figure class="watch__main">
+      <video class="item__inline-video" controls preload="none" poster="/videos/dax-poster.jpg">
+        <source src="/videos/dax.mp4" type="video/mp4" />
+        Your browser does not support inline video. <a href="/videos/dax.mp4">Download the video</a>.
+      </video>
+      <figcaption><strong>DAX, a personal AI agent</strong> <span>2021</span><br />Designed as &ldquo;a guardian angel to protect you against malicious AI.&rdquo;</figcaption>
+    </figure>
+    <figure>
+      <video class="item__inline-video" controls preload="none" poster="/videos/delta-suite-2-poster.jpg">
+        <source src="/videos/delta-suite-2.mp4" type="video/mp4" />
+        Your browser does not support inline video. <a href="/videos/delta-suite-2.mp4">Download the video</a>.
+      </video>
+      <figcaption><strong>Delta Suite 2.0</strong> <span>2022</span><br />Voice automation for the taxi industry, forged in coordination with Microsoft Research.</figcaption>
+    </figure>
+    <figure>
+      <video class="item__inline-video" controls preload="none" poster="/videos/delta-suite-1-poster.jpg">
+        <source src="/videos/delta-suite-1.mp4" type="video/mp4" />
+        Your browser does not support inline video. <a href="/videos/delta-suite-1.mp4">Download the video</a>.
+      </video>
+      <figcaption><strong>Delta Suite 1.0</strong> <span>2015</span><br />Our first product: telephony built into taxi dispatch.</figcaption>
+    </figure>
+  </div>
+  <p class="go"><a href="#work">The story behind each one &darr;</a></p>
+</div></section>
+
+<!-- START HERE (2026-12-24): four ways in, by who the visitor is. -->
+<section class="sec" id="start" aria-labelledby="start-h"><div class="shell">
+  <p class="kicker">Start here</p>
+  <h2 class="h2 h2--wide" id="start-h">Where do you want to begin?</h2>
+  <div class="start">
+    <a href="#doors"><span class="start__who">I run a business and I want this</span><span class="start__go">Ways to work with us &darr;</span></a>
+    <a href="#founding-partners"><span class="start__who">I build for businesses in my area</span><span class="start__go">Become a partner &darr;</span></a>
+    <a href="#delivery"><span class="start__who">I want to see it work first</span><span class="start__go">Three working simulations &darr;</span></a>
+    <a href="#elsewhere"><span class="start__who">I would rather do it myself</span><span class="start__go">Where to get each piece &darr;</span></a>
+  </div>
+</div></section>
+
+<!-- PEOPLE FIRST (2026-12-24): why us, and where the price comes from. Both quotes are
+     from our own published posts. Plain wording, no superlatives. -->
+<section class="sec" id="people" aria-labelledby="people-h"><div class="shell">
+  <p class="kicker">Why us</p>
+  <div class="people">
+    <div>
+      <h2 class="h2 h2--wide" id="people-h">The technology is the easy part</h2>
+      <p class="lede">Anyone can sell you a phone system or a website. We will even <a href="#elsewhere">show you where to get them</a>. What is hard is the part between people: someone who knows your business, answers when you call, and is still there next year.</p>
+      <p class="lede">So we put the relationship first, and get every technical detail done behind it. A local partner is the person you know by name. The core team stands behind them.</p>
+      <p class="lede">That is where our price comes from. You are paying for people, and for the attention it takes to keep an experience human.</p>
+      <p class="go"><a href="/pricing/">See the published prices &rarr;</a></p>
+    </div>
+    <div>
+      <blockquote class="said"><p>The technology should disappear. The person should remain.</p><cite><a href="/blog/the-word-that-stuck/">The Word That Stuck</a></cite></blockquote>
+      <blockquote class="said"><p>A phone call is still the most human interface there is.</p><cite><a href="/blog/congratulations/">Congratulations.</a></cite></blockquote>
+    </div>
+  </div>
+</div></section>
 
 <!-- FOUNDING PARTNERS (2026-12-23 draft): replaces the 18 Dec banner. No figures here:
      tiers and early-partner rates live on /partners/ and /pricing/ only. Never write
      the banned adjective form of "North America"; say "Canada and the United States". -->
 <section class="feature feature--open" id="founding-partners" aria-labelledby="open-h">
+  <svg class="art-band" viewBox="0 0 1200 240" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid slice"><g class="rb rb--a" fill="none" stroke-width="1"><path d="M-20 -7.2C145 -23.3 274 105.9 430 118.5" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M-20 -2C147.5 -18.6 271.5 107.5 430 118.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 3.2C150 -13.9 269 109 430 119" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 8.4C152.5 -9.2 266.5 110.5 430 119.2" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 13.6C155 -4.6 264 112.1 430 119.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 18.8C157.5 0.1 261.5 113.7 430 119.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 24C160 4.8 259 115.2 430 120" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M-20 29.2C162.5 9.5 256.5 116.8 430 120.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 34.4C165 14.2 254 118.3 430 120.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 39.6C167.5 18.8 251.5 119.9 430 120.8" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 44.8C170 23.5 249 121.4 430 121" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 50C172.5 28.2 246.5 123 430 121.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 55.2C175 32.9 244 124.5 430 121.5" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M-20 98.4C127.5 144.2 260 131.1 430 118.5" stroke="#E89339" stroke-opacity="0.2"/><path d="M-20 102.8C129.2 148.2 258.3 132.4 430 118.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 107.2C130.8 152.2 256.7 133.8 430 119" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 111.6C132.5 156.1 255 135.1 430 119.2" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 116C134.2 160.1 253.3 136.5 430 119.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 120.4C135.8 164 251.7 137.8 430 119.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 124.8C137.5 168 250 139.2 430 120" stroke="#E89339" stroke-opacity="0.8"/><path d="M-20 129.2C139.2 172 248.3 140.5 430 120.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 133.6C140.8 175.9 246.7 141.9 430 120.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 138C142.5 179.9 245 143.2 430 120.8" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 142.4C144.2 183.8 243.3 144.6 430 121" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 146.8C145.8 187.8 241.7 145.9 430 121.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 151.2C147.5 191.8 240 147.3 430 121.5" stroke="#E89339" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M-20 192C154 214.1 292 120.9 430 118.5" stroke="#E0503A" stroke-opacity="0.2"/><path d="M-20 196.8C156.5 218.4 289.5 122.3 430 118.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 201.6C159 222.7 287 123.8 430 119" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 206.4C161.5 227 284.5 125.2 430 119.2" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 211.2C164 231.4 282 126.7 430 119.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 216C166.5 235.7 279.5 128.2 430 119.8" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 220.8C169 240 277 129.6 430 120" stroke="#E0503A" stroke-opacity="0.8"/><path d="M-20 225.6C171.5 244.3 274.5 131 430 120.2" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 230.4C174 248.6 272 132.5 430 120.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 235.2C176.5 253 269.5 133.9 430 120.8" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 240C179 257.3 267 135.4 430 121" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 244.8C181.5 261.6 264.5 136.8 430 121.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 249.6C184 265.9 262 138.3 430 121.5" stroke="#E0503A" stroke-opacity="0.2"/></g><g class="rb rb--a" fill="none" stroke-width="1"><path d="M430 118.5C630 110.1 790 28.6 1001 29" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M430 119C630 110.5 790 30.4 1001 30.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 119.5C630 111 790 32.2 1001 32.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 120C630 111.4 790 34 1001 34" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M430 120.5C630 111.9 790 35.8 1001 35.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 121C630 112.3 790 37.6 1001 37.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 121.5C630 112.8 790 39.4 1001 39" stroke="#F2C14E" stroke-opacity="0.2"/></g><circle cx="1010" cy="34" r="8" fill="#0c0b09" stroke="#F2C14E" stroke-width="2"/><g class="rb rb--b" fill="none" stroke-width="1"><path d="M430 118.5C630 114.9 870 76.6 1081 77" stroke="#E89339" stroke-opacity="0.2"/><path d="M430 119C630 115.3 870 78.4 1081 78.7" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 119.5C630 115.8 870 80.2 1081 80.3" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 120C630 116.2 870 82 1081 82" stroke="#E89339" stroke-opacity="0.8"/><path d="M430 120.5C630 116.7 870 83.8 1081 83.7" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 121C630 117.1 870 85.6 1081 85.3" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 121.5C630 117.5 870 87.4 1081 87" stroke="#E89339" stroke-opacity="0.2"/></g><circle cx="1090" cy="82" r="8" fill="#0c0b09" stroke="#E89339" stroke-width="2"/><g class="rb rb--c" fill="none" stroke-width="1"><path d="M430 118.5C630 119.5 910 122.6 1121 123" stroke="#E0503A" stroke-opacity="0.2"/><path d="M430 119C630 119.9 910 124.4 1121 124.7" stroke="#E0503A" stroke-opacity="0.3"/><path d="M430 119.5C630 120.3 910 126.2 1121 126.3" stroke="#E0503A" stroke-opacity="0.5"/><path d="M430 120C630 120.8 910 128 1121 128" stroke="#E0503A" stroke-opacity="0.8"/><path d="M430 120.5C630 121.2 910 129.8 1121 129.7" stroke="#E0503A" stroke-opacity="0.5"/><path d="M430 121C630 121.7 910 131.6 1121 131.3" stroke="#E0503A" stroke-opacity="0.3"/><path d="M430 121.5C630 122.1 910 133.4 1121 133" stroke="#E0503A" stroke-opacity="0.2"/></g><circle cx="1130" cy="128" r="8" fill="#0c0b09" stroke="#E0503A" stroke-width="2"/><g class="rb rb--a" fill="none" stroke-width="1"><path d="M430 118.5C630 124.2 860 170.6 1071 171" stroke="#E89339" stroke-opacity="0.2"/><path d="M430 119C630 124.7 860 172.4 1071 172.7" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 119.5C630 125.1 860 174.2 1071 174.3" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 120C630 125.6 860 176 1071 176" stroke="#E89339" stroke-opacity="0.8"/><path d="M430 120.5C630 126 860 177.8 1071 177.7" stroke="#E89339" stroke-opacity="0.5"/><path d="M430 121C630 126.5 860 179.6 1071 179.3" stroke="#E89339" stroke-opacity="0.3"/><path d="M430 121.5C630 126.9 860 181.4 1071 181" stroke="#E89339" stroke-opacity="0.2"/></g><circle cx="1080" cy="176" r="8" fill="#0c0b09" stroke="#E89339" stroke-width="2"/><g class="rb rb--b" fill="none" stroke-width="1"><path d="M430 118.5C630 128.1 780 208.6 991 209" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M430 119C630 128.5 780 210.4 991 210.7" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 119.5C630 129 780 212.2 991 212.3" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 120C630 129.4 780 214 991 214" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M430 120.5C630 129.8 780 215.8 991 215.7" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M430 121C630 130.3 780 217.6 991 217.3" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M430 121.5C630 130.8 780 219.4 991 219" stroke="#F2C14E" stroke-opacity="0.2"/></g><circle cx="1000" cy="214" r="8" fill="#0c0b09" stroke="#F2C14E" stroke-width="2"/><circle cx="430" cy="120" r="80.5" fill="#E89339" fill-opacity=".10"/><circle cx="430" cy="120" r="46" fill="#0c0b09" stroke="#E89339" stroke-width="9.2"/><path d="M430 91.5L457.1 137.7L402.9 137.7Z" fill="none" stroke="#E0503A" stroke-width="6.4" stroke-linejoin="round"/></svg>
   <div class="shell"><div class="feature__inner">
     <p class="feature__eyebrow"><span>Founding partners</span><span>Canada and the United States first</span></p>
     <h2 class="feature__title" id="open-h">Claim your territory.</h2>
     <p class="feature__sub">We are building a network of trust: one platform, and local partners who deliver it.</p>
-    <p class="feature__text">The first partners in a city or region get first offer on leads there, and the earlier a partner joins, the lower their rate. Signing up confirms a working payment card without charging it. We are opening Canada and the United States first, and more regions as the network grows.</p>
+    <p class="feature__text">The first partners in a city or region get first offer on leads there, and the earlier a partner joins, the lower their rate. A person reads every registration. We are opening Canada and the United States first, and more regions as the network grows.</p>
+    <p class="feature__text">Partners who register also get guidance from Jason Jeyanandan on what is coming down the line, phase by phase: agentic sites, the phone liaison, screens, and the cognitive companion behind them.</p>
     <p class="feature__ctas"><a class="feature__go" href="/partners/">Claim your territory &rarr;</a> <a class="feature__go" href="#delivery">What partners deliver &rarr;</a></p>
   </div></div>
 </section>
@@ -348,12 +714,12 @@
         <span class="card__go">See the partner tiers &rarr;</span>
       </div>
     </a>
-    <a class="card" href="/pricing/">
+    <a class="card" href="mailto:jason@obsidiandelta.com?subject=Project%20inquiry">
       <div class="card__body">
-        <p class="card__tag">Hire us</p>
+        <p class="card__tag">Hire us &middot; at capacity</p>
         <h3 class="card__name">Obsidian Delta Direct</h3>
-        <p class="card__text">The core team designs and builds on the platform for you. Published prices in Canadian dollars, scaled to where your business operates.</p>
-        <span class="card__go">See the pricing &rarr;</span>
+        <p class="card__text">The core team is at capacity right now, so new projects go to our partner network. Tell us about your project: we will introduce you to a partner in your area as partners are approved, or tell you when the core team has room.</p>
+        <span class="card__go">Tell us about your project &rarr;</span>
       </div>
     </a>
     <a class="card card--seat" href="mailto:jason@obsidiandelta.com?subject=Principal%20engagement">
@@ -367,18 +733,99 @@
   </div>
 </div></section>
 
+<!-- FEATURE (2026-12-02): Congratulations. — the top, latest feature -->
+<section class="feature" aria-labelledby="feature-h">
+  <a class="feature__card" href="/blog/congratulations/">
+    <div class="shell"><div class="feature__inner">
+      <p class="feature__eyebrow"><span>Latest</span><span>December 2, 2026</span></p>
+      <h2 class="feature__title" id="feature-h">Congratulations.</h2>
+      <p class="feature__sub">Re. Interface I.J</p>
+      <p class="feature__text">Obsidian Delta has been granted Cloudflare credits, in part because of the DAX Education Initiative, now MetaDAX under the Foundation. A note on one click, a night shift, and what comes next.</p>
+      <span class="feature__go">Read the post &rarr;</span>
+    </div></div>
+  </a>
+</section>
+
+<!-- LATEST (2026-11-04): newest first -->
+<section class="sec" id="latest" aria-labelledby="latest-h"><div class="shell">
+  <p class="kicker">Latest</p>
+  <h2 class="h2" id="latest-h">What's new</h2>
+  <ol class="latest__list">
+    <li><span class="latest__date">Dec 2026</span><p class="latest__text">Website, phone and screens as <a href="#one">one system</a>, and an honest list of <a href="#elsewhere">other ways to do it</a>. Every page can now be met the way an <a href="#agents">AI assistant</a> meets it.</p></li>
+    <li><span class="latest__date">Dec 2026</span><p class="latest__text">Founding partners: territories in Canada and the United States are open first. <a href="#founding-partners">Claim yours</a>.</p></li>
+    <li><span class="latest__date">Dec 18, 2026</span><p class="latest__text">Open for business, worldwide: <a href="/pricing/">agency pricing</a> and the <a href="/partners/">global partner program</a> are live. <a href="/blog/obsidian-delta-the-agency/">Read the announcement</a>.</p></li>
+    <li><span class="latest__date">Dec 2, 2026</span><p class="latest__text">On the blog: <a href="/blog/congratulations/">Congratulations. — Re. Interface I.J</a>. Obsidian Delta has been granted Cloudflare credits.</p></li>
+    <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Obsidian Delta is the DAX Foundation's first sponsor. <a href="#opening-up">What we gave</a>.</p></li>
+    <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">The DAX Foundation opens two labs and an open call to universities. <a href="#with-dax">The opening</a>.</p></li>
+    <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Meta DAX opens to the world: anyone can build a course. <a href="https://daxfoundation.org/metadax/">Meta DAX</a>.</p></li>
+    <li><span class="latest__date">Oct 20, 2026</span><p class="latest__text">On the blog: <a href="/blog/ninety-instances-three-humans/">Ninety instances, three humans</a>.</p></li>
+  </ol>
+</div></section>
+
+<!-- GO DEEPER (2026-12-24, Jason: soften the page). Everything below is the same content as
+     before, closed until someone opens it. A link to a closed part opens it. Nothing was removed. -->
+<section class="sec deeper" id="deeper" aria-labelledby="deeper-h">
+  <svg class="art-band" viewBox="0 0 1200 240" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid slice"><g class="rb rb--a" fill="none" stroke-width="1"><path d="M-20 -7.2C105 -23.3 212 105.9 330 118.5" stroke="#F2C14E" stroke-opacity="0.2"/><path d="M-20 -2C107.5 -18.6 209.5 107.5 330 118.8" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 3.2C110 -13.9 207 109 330 119" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 8.4C112.5 -9.2 204.5 110.5 330 119.2" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 13.6C115 -4.6 202 112.1 330 119.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 18.8C117.5 0.1 199.5 113.7 330 119.8" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 24C120 4.8 197 115.2 330 120" stroke="#F2C14E" stroke-opacity="0.8"/><path d="M-20 29.2C122.5 9.5 194.5 116.8 330 120.2" stroke="#F2C14E" stroke-opacity="0.7"/><path d="M-20 34.4C125 14.2 192 118.3 330 120.5" stroke="#F2C14E" stroke-opacity="0.5"/><path d="M-20 39.6C127.5 18.8 189.5 119.9 330 120.8" stroke="#F2C14E" stroke-opacity="0.4"/><path d="M-20 44.8C130 23.5 187 121.4 330 121" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 50C132.5 28.2 184.5 123 330 121.2" stroke="#F2C14E" stroke-opacity="0.3"/><path d="M-20 55.2C135 32.9 182 124.5 330 121.5" stroke="#F2C14E" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M-20 98.4C92.5 144.2 200 131.1 330 118.5" stroke="#E89339" stroke-opacity="0.2"/><path d="M-20 102.8C94.2 148.2 198.3 132.4 330 118.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 107.2C95.8 152.2 196.7 133.8 330 119" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 111.6C97.5 156.1 195 135.1 330 119.2" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 116C99.2 160.1 193.3 136.5 330 119.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 120.4C100.8 164 191.7 137.8 330 119.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 124.8C102.5 168 190 139.2 330 120" stroke="#E89339" stroke-opacity="0.8"/><path d="M-20 129.2C104.2 172 188.3 140.5 330 120.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M-20 133.6C105.8 175.9 186.7 141.9 330 120.5" stroke="#E89339" stroke-opacity="0.5"/><path d="M-20 138C107.5 179.9 185 143.2 330 120.8" stroke="#E89339" stroke-opacity="0.4"/><path d="M-20 142.4C109.2 183.8 183.3 144.6 330 121" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 146.8C110.8 187.8 181.7 145.9 330 121.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M-20 151.2C112.5 191.8 180 147.3 330 121.5" stroke="#E89339" stroke-opacity="0.2"/></g><g class="rb rb--c" fill="none" stroke-width="1"><path d="M-20 192C112 214.1 226 120.9 330 118.5" stroke="#E0503A" stroke-opacity="0.2"/><path d="M-20 196.8C114.5 218.4 223.5 122.3 330 118.8" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 201.6C117 222.7 221 123.8 330 119" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 206.4C119.5 227 218.5 125.2 330 119.2" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 211.2C122 231.4 216 126.7 330 119.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 216C124.5 235.7 213.5 128.2 330 119.8" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 220.8C127 240 211 129.6 330 120" stroke="#E0503A" stroke-opacity="0.8"/><path d="M-20 225.6C129.5 244.3 208.5 131 330 120.2" stroke="#E0503A" stroke-opacity="0.7"/><path d="M-20 230.4C132 248.6 206 132.5 330 120.5" stroke="#E0503A" stroke-opacity="0.5"/><path d="M-20 235.2C134.5 253 203.5 133.9 330 120.8" stroke="#E0503A" stroke-opacity="0.4"/><path d="M-20 240C137 257.3 201 135.4 330 121" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 244.8C139.5 261.6 198.5 136.8 330 121.2" stroke="#E0503A" stroke-opacity="0.3"/><path d="M-20 249.6C142 265.9 196 138.3 330 121.5" stroke="#E0503A" stroke-opacity="0.2"/></g><g class="rb rb--b" fill="none" stroke-width="1"><path d="M330 118.5C580 58.6 840 156.6 1220 97" stroke="#E89339" stroke-opacity="0.2"/><path d="M330 118.8C578.3 58.9 841.7 160.5 1220 100.8" stroke="#E89339" stroke-opacity="0.3"/><path d="M330 119C576.7 59.1 843.3 164.4 1220 104.7" stroke="#E89339" stroke-opacity="0.3"/><path d="M330 119.2C575 59.3 845 168.3 1220 108.5" stroke="#E89339" stroke-opacity="0.4"/><path d="M330 119.5C573.3 59.5 846.7 172.2 1220 112.3" stroke="#E89339" stroke-opacity="0.5"/><path d="M330 119.8C571.7 59.8 848.3 176.1 1220 116.2" stroke="#E89339" stroke-opacity="0.7"/><path d="M330 120C570 60 850 180 1220 120" stroke="#E89339" stroke-opacity="0.8"/><path d="M330 120.2C568.3 60.2 851.7 183.9 1220 123.8" stroke="#E89339" stroke-opacity="0.7"/><path d="M330 120.5C566.7 60.5 853.3 187.8 1220 127.7" stroke="#E89339" stroke-opacity="0.5"/><path d="M330 120.8C565 60.7 855 191.7 1220 131.5" stroke="#E89339" stroke-opacity="0.4"/><path d="M330 121C563.3 60.9 856.7 195.6 1220 135.3" stroke="#E89339" stroke-opacity="0.3"/><path d="M330 121.2C561.7 61.1 858.3 199.5 1220 139.2" stroke="#E89339" stroke-opacity="0.3"/><path d="M330 121.5C560 61.4 860 203.4 1220 143" stroke="#E89339" stroke-opacity="0.2"/></g><circle cx="560" cy="106" r="10" fill="#0c0b09" stroke="#F2C14E" stroke-width="2.5"/><circle cx="740" cy="130" r="14" fill="#0c0b09" stroke="#E89339" stroke-width="2.5"/><circle cx="920" cy="134" r="18" fill="#0c0b09" stroke="#E89339" stroke-width="2.5"/><circle cx="1100" cy="122" r="22" fill="#0c0b09" stroke="#E0503A" stroke-width="2.5"/><circle cx="330" cy="120" r="80.5" fill="#E89339" fill-opacity=".10"/><circle cx="330" cy="120" r="46" fill="#0c0b09" stroke="#E89339" stroke-width="9.2"/><path d="M330 91.5L357.1 137.7L302.9 137.7Z" fill="none" stroke="#E0503A" stroke-width="6.4" stroke-linejoin="round"/></svg>
+<div class="shell">
+  <p class="kicker">Go deeper</p>
+  <h2 class="h2 h2--wide" id="deeper-h">Everything behind it</h2>
+  <p class="lede">Open what you want to read. It is all here.</p>
+</div></section>
+
+<!-- ONE SYSTEM (2026-12-24): the message, first. Status words are honest and match
+     /pricing/: now = shipping, early access = invited users, working demo = simulation,
+     next / coming = not built for clients yet. Do not promote a status here before it
+     is true. -->
+<section class="sec fold" id="one" aria-labelledby="one-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">How it arrives</span><h2 class="h2 fold__t h2--wide" id="one-h">One system, phased in</h2></summary>
+  <div class="fold__body">
+  <p class="lede">Most businesses buy a website from one company, a phone system from another and screens from a third, and none of them know each other. We build them as one system, so the site, the call and the screen all know the same menu, the same hours and the same customer.</p>
+  <ol class="spine">
+    <li class="node node--live">
+      <p class="node__status">now</p>
+      <h3 class="node__name">Agentic website</h3>
+      <p class="node__text">A fast bilingual site that people read and AI assistants can use. Tools on the page let an assistant check the hours, read the menu or start an order.</p>
+    </li>
+    <li class="node node--early">
+      <p class="node__status">early access</p>
+      <h3 class="node__name">Telephony</h3>
+      <p class="node__text">A line that answers every call first, gives each caller a liaison of their own, and brings in the right person when it matters.</p>
+    </li>
+    <li class="node node--demo">
+      <p class="node__status">working demo</p>
+      <h3 class="node__name">Screens</h3>
+      <p class="node__text">In-store screens and menu boards, run from the same backend as the site and the phone.</p>
+    </li>
+    <li class="node">
+      <p class="node__status">next</p>
+      <h3 class="node__name">Sound and video</h3>
+      <p class="node__text">The cards that build your pages will stream to screens, with sound and video.</p>
+    </li>
+    <li class="node">
+      <p class="node__status">coming</p>
+      <h3 class="node__name">Your cognitive companion</h3>
+      <p class="node__text">In time, all of it meets each person through their own cognitive companion: a part of them, not an agent acting in their place. <a href="/blog/cognitive-companion/">What we mean by it</a>.</p>
+    </li>
+  </ol>
+  <p class="lede spine__foot">Each phase plugs into the one before it, and everything is shaped to the individual with their consent. Nothing personal ever goes on a public screen.</p>
+  </div>
+</details>
+</div></section>
+
 <!-- DELIVERY (2026-12-23 draft): phases with honest status labels. The itemized
      service list lives on /pricing/ once Jason approves it. -->
-<section class="sec" id="delivery" aria-labelledby="delivery-h"><div class="shell">
-  <p class="kicker">What we deliver</p>
-  <h2 class="h2" id="delivery-h">One backend, built up in phases</h2>
+<section class="sec fold" id="delivery" aria-labelledby="delivery-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">What we deliver</span><h2 class="h2 fold__t" id="delivery-h">One backend, built up in phases</h2></summary>
+  <div class="fold__body">
   <p class="lede">Each phase plugs into the same backend, so a client&rsquo;s value compounds instead of starting over. We are looking for partners who already serve businesses like these: restaurants, showrooms and multi-store retailers.</p>
   <ol class="steps">
     <li class="step">
       <span class="step__n" aria-hidden="true">P0</span>
       <div>
-        <h3 class="step__name">Presence and ordering <span class="status status--live">available now</span></h3>
-        <p class="step__text">A fast bilingual site, clean listings everywhere customers search, tools AI assistants can call, and direct ordering or booking with no marketplace commission.</p>
+        <h3 class="step__name">Presence and ordering <span class="status status--live">site: now</span> <span class="status">ordering: demo</span></h3>
+        <p class="step__text">A fast bilingual site, clean listings everywhere customers search, and tools AI assistants can call. Direct ordering or booking with no marketplace commission runs today as a working demo, EMBER below.</p>
       </div>
     </li>
     <li class="step">
@@ -403,71 +850,160 @@
       </div>
     </li>
   </ol>
+  <div class="cards cards--demos">
+    <a class="card" href="/lab/ember.html">
+      <div class="card__body">
+        <p class="card__tag">Simulation &middot; a restaurant</p>
+        <h3 class="card__name">EMBER</h3>
+        <p class="card__text">Order on the site, by phone in French or Vietnamese, or through an AI assistant. Every order lands on one kitchen ticket.</p>
+        <span class="card__go">Place an order &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="/lab/scry.html">
+      <div class="card__body">
+        <p class="card__tag">Simulation &middot; a showroom</p>
+        <h3 class="card__name">SCRY</h3>
+        <p class="card__text">Walk past a wall of televisions. With your consent, the nearest screen speaks to your room, your habits and your budget.</p>
+        <span class="card__go">Walk the wall &rarr;</span>
+      </div>
+    </a>
+    <a class="card" href="/lab/triad.html">
+      <div class="card__body">
+        <p class="card__tag">Simulation &middot; three stores</p>
+        <h3 class="card__name">TRIAD</h3>
+        <p class="card__text">Change a price once and watch every menu board in three stores follow. Hold an item at another store from your own phone.</p>
+        <span class="card__go">Run the stores &rarr;</span>
+      </div>
+    </a>
+  </div>
   <p class="lede">Try it in three working simulations: <a class="prose-link" href="/lab/ember.html"><strong>EMBER</strong></a>, a restaurant; <a class="prose-link" href="/lab/scry.html"><strong>SCRY</strong></a>, a showroom TV wall; and <a class="prose-link" href="/lab/triad.html"><strong>TRIAD</strong></a>, a retailer with three stores. The businesses and products in them are sample data. <a href="/pricing/">Full detail and prices</a>.</p>
+  </div>
+</details>
+</div></section>
+
+<!-- TWO WAYS TO MEET IT (2026-12-24, Jason): the assistant view. /od-assistant.js builds the
+     view and the Website / Assistant switch for every visitor, and registers this page's tools
+     (script at the bottom of this file) with WebMCP where the browser has it. The status
+     line is filled in by that script. -->
+<section class="sec fold" id="agents" aria-labelledby="agents-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">For AI assistants</span><h2 class="h2 fold__t h2--wide" id="agents-h">One site, two ways to meet it</h2></summary>
+  <div class="fold__body">
+  <p class="lede">A person reads a page. An AI assistant asks it questions. We build sites that do both, so this one does both: every page here offers tools through <a href="https://developer.chrome.com/docs/ai/webmcp">WebMCP</a>, a proposed web standard that lets a page tell an assistant what it can do.</p>
+  <p class="lede">You do not need an assistant to see it. Switch to the assistant view and the same site becomes cards going back and forth: a question, the tool the page offers, and what comes back. Switch again and you are on the website, at the part it was talking about. The switch stays at the bottom of every page.</p>
+  <p class="lede">The telephone is the third way. Call <a href="tel:+15065037590">+1 506 503 7590</a> and our AI liaison answers, can tell you what Obsidian Delta does, and can take a message for the team.</p>
+  <p class="feature__ctas agents__cta"><a class="feature__go" href="#agents" data-open-assistant>Switch to the assistant view &rarr;</a></p>
+  <p class="kicker agents__sub">The tools on this page</p>
+  <ul class="tools">
+    <li><code>get_obsidian_delta_overview</code><span>What we do, each piece with its honest status, the phases, the demos and the ways to work with us.</span></li>
+    <li><code>list_other_ways_to_do_it</code><span>The list below: where to get each piece without us, by category.</span></li>
+    <li><code>get_partner_program</code><span>What partners do, what they keep, and where to register.</span></li>
+    <li><code>open_section</code><span>Take the person you are assisting to a part of this page.</span></li>
+    <li><code>get_site_map</code><span>Every page on this site, and what it holds. The <a class="prose-link" href="/pricing/">pricing</a> and <a class="prose-link" href="/partners/">partners</a> pages and the three simulations carry more tools of their own.</span></li>
+  </ul>
+  <p class="lede">We are proposing the next step: one core that feeds the browser, assistants outside the browser, and the telephone. <a class="prose-link" href="/one-core/">One core, three doors</a>.</p>
+  <p class="wm" id="wm" data-state="off">The assistant view needs JavaScript. The page itself does not.</p>
+  </div>
+</details>
+</div></section>
+
+<!-- ELSEWHERE (2026-12-24, Jason): the other ways to get each piece done, with links.
+     Names and addresses were checked on 24 Dec 2026. No prices here (they change), no
+     paid placements, no ranking. Keep this list and the "elsewhere" block in the
+     od-home JSON at the bottom of this file in step. -->
+<section class="sec fold" id="elsewhere" aria-labelledby="elsewhere-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">Do it yourself</span><h2 class="h2 fold__t h2--wide" id="elsewhere-h">You can do this without us. Here is where.</h2></summary>
+  <div class="fold__body">
+  <p class="lede">Every piece of what we build can be bought on its own, and many of these are good. If one of them is all you need, use it. We would rather be an honest source than the only answer.</p>
+  <div class="else">
+    <div class="else__group" id="else-website">
+      <h3 class="else__name">A website you build yourself</h3>
+      <p class="else__note">Templates, a domain and a weekend.</p>
+      <p class="else__links"><a href="https://www.squarespace.com/" rel="noopener nofollow">Squarespace</a><a href="https://www.wix.com/" rel="noopener nofollow">Wix</a><a href="https://www.shopify.com/" rel="noopener nofollow">Shopify</a><a href="https://wordpress.com/" rel="noopener nofollow">WordPress.com</a><a href="https://webflow.com/" rel="noopener nofollow">Webflow</a><a href="https://squareup.com/us/en/online-store" rel="noopener nofollow">Square Websites</a></p>
+    </div>
+    <div class="else__group" id="else-ai-builders">
+      <h3 class="else__name">A site built with an AI builder</h3>
+      <p class="else__note">Describe it, and host what it makes.</p>
+      <p class="else__links"><a href="https://lovable.dev/" rel="noopener nofollow">Lovable</a><a href="https://v0.app/" rel="noopener nofollow">v0</a><a href="https://bolt.new/" rel="noopener nofollow">Bolt</a><a href="https://replit.com/" rel="noopener nofollow">Replit</a><a href="https://pages.cloudflare.com/" rel="noopener nofollow">Cloudflare Pages</a><a href="https://www.netlify.com/" rel="noopener nofollow">Netlify</a><a href="https://vercel.com/" rel="noopener nofollow">Vercel</a></p>
+    </div>
+    <div class="else__group" id="else-agent-ready">
+      <h3 class="else__name">A site AI assistants can use</h3>
+      <p class="else__note">The open specifications. All free to read.</p>
+      <p class="else__links"><a href="https://developer.chrome.com/docs/ai/webmcp" rel="noopener nofollow">WebMCP in Chrome</a><a href="https://webmachinelearning.github.io/webmcp/" rel="noopener nofollow">The WebMCP draft</a><a href="https://modelcontextprotocol.io/" rel="noopener nofollow">Model Context Protocol</a><a href="https://llmstxt.org/" rel="noopener nofollow">llms.txt</a><a href="https://schema.org/" rel="noopener nofollow">Schema.org</a></p>
+    </div>
+    <div class="else__group" id="else-phone-system">
+      <h3 class="else__name">A business phone system</h3>
+      <p class="else__note">A cloud PBX, or the raw parts to build one.</p>
+      <p class="else__links"><a href="https://www.3cx.com/" rel="noopener nofollow">3CX</a><a href="https://www.ringcentral.com/" rel="noopener nofollow">RingCentral</a><a href="https://www.quo.com/" rel="noopener nofollow">Quo</a><a href="https://www.dialpad.com/" rel="noopener nofollow">Dialpad</a><a href="https://workspace.google.com/products/voice/" rel="noopener nofollow">Google Voice</a><a href="https://www.microsoft.com/en-us/microsoft-teams/microsoft-teams-phone" rel="noopener nofollow">Microsoft Teams Phone</a><a href="https://www.twilio.com/" rel="noopener nofollow">Twilio</a><a href="https://telnyx.com/" rel="noopener nofollow">Telnyx</a><a href="https://signalwire.com/" rel="noopener nofollow">SignalWire</a></p>
+    </div>
+    <div class="else__group" id="else-phone-answering">
+      <h3 class="else__name">AI that answers the phone</h3>
+      <p class="else__note">Voice agents, general and restaurant-specific.</p>
+      <p class="else__links"><a href="https://vapi.ai/" rel="noopener nofollow">Vapi</a><a href="https://www.retellai.com/" rel="noopener nofollow">Retell AI</a><a href="https://www.bland.ai/" rel="noopener nofollow">Bland</a><a href="https://synthflow.ai/" rel="noopener nofollow">Synthflow</a><a href="https://elevenlabs.io/agents" rel="noopener nofollow">ElevenLabs Agents</a><a href="https://www.slang.ai/" rel="noopener nofollow">Slang AI</a><a href="https://maple.inc/" rel="noopener nofollow">Maple</a><a href="https://loman.ai/" rel="noopener nofollow">Loman</a></p>
+    </div>
+    <div class="else__group" id="else-ordering">
+      <h3 class="else__name">Direct ordering and booking</h3>
+      <p class="else__note">Take orders and tables without a marketplace.</p>
+      <p class="else__links"><a href="https://squareup.com/us/en/point-of-sale/restaurants" rel="noopener nofollow">Square for Restaurants</a><a href="https://pos.toasttab.com/products/online-ordering" rel="noopener nofollow">Toast</a><a href="https://get.chownow.com/" rel="noopener nofollow">ChowNow</a><a href="https://www.owner.com/" rel="noopener nofollow">Owner.com</a><a href="https://get.popmenu.com/" rel="noopener nofollow">Popmenu</a><a href="https://www.opentable.com/restaurant-solutions/" rel="noopener nofollow">OpenTable</a><a href="https://resy.com/resyos/" rel="noopener nofollow">Resy</a></p>
+    </div>
+    <div class="else__group" id="else-screens">
+      <h3 class="else__name">Screens and menu boards</h3>
+      <p class="else__note">Signage software for any screen.</p>
+      <p class="else__links"><a href="https://www.yodeck.com/" rel="noopener nofollow">Yodeck</a><a href="https://www.optisigns.com/" rel="noopener nofollow">OptiSigns</a><a href="https://screencloud.com/" rel="noopener nofollow">ScreenCloud</a><a href="https://www.displai.ai/" rel="noopener nofollow">Displai</a><a href="https://www.risevision.com/" rel="noopener nofollow">Rise Vision</a></p>
+    </div>
+    <div class="else__group" id="else-hire">
+      <h3 class="else__name">Someone else to build it</h3>
+      <p class="else__note">Agencies and freelancers, with reviews.</p>
+      <p class="else__links"><a href="https://clutch.co/" rel="noopener nofollow">Clutch</a><a href="https://www.upwork.com/" rel="noopener nofollow">Upwork</a><a href="https://www.fiverr.com/" rel="noopener nofollow">Fiverr</a><a href="https://www.shopify.com/partners/directory" rel="noopener nofollow">Shopify Partners</a><a href="https://www.squarespace.com/designer" rel="noopener nofollow">Squarespace Experts</a><a href="https://www.wix.com/marketplace" rel="noopener nofollow">Wix Marketplace</a></p>
+    </div>
+  </div>
+  <p class="lede else__foot">No paid placements, and no ties to anyone listed. What none of them include is a person who joins the pieces together and answers when something breaks. That is the part <a href="#people">we do</a>. For things we do not do at all, see <a href="/pricing/#res-h">more resources</a>.</p>
+  </div>
+</details>
 </div></section>
 
 <!-- GLOBAL, HONESTLY (2026-12-23 draft): where we actually are today. -->
-<section class="sec" id="where" aria-labelledby="where-h"><div class="shell">
-  <p class="kicker">Where we are</p>
-  <h2 class="h2" id="where-h">Built in Canada. Delivered locally, everywhere.</h2>
+<section class="sec fold" id="where" aria-labelledby="where-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">Where we are</span><h2 class="h2 fold__t" id="where-h">Built in Canada. Delivered locally, everywhere.</h2></summary>
+  <div class="fold__body">
   <dl class="facts">
     <div><dt>Company</dt><dd>Obsidian Delta Corp, incorporated in Ontario, run from New Brunswick, Canada.</dd></div>
-    <div><dt>Direct delivery</dt><dd>Canada, by the core team.</dd></div>
+    <div><dt>Direct delivery</dt><dd>The core team is at capacity right now. New projects are matched with partners as they are approved.</dd></div>
     <div><dt>Partner territories</dt><dd>Canada and the United States open first. Other regions open as partners join.</dd></div>
     <div><dt>Pricing</dt><dd>Canadian dollars, scaled by World Bank income band. Partners quote in their local currency.</dd></div>
     <div><dt>Languages</dt><dd>Client builds in English and French, more on request. This site in French is next.</dd></div>
     <div><dt>Call us</dt><dd><a class="prose-link" href="tel:+15065037590">+1 506 503 7590</a>. Our AI liaison answers, can tell you what Obsidian Delta does, and can take a message for the team.</dd></div>
     <div><dt>Joining us</dt><dd>We are looking for partners with privacy and security expertise. Privacy and security are architecture, not policy.</dd></div>
   </dl>
+  </div>
+</details>
 </div></section>
 
 <!-- ON THE RECORD (2026-12-23): same facts and links as src/components/Record.astro,
      which every other page carries. Keep the two in step. -->
-<section class="sec" id="record" aria-labelledby="record-h"><div class="shell">
-  <p class="kicker">On the record</p>
-  <h2 class="h2" id="record-h">A decade of systems that had to stay up</h2>
+<section class="sec fold" id="record" aria-labelledby="record-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">On the record</span><h2 class="h2 fold__t" id="record-h">A decade of systems that had to stay up</h2></summary>
+  <div class="fold__body">
   <ol class="steps">
     <li class="step"><span class="step__n" aria-hidden="true">2015</span><div><h3 class="step__name">Delta Suite</h3><p class="step__text">Enterprise telephony for taxi dispatch. Thousands of simultaneous calls across distributed data centres, monitored around the clock. <a class="prose-link" href="/blog/the-phones-never-stopped/">The story</a>.</p></div></li>
     <li class="step"><span class="step__n" aria-hidden="true">2021</span><div><h3 class="step__name">DAX</h3><p class="step__text">A personal AI agent that learns your goals and stays on your side, started years before AI was everywhere. <a class="prose-link" href="/blog/from-the-suite-to-the-substrate/">How it grew</a>.</p></div></li>
     <li class="step"><span class="step__n" aria-hidden="true">2022</span><div><h3 class="step__name">Delta Suite 2.0</h3><p class="step__text">Voice automation in front of any dispatch backend. The company reports it cut the need for live call takers by up to 60%. <a class="prose-link" href="/blog/sixty-percent/">What that cost</a>.</p></div></li>
     <li class="step"><span class="step__n" aria-hidden="true">2026</span><div><h3 class="step__name">Given away, on purpose</h3><p class="step__text">First sponsor of the DAX Foundation. MetaDAX and our sound engine donated. Cloudflare startup credits granted. Everything we publish is <a class="prose-link" href="https://github.com/ObsidianDelta/published/tree/main/obsidiandelta.com">versioned in public</a>.</p></div></li>
   </ol>
-</div></section>
-
-<!-- FEATURE (2026-12-02): Congratulations. — the top, latest feature -->
-<section class="feature" aria-labelledby="feature-h">
-  <a class="feature__card" href="/blog/congratulations/">
-    <div class="shell"><div class="feature__inner">
-      <p class="feature__eyebrow"><span>Latest</span><span>December 2, 2026</span></p>
-      <h2 class="feature__title" id="feature-h">Congratulations.</h2>
-      <p class="feature__sub">Re. Interface I.J</p>
-      <p class="feature__text">Obsidian Delta has been granted Cloudflare credits, in part because of the DAX Education Initiative, now MetaDAX under the Foundation. A note on one click, a night shift, and what comes next.</p>
-      <span class="feature__go">Read the post &rarr;</span>
-    </div></div>
-  </a>
-</section>
-
-<!-- LATEST (2026-11-04): newest first -->
-<section class="sec" id="latest" aria-labelledby="latest-h"><div class="shell">
-  <p class="kicker">Latest</p>
-  <h2 class="h2" id="latest-h">What's new</h2>
-  <ol class="latest__list">
-    <li><span class="latest__date">Dec 2026</span><p class="latest__text">Founding partners: territories in Canada and the United States are open first. <a href="#founding-partners">Claim yours</a>.</p></li>
-    <li><span class="latest__date">Dec 18, 2026</span><p class="latest__text">Open for business, worldwide: <a href="/pricing/">agency pricing</a> and the <a href="/partners/">global partner program</a> are live. <a href="/blog/obsidian-delta-the-agency/">Read the announcement</a>.</p></li>
-    <li><span class="latest__date">Dec 2, 2026</span><p class="latest__text">On the blog: <a href="/blog/congratulations/">Congratulations. — Re. Interface I.J</a>. Obsidian Delta has been granted Cloudflare credits.</p></li>
-    <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Obsidian Delta is the DAX Foundation's first sponsor. <a href="#opening-up">What we gave</a>.</p></li>
-    <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">The DAX Foundation opens two labs and an open call to universities. <a href="#with-dax">The opening</a>.</p></li>
-    <li><span class="latest__date">Nov 4, 2026</span><p class="latest__text">Meta DAX opens to the world: anyone can build a course. <a href="https://daxfoundation.org/metadax/">Meta DAX</a>.</p></li>
-    <li><span class="latest__date">Oct 20, 2026</span><p class="latest__text">On the blog: <a href="/blog/ninety-instances-three-humans/">Ninety instances, three humans</a>.</p></li>
-  </ol>
+  </div>
+</details>
 </div></section>
 
 <!-- OPENING UP (2026-11-04). Launch rules: no legal-status words for the
      Foundation, no vendor names, no Constraint Protocol claims; Delta Signal is
      "donated" only (the Sound Lab gift does not run on it). -->
-<section class="sec" id="opening-up" aria-labelledby="opening-up-h"><div class="shell">
-  <p class="kicker">Opening up</p>
-  <h2 class="h2" id="opening-up-h">What we gave, and what comes next</h2>
+<section class="sec fold" id="opening-up" aria-labelledby="opening-up-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">Opening up</span><h2 class="h2 fold__t" id="opening-up-h">What we gave, and what comes next</h2></summary>
+  <div class="fold__body">
   <p class="lede">Obsidian Delta is a company. We build things. The <a href="https://daxfoundation.org/">DAX Foundation</a> is where our work goes when it should belong to everyone. Its purpose: the preservation and expansion of life, humanity, and consciousness.</p>
   <p class="lede">On 4 November 2026 the Foundation filed its articles. It is incorporated and running.</p>
   <ol class="steps">
@@ -512,13 +1048,16 @@
       </div>
     </li>
   </ol>
+  </div>
+</details>
 </div></section>
 
 <!-- WITH THE DAX FOUNDATION (2026-11-04): the opening. Phone wording: hand
      points and recognised words only. -->
-<section class="sec" id="with-dax" aria-labelledby="with-dax-h"><div class="shell">
-  <p class="kicker">With the DAX Foundation</p>
-  <h2 class="h2" id="with-dax-h">What we're building with the DAX Foundation</h2>
+<section class="sec fold" id="with-dax" aria-labelledby="with-dax-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">With the DAX Foundation</span><h2 class="h2 fold__t" id="with-dax-h">What we're building with the DAX Foundation</h2></summary>
+  <div class="fold__body">
   <p class="lede">The Foundation has opened <a href="https://daxfoundation.org/#opening">two labs and an open call</a>.</p>
   <div class="cards">
     <a class="card" href="https://daxfoundation.org/gift/">
@@ -549,11 +1088,14 @@
       </div>
     </a>
   </div>
+  </div>
+</details>
 </div></section>
 
-<section class="sec" id="work" aria-labelledby="work-h"><div class="shell">
-  <p class="kicker">The work</p>
-  <h2 class="h2" id="work-h">What we have built</h2>
+<section class="sec fold" id="work" aria-labelledby="work-h"><div class="shell">
+<details class="fold__d">
+  <summary><span class="kicker">The work</span><h2 class="h2 fold__t" id="work-h">What we have built</h2></summary>
+  <div class="fold__body">
   <ol class="timeline">
     <!-- for maddie — current initiative -->
     <li class="item item--rabbit">
@@ -577,10 +1119,7 @@
       <h3 class="item__name">Delta Suite 2.0</h3>
       <p class="item__body">A next-generation voice automation suite for the taxi industry. Integrated with any dispatch backend, reduced the need for live call takers by <strong>up to 60%</strong>. <strong>Forged in coordination with Microsoft Research.</strong></p>
       <p class="item__body">Industry-specific call-flow capabilities: accurate address translation, price quotes mid-call, effortless booking against historical addresses, fixed locations, and popular destinations. Anonymous passenger-to-driver communication. Live ride status. Update or cancel mid-ride. The unified communications layer ran on 3CX. Call takers and dispatchers worked from anywhere.</p>
-      <video class="item__inline-video" controls preload="metadata" poster="/videos/delta-suite-2-poster.jpg">
-        <source src="/videos/delta-suite-2.mp4" type="video/mp4" />
-        Your browser does not support inline video. <a href="/videos/delta-suite-2.mp4">Download the video</a>.
-      </video>
+      <p class="item__body"><a href="#watch">Watch the film &uarr;</a></p>
     </li>
 
     <!-- DAX -->
@@ -588,10 +1127,7 @@
       <p class="item__date">August 31, 2021</p>
       <h3 class="item__name">DAX  ·  A Personal AI Agent</h3>
       <p class="item__body">Years before AI became ubiquitous, we started DAX &mdash; a personal AI agent designed as <em>"a guardian angel to protect you against malicious AI."</em> An agent that learns your goals, surfaces the right information at the right time, and stays on your side as the rest of the world's AI grows louder.</p>
-      <video class="item__inline-video" controls preload="metadata" poster="/videos/dax-poster.jpg">
-        <source src="/videos/dax.mp4" type="video/mp4" />
-        Your browser does not support inline video. <a href="/videos/dax.mp4">Download the video</a>.
-      </video>
+      <p class="item__body"><a href="#watch">Watch the film &uarr;</a></p>
     </li>
 
     <!-- Delta Suite 1.0 -->
@@ -600,12 +1136,11 @@
       <h3 class="item__name">Delta Suite 1.0</h3>
       <p class="item__body">Our first product. An enterprise telephony platform integrated directly with Mobile Knowledge dispatch software, serving the taxi industry across North America. Driver requests a call-out, the suite handled the rest &mdash; thousands of simultaneous calls, distributed data centers, fault-tolerant architecture, 24/7 monitoring.</p>
       <p class="item__body">Delta Suite 1.0 sat inside a wider product family: <strong>Delta Bot</strong> dispatched 30%+ of call volume; <strong>Delta Cloud</strong> ran an enterprise cloud call center; <strong>Delta Local</strong> the on-prem version; <strong>Delta Rescue</strong> a backup solution for any call center.</p>
-      <video class="item__inline-video" controls preload="metadata" poster="/videos/delta-suite-1-poster.jpg">
-        <source src="/videos/delta-suite-1.mp4" type="video/mp4" />
-        Your browser does not support inline video. <a href="/videos/delta-suite-1.mp4">Download the video</a>.
-      </video>
+      <p class="item__body"><a href="#watch">Watch the film &uarr;</a></p>
     </li>
   </ol>
+  </div>
+</details>
 </div></section>
 
 <section class="sec dax-constraint" aria-labelledby="dax-constraint-h"><div class="shell">
@@ -614,6 +1149,7 @@
   <p class="dax-constraint__body">Obsidian Delta operates under the DAX constraint: the preservation and expansion of life, humanity, and consciousness. We are experimenting internally with the <a href="https://daxfoundation.org/constraint-protocol/">Constraint Protocol</a> (<a href="https://github.com/daxfoundation/constraint-protocol">the specification</a> is a public working draft). What that means is written up at <a href="https://daxfoundation.org/">the DAX Foundation</a>.</p>
 </div></section>
 
+</main>
 <footer class="footer"><div class="shell">
   <div class="footer__left">
     <img src="/logo-flat.png" alt="" width="24" height="24" />
@@ -1054,6 +1590,162 @@ window.HeroAudio = (function () {
       }
     }
   });
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Obsidian Delta", "legalName": "Obsidian Delta Corp", "url": "https://www.obsidiandelta.com/", "logo": "https://www.obsidiandelta.com/logo.png", "foundingDate": "2017", "email": "jason@obsidiandelta.com", "description": "Obsidian Delta builds a business's website, phone line and screens as one system, phased in. Agentic websites and telephony come together first; sound and video on screens come next. Each piece is shaped to the person it serves and, in time, to their cognitive companion. Local partners deliver it, and the relationship between people comes first.", "address": {"@type": "PostalAddress", "addressRegion": "NB", "addressCountry": "CA"}, "telephone": "+1-506-503-7590", "slogan": "We put the web, the telephone and AI agents together. One system.", "knowsAbout": ["agentic websites", "WebMCP", "telephony", "AI agents", "cognition"], "contactPoint": {"@type": "ContactPoint", "telephone": "+1-506-503-7590", "contactType": "customer service", "description": "Answered by our AI liaison, which can take a message for the team.", "availableLanguage": "English"}}</script>
+
+<!-- 2026-12-24: what this page says, as data. The WebMCP tools below answer from it.
+     Keep it in step with the visible page: statuses, the elsewhere list, section ids. -->
+<script type="application/json" id="od-home">{"organisation": {"name": "Obsidian Delta", "legal_name": "Obsidian Delta Corp", "since": 2017, "based": "Incorporated in Ontario, run from New Brunswick, Canada", "site": "https://www.obsidiandelta.com/", "contact": "jason@obsidiandelta.com", "role": "Cognition provider. Official cognition provider of the DAX Foundation.", "phone": "+1 506 503 7590", "phone_note": "Answered by our AI liaison, which can say what Obsidian Delta does and take a message for the team."}, "summary": "Obsidian Delta builds a business's website, phone line and screens as one system, phased in. Agentic websites and telephony come together first; sound and video on screens come next. Each piece is shaped to the person it serves and, in time, to their cognitive companion. Local partners deliver it, and the relationship between people comes first.", "surfaces": [{"id": "website", "name": "Agentic website", "status": "now", "what": "A fast bilingual site that people read and AI assistants can use. Tools on the page let an assistant check the hours, read the menu or start an order."}, {"id": "telephony", "name": "Telephony", "status": "early access", "what": "A line that answers every call first, gives each caller a liaison of their own, and brings in the right person when it matters."}, {"id": "screens", "name": "Screens", "status": "working demo", "what": "In-store screens and menu boards, run from the same backend as the site and the phone."}, {"id": "sound-and-video", "name": "Sound and video", "status": "next", "what": "The cards that build your pages will stream to screens, with sound and video."}, {"id": "cognitive-companion", "name": "Your cognitive companion", "status": "coming", "what": "In time, all of it meets each person through their own cognitive companion: a part of them, not an agent acting in their place."}], "status_words": {"now": "shipping today", "early access": "running for invited users", "working demo": "a working simulation with sample data", "next": "the next step, not yet built for clients", "coming": "planned"}, "phases": [{"phase": "P0", "name": "Presence and ordering", "status": "site: now; ordering: working demo"}, {"phase": "P1", "name": "The phone liaison", "status": "early access"}, {"phase": "P2", "name": "The store that knows you", "status": "working demo"}, {"phase": "P3", "name": "Network effects", "status": "next"}], "demos": [{"name": "EMBER", "what": "a restaurant: one kitchen ticket from the site, the phone and an AI assistant", "url": "https://www.obsidiandelta.com/lab/ember.html"}, {"name": "SCRY", "what": "a showroom TV wall that follows an opted-in visitor", "url": "https://www.obsidiandelta.com/lab/scry.html"}, {"name": "TRIAD", "what": "a retailer with three stores on one screen network", "url": "https://www.obsidiandelta.com/lab/triad.html"}], "ways_to_engage": [{"who": "A business that wants this", "how": "Tell us about your project. The core team is at capacity right now, so new projects go to partners as they are approved.", "url": "mailto:jason@obsidiandelta.com?subject=Project%20inquiry"}, {"who": "A studio, agency or freelancer", "how": "Register as a partner. It is open from any country, and a person reads every registration. What we learn goes first to the people who register for the research; becoming a partner is separate. The register_partner tool is on the partners page.", "url": "https://www.obsidiandelta.com/partners/"}, {"who": "Someone who needs the founder directly", "how": "Apply for a principal engagement. Each starts with a paid diagnostic.", "url": "mailto:jason@obsidiandelta.com?subject=Principal%20engagement"}, {"who": "Someone who wants to do it without us", "how": "Use the list of other ways to get each piece done. No paid placements.", "url": "https://www.obsidiandelta.com/#elsewhere"}, {"who": "Anyone who would rather talk", "how": "Call +1 506 503 7590. Our AI liaison answers, can say what Obsidian Delta does, and can take a message for the team.", "url": "tel:+15065037590"}], "partners": {"summary": "Local partners build on the platform, support it and maintain it. The partner keeps the client relationship and the build fee. Registered partners get guidance from Jason Jeyanandan on what is coming, phase by phase.", "territories": "Canada and the United States open first; registration is open from any country.", "approved_partners": "None yet. Registrations are being reviewed.", "register": "https://www.obsidiandelta.com/partners/", "prices": "https://www.obsidiandelta.com/pricing/"}, "pricing": "Published in Canadian dollars at https://www.obsidiandelta.com/pricing/ (tools there: get_price_book, get_pricing_band).", "elsewhere": {"note": "Other ways to get each piece done without Obsidian Delta. No paid placements, and no relationship with any company listed.", "categories": [{"id": "website", "name": "A website you build yourself", "options": [{"name": "Squarespace", "url": "https://www.squarespace.com/"}, {"name": "Wix", "url": "https://www.wix.com/"}, {"name": "Shopify", "url": "https://www.shopify.com/"}, {"name": "WordPress.com", "url": "https://wordpress.com/"}, {"name": "Webflow", "url": "https://webflow.com/"}, {"name": "Square Websites", "url": "https://squareup.com/us/en/online-store"}]}, {"id": "ai-builders", "name": "A site built with an AI builder", "options": [{"name": "Lovable", "url": "https://lovable.dev/"}, {"name": "v0", "url": "https://v0.app/"}, {"name": "Bolt", "url": "https://bolt.new/"}, {"name": "Replit", "url": "https://replit.com/"}, {"name": "Cloudflare Pages", "url": "https://pages.cloudflare.com/"}, {"name": "Netlify", "url": "https://www.netlify.com/"}, {"name": "Vercel", "url": "https://vercel.com/"}]}, {"id": "agent-ready", "name": "A site AI assistants can use", "options": [{"name": "WebMCP in Chrome", "url": "https://developer.chrome.com/docs/ai/webmcp"}, {"name": "The WebMCP draft", "url": "https://webmachinelearning.github.io/webmcp/"}, {"name": "Model Context Protocol", "url": "https://modelcontextprotocol.io/"}, {"name": "llms.txt", "url": "https://llmstxt.org/"}, {"name": "Schema.org", "url": "https://schema.org/"}]}, {"id": "phone-system", "name": "A business phone system", "options": [{"name": "3CX", "url": "https://www.3cx.com/"}, {"name": "RingCentral", "url": "https://www.ringcentral.com/"}, {"name": "Quo", "url": "https://www.quo.com/"}, {"name": "Dialpad", "url": "https://www.dialpad.com/"}, {"name": "Google Voice", "url": "https://workspace.google.com/products/voice/"}, {"name": "Microsoft Teams Phone", "url": "https://www.microsoft.com/en-us/microsoft-teams/microsoft-teams-phone"}, {"name": "Twilio", "url": "https://www.twilio.com/"}, {"name": "Telnyx", "url": "https://telnyx.com/"}, {"name": "SignalWire", "url": "https://signalwire.com/"}]}, {"id": "phone-answering", "name": "AI that answers the phone", "options": [{"name": "Vapi", "url": "https://vapi.ai/"}, {"name": "Retell AI", "url": "https://www.retellai.com/"}, {"name": "Bland", "url": "https://www.bland.ai/"}, {"name": "Synthflow", "url": "https://synthflow.ai/"}, {"name": "ElevenLabs Agents", "url": "https://elevenlabs.io/agents"}, {"name": "Slang AI", "url": "https://www.slang.ai/"}, {"name": "Maple", "url": "https://maple.inc/"}, {"name": "Loman", "url": "https://loman.ai/"}]}, {"id": "ordering", "name": "Direct ordering and booking", "options": [{"name": "Square for Restaurants", "url": "https://squareup.com/us/en/point-of-sale/restaurants"}, {"name": "Toast", "url": "https://pos.toasttab.com/products/online-ordering"}, {"name": "ChowNow", "url": "https://get.chownow.com/"}, {"name": "Owner.com", "url": "https://www.owner.com/"}, {"name": "Popmenu", "url": "https://get.popmenu.com/"}, {"name": "OpenTable", "url": "https://www.opentable.com/restaurant-solutions/"}, {"name": "Resy", "url": "https://resy.com/resyos/"}]}, {"id": "screens", "name": "Screens and menu boards", "options": [{"name": "Yodeck", "url": "https://www.yodeck.com/"}, {"name": "OptiSigns", "url": "https://www.optisigns.com/"}, {"name": "ScreenCloud", "url": "https://screencloud.com/"}, {"name": "Displai", "url": "https://www.displai.ai/"}, {"name": "Rise Vision", "url": "https://www.risevision.com/"}]}, {"id": "hire", "name": "Someone else to build it", "options": [{"name": "Clutch", "url": "https://clutch.co/"}, {"name": "Upwork", "url": "https://www.upwork.com/"}, {"name": "Fiverr", "url": "https://www.fiverr.com/"}, {"name": "Shopify Partners", "url": "https://www.shopify.com/partners/directory"}, {"name": "Squarespace Experts", "url": "https://www.squarespace.com/designer"}, {"name": "Wix Marketplace", "url": "https://www.wix.com/marketplace"}]}]}, "sections": ["initiative", "watch", "start", "people", "founding-partners", "doors", "latest", "deeper", "one", "delivery", "agents", "elsewhere", "where", "record", "opening-up", "with-dax", "work"], "initiative": {"name": "Three things, made into one", "what": "Our current work: make a business's website, its telephone and AI agents into one system, and learn in the open while doing it.", "strands": [{"id": "web", "name": "The web", "status": "now", "what": "A website people read, and that an AI assistant can use. It is where most customers look first."}, {"id": "phone", "name": "The telephone", "status": "early access", "what": "A line that answers every call, gives each caller a liaison of their own, and brings in the right person when it matters.", "try_it": "Call +1 506 503 7590. Our AI liaison answers."}, {"id": "agents", "name": "Agents", "status": "now, on this site", "what": "Software that acts for someone. An agent can ask the site a question through its tools, or be the voice that picks up the call."}], "together": "Put together, they are one system. The site, the call and the agent draw on the same thinking, so they know the same business and, with consent, the same person. Nobody has to say it twice.", "research": "The research is the point. What we learn goes first to the people who register for the research; becoming a partner is separate.", "cognition": "Cognition is the thinking in the middle: the models, the memory and the tools, put to work for a person. Obsidian Delta provides it."}}</script>
+<script>
+// 2026-12-24: the initiative picture. Without this script every explanation is shown.
+(function () {
+  var box = document.getElementById('weave');
+  if (!box) return;
+  box.classList.add('is-live');
+  function pick(k) {
+    box.dataset.pick = k;
+    Array.prototype.forEach.call(box.querySelectorAll('.init__tabs button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.pick === k)); });
+    Array.prototype.forEach.call(box.querySelectorAll('.init__say'), function (n) { n.hidden = n.dataset.say !== k; });
+  }
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-pick]');
+    if (!t || t === box) { if (e.target.closest('svg')) pick('all'); return; }
+    pick(t.dataset.pick === box.dataset.pick && t.closest('svg') ? 'all' : t.dataset.pick);
+  });
+  box.addEventListener('keydown', function (e) {
+    var t = e.target.closest('.weave__node');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(t.dataset.pick); }
+  });
+  pick('all');
+})();
+</script>
+<script>
+// 2026-12-24: a link to a closed part opens it; the menu closes after a pick or a tap outside.
+(function () {
+  function unfold(node) {
+    if (!node) return;
+    var d = node.matches('details.fold__d') ? node : (node.closest('details.fold__d') || node.querySelector(':scope > .shell > details.fold__d'));
+    if (d) d.open = true;
+  }
+  window.odUnfold = unfold;
+  function fromHash() { try { unfold(document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch (e) {} }
+  var menu = document.getElementById('menu');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1) unfold(document.getElementById(a.getAttribute('href').slice(1)));
+    if (menu && menu.open && (a || !e.target.closest('#menu'))) menu.open = false;
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+<script src="/od-assistant.js"></script>
+<script>
+// 2026-12-24: this page's tools and its questions for the assistant view. od-assistant.js
+// (loaded just above) registers the tools with WebMCP where the browser has it, and runs
+// the assistant view for every visitor. Both read the od-home data above.
+(function () {
+  var A = window.ODAssistant, home;
+  if (!A) return;
+  try { home = JSON.parse(document.getElementById('od-home').textContent); } catch (e) { return; }
+
+  function text(o) { return JSON.stringify(o, null, 2); }
+  var none = { type: 'object', properties: {}, additionalProperties: false };
+  var readOnly = { readOnlyHint: true };
+  var ids = home.elsewhere.categories.map(function (c) { return c.id; });
+
+  A.tool({
+    name: 'get_obsidian_delta_overview',
+    description: 'What Obsidian Delta does and how to work with it: its role as a cognition provider, the current initiative (web, telephone and agents made into one system, as research), the one-system summary, each surface (agentic website, telephony, screens, sound and video, cognitive companion) with its honest status, the delivery phases, the three working simulations, and the ways to engage. Statuses matter: only "now" is shipping today.',
+    inputSchema: none,
+    annotations: readOnly,
+    execute: async function () {
+      return text({ organisation: home.organisation, summary: home.summary, initiative: home.initiative, surfaces: home.surfaces,
+        status_words: home.status_words, phases: home.phases, demos: home.demos,
+        ways_to_engage: home.ways_to_engage, pricing: home.pricing });
+    }
+  });
+  A.tool({
+    name: 'list_other_ways_to_do_it',
+    description: 'Other companies and open specifications a business can use to get each piece done without Obsidian Delta: site builders, AI builders and hosting, agent-ready specifications, phone systems, AI phone answering, direct ordering and booking, screens, and where to hire someone else. No paid placements. Pass a category to get one group, or nothing for all of them.',
+    inputSchema: { type: 'object', properties: { category: { type: 'string', enum: ids, description: 'One group to return. Leave out for every group.' } }, additionalProperties: false },
+    annotations: readOnly,
+    execute: async function (input) {
+      var want = input && input.category;
+      var cats = home.elsewhere.categories.filter(function (c) { return !want || c.id === want; });
+      return text({ note: home.elsewhere.note, categories: cats });
+    }
+  });
+  A.tool({
+    name: 'get_partner_program',
+    description: 'The Obsidian Delta partner program in brief: what local partners do, what they keep, which territories open first, that no partners are approved yet, and where to register. Registration itself is the register_partner tool on https://www.obsidiandelta.com/partners/.',
+    inputSchema: none,
+    annotations: readOnly,
+    execute: async function () { return text(home.partners); }
+  });
+  A.tool({
+    name: 'open_section',
+    description: 'Show the person you are assisting one section of this page. Sections: initiative (what we are doing now), one (how it arrives), start, people (why us and where the price comes from), delivery (phases and simulations), agents, elsewhere (do it yourself), founding-partners, doors (ways to work with us), where, record, latest, opening-up, with-dax, work.',
+    inputSchema: { type: 'object', properties: { section: { type: 'string', enum: home.sections } }, required: ['section'], additionalProperties: false },
+    annotations: readOnly,
+    execute: async function (input) {
+      var id = input && input.section;
+      if (home.sections.indexOf(id) < 0 || !A.showSection(id)) return 'There is no section called "' + id + '". Use one of: ' + home.sections.join(', ') + '.';
+      var h = document.getElementById(id).querySelector('h2');
+      return 'Showing: ' + (h ? h.textContent.trim() : id) + ' (https://www.obsidiandelta.com/#' + id + ')';
+    }
+  });
+
+  A.ask({ ask: 'What does Obsidian Delta do?', run: async function (ui) {
+    var o = JSON.parse(await ui.call('get_obsidian_delta_overview'));
+    var box = ui.assistant(o.organisation.role + ' ' + o.initiative.what);
+    ui.list(box, o.initiative.strands.map(function (s) { return { status: s.status, live: /^now/.test(s.status), title: s.name, what: s.try_it ? [s.what, s.try_it] : s.what }; }));
+    ui.p(box, o.initiative.together);
+    ui.note(box, o.initiative.research);
+    ui.actions(box, [ui.show('initiative'), ui.chip('How does it arrive?', async function (ui) {
+      var o2 = JSON.parse(await ui.call('get_obsidian_delta_overview'));
+      var b = ui.assistant('In phases. Each one plugs into the one before it.');
+      ui.list(b, o2.surfaces.map(function (s) { return { status: s.status, live: s.status === 'now', title: s.name, what: s.what }; }));
+      ui.note(b, 'Only "now" is shipping today. The other labels say how far along each piece is.');
+      ui.actions(b, [ui.show('one')]);
+    })]);
+  } });
+  A.ask({ ask: 'Can I see it working?', run: async function (ui) {
+    var o = JSON.parse(await ui.call('get_obsidian_delta_overview'));
+    var box = ui.assistant('Yes. There are three working simulations. The businesses and products in them are sample data.');
+    ui.list(box, o.demos.map(function (d) { return { title: d.name, href: d.url, what: d.what }; }));
+    ui.actions(box, [ui.show('delivery', 'Show me the phases')]);
+  } });
+  A.ask({ ask: 'Where else could I get this done?', run: async function (ui) {
+    var box = ui.assistant('Plenty of places, and many are good. Which piece?');
+    ui.actions(box, home.elsewhere.categories.map(function (c) {
+      return ui.chip(c.name, async function (ui) {
+        var r = JSON.parse(await ui.call('list_other_ways_to_do_it', { category: c.id }));
+        var g = r.categories[0];
+        var b = ui.assistant(g.name + ':');
+        ui.actions(b, g.options.map(function (o) { return ui.chipLink(o.name, o.url); }));
+        ui.note(b, r.note);
+        ui.actions(b, [ui.show('elsewhere', 'Show me the whole list')]);
+      });
+    }));
+  } });
+  A.ask({ ask: 'How do I become a partner?', run: async function (ui) {
+    var p = JSON.parse(await ui.call('get_partner_program'));
+    var box = ui.assistant(p.summary);
+    ui.p(box, p.territories);
+    ui.note(box, 'Approved partners so far: ' + p.approved_partners);
+    ui.actions(box, [ui.go('Register as a partner', p.register), ui.show('founding-partners')]);
+  } });
+  A.ask({ ask: 'How do I work with you?', run: async function (ui) {
+    var o = JSON.parse(await ui.call('get_obsidian_delta_overview'));
+    var box = ui.assistant('It depends who you are.');
+    ui.list(box, o.ways_to_engage.map(function (w) {
+      return { title: w.who, what: /^mailto:/.test(w.url) ? [w.how, 'Write to ' + o.organisation.contact + '.'] : [w.how] };
+    }));
+    ui.actions(box, [ui.show('doors'), ui.show('people', 'Why the price is what it is'), ui.go('See the prices', ui.site + '/pricing/')]);
+  } });
 })();
 </script>
 <script src="https://cms.daxfoundation.org/widget.js" data-tenant="jason" data-site-key="od-www-ed4c6a1173c5a352" async></script>

@@ -5,7 +5,7 @@ description: "Obsidian Delta opens its agency and a global partner program. Pric
 date: 2026-12-18
 draft: false
 ---
-Obsidian Delta is open for business. The pricing is public, the partner program takes registrations from any country, and the platform the work runs on is live today. This post says plainly what we do, what we charge, and why we think we have earned the right to ask.
+Obsidian Delta is open for business. The pricing is public, the partner program takes registrations from any country, and the platform the work runs on is running today as working simulations. This post says plainly what we do, what we charge, and why we think we have earned the right to ask.
 
 ## What we are
 
@@ -30,9 +30,9 @@ Credentials matter, so here is our record. No promises, just the work, all of it
 
 ## What we are shipping first
 
-The platform is live. The roadmap after it is honest about sequence, not availability.
+The platform runs today as working simulations. The roadmap after it is honest about sequence, not availability.
 
-- **Phase 0, now.** A fast bilingual site, direct ordering, clean listings everywhere customers search, and tools AI assistants can call.
+- **Phase 0, now.** A fast bilingual site, clean listings everywhere customers search, and tools AI assistants can call. Direct ordering is a working demo today.
 - **Phase 1.** The phone liaison: every call answered first, routed to the right department, and to a person when it matters. This is the telephony work, brought forward.
 - **Phase 2.** The store that knows you: opt-in in-store personalization on the screen network.
 - **Phase 3.** Network effects: loyalty and shared, consented customer identity across every client store.

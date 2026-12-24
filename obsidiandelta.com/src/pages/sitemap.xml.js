@@ -17,7 +17,7 @@ import { indexablePosts } from './_posts.js';
 
 const SITE = 'https://www.obsidiandelta.com';
 
-const STATIC_ROUTES = ['/', '/pricing/', '/partners/', '/privacy/', '/blog/', '/opportunities/', '/opportunities/sample-report/', '/lab/ember.html', '/lab/scry.html', '/lab/triad.html'];
+const STATIC_ROUTES = ['/', '/pricing/', '/partners/', '/one-core/', '/privacy/', '/blog/', '/opportunities/', '/opportunities/sample-report/', '/lab/ember.html', '/lab/scry.html', '/lab/triad.html'];
 
 const day = (value) => {
   const d = new Date(value);
