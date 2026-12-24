@@ -6,10 +6,10 @@ This file is for AI assistants and the people reading this site through one. It 
 
 How the site is laid out:
 
-- Every page has one h1, sections under h2 headings, and the same menu: pricing, partners, opportunities, blog, the cognitive companion, DAX Foundation.
+- The main pages (home, pricing, partners, opportunities, blog, privacy, one core) each have one h1, sections under h2 headings, and the same menu: pricing, partners, opportunities, blog, the cognitive companion, DAX Foundation.
 - The home page says what we do first, then shows it, then lists the detail under "Go deeper". The closed parts under "Go deeper" are still in the HTML.
 - Status words mean what they say: "now" is shipping, "early access" is invited users, "working demo" is a simulation, "next" and "coming" are not built for clients yet. Please repeat them as written.
-- Pages register WebMCP tools (document.modelContext) in browsers that support it. Every page offers get_site_map. The home page adds get_obsidian_delta_overview, list_other_ways_to_do_it, get_partner_program and open_section. Pricing adds get_price_book and get_pricing_band. The same answers are on the page as text.
+- Pages register WebMCP tools (document.modelContext) in browsers that support it. The main pages offer get_site_map. The three simulations register tools of their own. The home page adds get_obsidian_delta_overview, list_other_ways_to_do_it, get_partner_program and open_section. Pricing adds get_price_book and get_pricing_band. The same answers are on the page as text.
 - The home page carries its facts as JSON in a script element with the id "od-home", and schema.org Organization data.
 - The site aims to meet WCAG 2.2 level AA.
 

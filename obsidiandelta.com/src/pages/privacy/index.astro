@@ -1,21 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 
-// /privacy/ -- plain-language privacy notice (draft, 2026-12-23).
-//
-// Written from what the code actually does (cloudflare/workers/od-partner-register and
-// this site's layout), not from a template. Every processor named here is one the
-// code calls. Needs Jason's read before it goes live, and a lawyer's read before
-// real partners' cards are saved (partner-program note, 23 Dec). Update it in the
-// same commit as any change to what the site or the Worker collects.
-//
-// 2026-12-24 "Calling us": true for +1 506 503 7590 on its current engine (Twilio; no
-// audio, no transcript, timeline without words, messages kept + texted). RE-CHECK every
-// sentence when the line moves to its new engine or caller memory is switched on.
-// Timeline (calls/<caller digits>/<CallSid>/timeline.json, meta.json) and error notes
-// (errors/<caller digits>/…) in R2 m23-vaults have no expiry rule (call-do.ts _persistRecording,
-// _writeErrorLog). If an expiry is added, change "until you ask us to delete them" here. The
-// line has a daily minutes cap (busy signal after it), so never promise 24/7 here.
+// Plain-language privacy notice. Change it in the same release as any change to what the site, the partner form or the phone line collects.
 const updated = '24 December 2026';
 ---
 <Base
@@ -48,6 +34,7 @@ const updated = '24 December 2026';
     <h2>Calling us</h2>
     <p>When you call <a href="tel:+15065037590">+1 506 503 7590</a>, an AI liaison answers, not a person. We do not record the audio of the call and we do not keep a transcript. We keep a timeline of the call, filed under the number you called from: when it started, how long it lasted and which steps it went through, without the words that were said. If something goes wrong during the call, we also keep a short technical note about the error, filed the same way. We keep both until you ask us to delete them.</p>
     <p>If you choose to leave a message, we keep it until it is deleted, and it is also sent to us by text message so the team can follow up. Ask us at any time to delete a message you left.</p>
+    <p>If you may be in danger, the liaison gives you emergency numbers first. We may also keep what you said and text it to Jason, with the number you called from, so a person can follow up, even if you did not ask to leave a message. Ask us at any time to delete it.</p>
 
     <h2>Registering as a partner</h2>
     <p>When you register on the <a href="/partners/">partners page</a>, we collect what you type into the form: your organisation, contact details, where you work, the markets, languages and services you serve, and the tier you apply for. We use it for one purpose: to review your application and contact you about the partner program. We don't sell it, and we don't share it outside Obsidian Delta except with the processors below.</p>
@@ -62,7 +49,8 @@ const updated = '24 December 2026';
       <li><strong>Cloudflare</strong> hosts this site and stores partner registrations.</li>
       <li><strong>Stripe</strong> runs the card check and any payment you choose to make.</li>
       <li><strong>Resend</strong> delivers the notification email that tells us a registration arrived.</li>
-      <li><strong>Twilio</strong> carries phone calls and text messages, and AI services process a call while it happens so the liaison can answer.</li>
+      <li><strong>Twilio</strong> carries phone calls and text messages.</li>
+      <li><strong>Cloudflare Workers AI</strong> processes a call while it happens: it turns what you say into text, writes the liaison's answer and turns it into the voice you hear, using AI models that run on Cloudflare's own network. Under Cloudflare's terms for this service, the AI service itself does not keep what was said once each request is done, and does not use it to train AI models. What we keep ourselves is described under Calling us.</li>
     </ul>
     <p>These companies may process data outside Canada, including in the United States.</p>
 
