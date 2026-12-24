@@ -11,7 +11,10 @@ import Base from '../../layouts/Base.astro';
 //
 // 2026-12-24 "Calling us": true for +1 506 503 7590 on its current engine (Twilio; no
 // audio, no transcript, timeline without words, messages kept + texted). RE-CHECK every
-// sentence when the line moves to its new engine or caller memory is switched on. The
+// sentence when the line moves to its new engine or caller memory is switched on.
+// Timeline (calls/<caller digits>/<CallSid>/timeline.json, meta.json) and error notes
+// (errors/<caller digits>/…) in R2 m23-vaults have no expiry rule (call-do.ts _persistRecording,
+// _writeErrorLog). If an expiry is added, change "until you ask us to delete them" here. The
 // line has a daily minutes cap (busy signal after it), so never promise 24/7 here.
 const updated = '24 December 2026';
 ---
@@ -43,7 +46,7 @@ const updated = '24 December 2026';
     <p>You can read every page without an account. We use Cloudflare Web Analytics to count visits; it does not set cookies or build a profile of you. The pages also load a small feedback widget and our fonts from Google Fonts, which see your browser's request like any web server does.</p>
 
     <h2>Calling us</h2>
-    <p>When you call <a href="tel:+15065037590">+1 506 503 7590</a>, an AI liaison answers, not a person. We do not record the audio of the call and we do not keep a transcript. We keep a timeline of the call, such as when it started, how long it lasted and which steps it went through, without the words that were said.</p>
+    <p>When you call <a href="tel:+15065037590">+1 506 503 7590</a>, an AI liaison answers, not a person. We do not record the audio of the call and we do not keep a transcript. We keep a timeline of the call, filed under the number you called from: when it started, how long it lasted and which steps it went through, without the words that were said. If something goes wrong during the call, we also keep a short technical note about the error, filed the same way. We keep both until you ask us to delete them.</p>
     <p>If you choose to leave a message, we keep it until it is deleted, and it is also sent to us by text message so the team can follow up. Ask us at any time to delete a message you left.</p>
 
     <h2>Registering as a partner</h2>
