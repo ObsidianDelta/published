@@ -1,0 +1,130 @@
+/* Obsidian Delta, the look that goes with /od-epic.js (2026-12-25). Pictures and light only:
+   nothing here changes a word. Rules under .epic apply only once the script is running, so a
+   page without the script is the page as it was. Motion sits behind prefers-reduced-motion. */
+
+/* ---- the sky behind every page ---- */
+html{background:#000}
+.epic body{background:transparent}
+.epic-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.6}
+.epic body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 44vmax at 8% -6%,rgba(232,147,57,.06),transparent 62%),
+    radial-gradient(52vmax 40vmax at 104% 38%,rgba(199,62,45,.055),transparent 62%),
+    radial-gradient(70vmax 46vmax at 30% 108%,rgba(242,193,78,.05),transparent 64%)}
+
+/* ---- the shader pictures ---- */
+.epic-band{position:relative;display:block;width:100%;overflow:hidden}
+.epic-band>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.epic-band.epic-live>canvas{opacity:1}
+.epic-band.epic-live>svg{visibility:hidden}
+.epic .art-wrap{background:none;border-bottom:0}
+.epic .jet{background:none;max-height:680px}
+.epic .jet.epic-live .hero__logo{filter:drop-shadow(0 0 22px rgba(232,147,57,.45))}
+.epic .jet__label{text-shadow:0 0 10px #000,0 0 3px #000}
+
+/* ---- masthead: glass, and it stays with you on a wide screen ---- */
+.epic .strip{border-bottom:0;position:relative;z-index:50;background:linear-gradient(180deg,rgba(0,0,0,.82),rgba(0,0,0,.5))}
+.epic .strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,193,78,.55) 22%,rgba(232,147,57,.7) 50%,rgba(224,80,58,.5) 78%,transparent)}
+@media (min-width:900px){.epic .strip{position:sticky;top:0;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);background:rgba(0,0,0,.6)}}
+.epic .menu>summary{background:rgba(255,255,255,.03);transition:border-color .2s,box-shadow .2s}
+.epic .menu>summary:hover,.epic .menu[open]>summary{box-shadow:0 0 22px rgba(232,147,57,.28)}
+.epic .menu__panel{background:rgba(12,11,9,.94);border-color:rgba(232,147,57,.35);box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 40px rgba(232,147,57,.12)}
+
+/* ---- first screen ---- */
+.epic .hero__name{background:linear-gradient(180deg,#fff 35%,#f3d3a4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff}
+.epic .hero__say strong:nth-of-type(1){color:#F5C860;text-shadow:0 0 28px rgba(242,193,78,.45)}
+.epic .hero__say strong:nth-of-type(2){color:#F27C68;text-shadow:0 0 28px rgba(238,106,85,.45)}
+.epic .hero__say strong:nth-of-type(3){color:#F09A42;text-shadow:0 0 28px rgba(232,147,57,.45)}
+
+/* ---- section furniture ---- */
+.epic .sec,.epic .feature,.epic .sec.fold{border-top:0;position:relative}
+.epic .sec::before,.epic .feature::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(232,147,57,.45) 30%,rgba(224,80,58,.32) 70%,transparent)}
+.epic .sec--first::before,.epic .feature--open::before,.epic .deeper::before{display:none}
+.epic .sec.fold::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 20%,rgba(255,255,255,.14) 80%,transparent)}
+.epic .kicker{display:flex;align-items:center;gap:12px}
+.epic .kicker::before{content:"";flex:none;width:26px;height:1px;background:linear-gradient(90deg,var(--orange),rgba(232,147,57,0));box-shadow:0 0 8px var(--orange)}
+.epic .fold__d>summary .kicker::before{display:none}
+.epic .h2,.epic main h1,.epic .feature__title{background:linear-gradient(175deg,#fff 40%,#f0cfa0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#fff;padding-bottom:.08em}
+.epic .feature__title{background-image:linear-gradient(100deg,#fff 0%,#fff 38%,#F5C860 52%,#F09A42 62%,#fff 78%,#fff 100%);background-size:260% 100%;background-position:0 0}
+@media (prefers-reduced-motion:no-preference){
+  .epic .feature__title{animation:epic-sweep 7s ease-in-out infinite}
+  @keyframes epic-sweep{0%,18%{background-position:100% 0}60%,100%{background-position:0 0}}
+}
+.epic .fold__d>summary:hover .fold__t{-webkit-text-fill-color:var(--orange)}
+
+/* ---- cards and tiles: glass that catches the light ---- */
+.epic .card,.epic .start a,.epic .tier,.epic .else__group{position:relative}
+.epic .card,.epic .start a,.epic .tier{border-radius:18px;border-color:rgba(255,255,255,.10);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 60%),rgba(8,7,6,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 50px rgba(0,0,0,.45);
+  transition:border-color .25s,transform .25s,box-shadow .25s}
+.epic .card::after,.epic .start a::after,.epic .tier::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(242,193,78,.16),transparent 62%)}
+.epic .card:hover::after,.epic .start a:hover::after,.epic .tier:hover::after{opacity:1}
+.epic .card:hover,.epic .start a:hover{border-color:rgba(232,147,57,.75);transform:translateY(-4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 26px 60px rgba(0,0,0,.55),0 0 44px rgba(232,147,57,.16)}
+.epic .card--seat{border-color:rgba(232,147,57,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 50px rgba(232,147,57,.14),0 20px 50px rgba(0,0,0,.45)}
+.epic .card img{border-bottom-color:rgba(255,255,255,.08)}
+.epic .start a{padding:22px 22px 24px}
+.epic .start a::before{content:"";display:block;width:34px;height:2px;margin-bottom:8px;border-radius:2px;background:linear-gradient(90deg,#F2C14E,#E89339);box-shadow:0 0 14px rgba(232,147,57,.8)}
+.epic .start a:nth-child(2)::before{background:linear-gradient(90deg,#E89339,#E0503A)}
+.epic .start a:nth-child(3)::before{background:linear-gradient(90deg,#E0503A,#F2C14E)}
+.epic .start a:nth-child(4)::before{background:linear-gradient(90deg,#FAFAFA,#8d887d);box-shadow:0 0 14px rgba(255,255,255,.4)}
+
+/* ---- buttons ---- */
+.epic .feature__go{border-radius:999px;position:relative;background:rgba(232,147,57,.06);box-shadow:0 0 0 rgba(232,147,57,0);transition:color .2s,background .2s,box-shadow .25s,transform .2s}
+.epic .feature__go:hover,.epic .feature__card:hover .feature__go{box-shadow:0 0 34px rgba(232,147,57,.5);transform:translateY(-1px)}
+.epic .feature--open .feature__ctas a:first-child,.epic .agents__cta .feature__go{background:linear-gradient(100deg,#F2C14E,#E89339 55%,#E0603A);color:#120a02;border-color:transparent;font-weight:500;box-shadow:0 0 30px rgba(232,147,57,.35)}
+.epic .feature--open .feature__ctas a:first-child:hover,.epic .agents__cta .feature__go:hover{color:#000;box-shadow:0 0 50px rgba(242,193,78,.6)}
+
+/* ---- films ---- */
+.epic .watch figure{position:relative}
+.epic .watch .item__inline-video{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:#050505;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(232,147,57,.12);transition:box-shadow .3s,border-color .3s}
+.epic .watch figure:hover .item__inline-video{border-color:rgba(232,147,57,.6);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(232,147,57,.26)}
+.epic .watch__main .item__inline-video{box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 120px rgba(232,147,57,.16)}
+
+/* ---- the initiative picture, the quotes, the lists ---- */
+.epic .weave__core{filter:drop-shadow(0 0 12px rgba(232,147,57,.8))}
+.epic .weave__delta{filter:drop-shadow(0 0 8px rgba(224,80,58,.8))}
+.epic .weave__line--web,.epic .weave__line--phone,.epic .weave__line--agents,.epic .weave__line--out{filter:drop-shadow(0 0 4px currentColor)}
+.epic .weave__line--web{stroke:#F2C14E;color:#F2C14E}.epic .weave__line--phone{stroke:#EE6A55;color:#EE6A55}.epic .weave__line--agents{stroke:#E89339;color:#E89339}.epic .weave__line--out{color:#F2C14E}
+.epic .weave__node rect{fill:rgba(12,11,9,.8);stroke:rgba(255,255,255,.2)}
+.epic .weave__glow{fill:rgba(232,147,57,.16)}
+.epic .init__tabs button{border-radius:999px;border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.03)}
+.epic .init__tabs button[aria-pressed="true"]{background:linear-gradient(100deg,#F2C14E,#E89339);border-color:transparent;box-shadow:0 0 24px rgba(232,147,57,.4)}
+.epic .init__say,.epic .said{border-left:0;position:relative}
+.epic .init__say::before,.epic .said::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(180deg,#F2C14E,#E89339 50%,#E0503A);box-shadow:0 0 14px rgba(232,147,57,.7)}
+.epic .said p{font-size:clamp(23px,2.9vw,32px)}
+.epic .status{border-radius:999px}
+.epic .status--live{box-shadow:0 0 14px rgba(232,147,57,.35)}
+.epic .latest__list li{border-color:rgba(255,255,255,.09);transition:background .25s}
+.epic .latest__list li:hover{background:linear-gradient(90deg,rgba(232,147,57,.07),transparent 70%)}
+.epic .node--live::before{box-shadow:0 0 0 5px rgba(232,147,57,.16),0 0 18px rgba(232,147,57,.9)}
+.epic .item::before{box-shadow:0 0 0 3px #000,0 0 16px rgba(232,147,57,.9)}
+.epic .fold__d>summary::after{border-color:rgba(232,147,57,.5);background:rgba(232,147,57,.05);transition:box-shadow .25s,background .25s}
+.epic .fold__d>summary:hover::after{box-shadow:0 0 24px rgba(232,147,57,.45);background:rgba(232,147,57,.14)}
+.epic .footer{border-top:0;position:relative}
+.epic .footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,147,57,.5),transparent)}
+.epic .feature--open,.epic .feature__card{background:none}
+.epic .feature--open .feature__inner{position:relative}
+
+/* ---- rise into place ---- */
+@media (prefers-reduced-motion:no-preference){
+  .epic .epic-rise{opacity:0;transform:translateY(26px)}
+  .epic .epic-rise.epic-in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .epic .card,.epic .start a,.epic .feature__go,.epic .epic-band>canvas{transition:none}
+  .epic .card:hover,.epic .start a:hover,.epic .feature__go:hover{transform:none}
+}
+
+/* ---- the mark inside each band, the beam across the top, light behind the sections ---- */
+.epic-mark{position:absolute;transform:translate(-50%,-50%);display:none;pointer-events:none;filter:drop-shadow(0 0 14px rgba(232,147,57,.55))}
+.epic-band.epic-live>.epic-mark{display:block}
+.epic-beam{position:fixed;left:0;right:0;top:0;height:2px;z-index:90;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#F2C14E,#E89339 55%,#E0503A);box-shadow:0 0 12px rgba(232,147,57,.9)}
+.epic main>.sec:not(.fold):nth-of-type(odd){background:radial-gradient(70% 60% at 0% 10%,rgba(232,147,57,.055),transparent 70%)}
+.epic main>.sec:not(.fold):nth-of-type(even){background:radial-gradient(70% 60% at 100% 10%,rgba(224,80,58,.05),transparent 70%)}
+@media (min-width:900px){.epic{scroll-padding-top:90px}}

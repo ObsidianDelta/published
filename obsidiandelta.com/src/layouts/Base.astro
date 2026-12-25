@@ -71,6 +71,7 @@ const ogImage = new URL('/og.png', Astro.site);
 <meta name="twitter:image" content={ogImage} />
 <meta name="theme-color" content="#000000" />
 <slot name="head" />
+<link rel="stylesheet" href="/od-epic.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -226,6 +227,7 @@ h1{
        already queued its setup on window.odSetup. -->
   <script is:inline>(function(){var m=document.getElementById('menu');if(!m)return;document.addEventListener('click',function(e){if(m.open&&!e.target.closest('#menu'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})})();</script>
   <script is:inline src="/od-flow.js" defer></script>
+  <script is:inline src="/od-epic.js" defer></script>
   <script is:inline src="/od-assistant.js"></script>
   <script is:inline>(window.odSetup || []).forEach(function (f) { f(window.ODAssistant); });</script>
   <script is:inline src="https://cms.daxfoundation.org/widget.js" data-tenant="jason" data-site-key="od-www-ed4c6a1173c5a352" async></script>

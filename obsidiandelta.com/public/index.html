@@ -513,6 +513,7 @@
   .od-still .art-band .fl { animation-play-state: paused !important; }
   .jet__label--out { left: calc(50% + 18px); bottom: 26px; color: var(--white); }
 </style>
+<link rel="stylesheet" href="/od-epic.css" />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="This site, described for AI assistants" />
 </head>
 <body>
@@ -1678,6 +1679,7 @@ window.HeroAudio = (function () {
   fromHash();
 })();
 </script>
+<script src="/od-epic.js"></script>
 <script>
 // 2026-12-24 showcase hero. Three streams (web, telephone, agents) fall in from the left, the
 // top and the right, wind into a tilted disc around the mark, and leave as one beam. Without
@@ -1685,6 +1687,7 @@ window.HeroAudio = (function () {
 (function () {
   var box = document.getElementById('jet'), cv = document.getElementById('jetCanvas');
   if (!box || !cv || !cv.getContext) return;
+  if (window.odEpic && window.odEpic.hero(box, cv)) return; // 2026-12-25: the shader picture, where the browser can draw it
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ctx = cv.getContext('2d'), W = 0, H = 0, cx = 0, cy = 0, maxR = 0, dpr = 1;
   var TILT = 0.42, CORE = 34;
