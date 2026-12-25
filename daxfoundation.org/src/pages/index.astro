@@ -5,7 +5,8 @@
 //
 // One canvas of light sits behind the page (src/lib/light/). It opens on a black hole with a
 // dot kept at its centre and a delta opening from it, and the same light then becomes each
-// idea as the reader scrolls. Without WebGL or JavaScript a still picture shows instead.
+// idea as the reader scrolls: a fall through it, the mark, a field of sound, two hands
+// reaching, rings of memory, a heart, the Earth. Without WebGL or JavaScript a still picture shows instead.
 //
 // Rules for the words:
 // - The DAX line is Jason's, verbatim, and the deploy checks for it.
@@ -14,7 +15,8 @@
 //   "A note while we build" on /gift/. Who is behind it comes
 //   from the same note, shortened; his work outside the Foundation and the transfer stay there.
 // - Never non-profit, charity or registered. Link only to what is out of the preview.
-// - Black and white until Jason picks the Foundation's colours.
+// - Black and white on purpose (Jason, 2026-12-25): the research has not found the colours of
+//   love yet, and the page says so.
 import '../styles/tokens.css';
 
 const chairs = [
@@ -83,6 +85,9 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
     </div>
   </section>
 
+  {/* No words: the reader falls through the hole, and the light at the far end is the dot. */}
+  <div class="fall" data-light="fall" aria-hidden="true"></div>
+
   <section class="mark" data-light="mark" aria-label="What our mark means">
     <p class="step"><span>The ring is the ground we all stand on.</span></p>
     <p class="step"><span>The dot is a life. We keep it whole. <b>That is preservation.</b></span></p>
@@ -114,6 +119,14 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
       <h2 id="memory">Memory and culture</h2>
       <p>Helping elders and communities keep their stories in their own words, attributable and theirs.</p>
       <p class="soon">In research preview</p>
+    </div>
+  </section>
+
+  <section class="panel" data-light="heart" aria-labelledby="colours">
+    <div class="say">
+      <p class="kick">What we don&rsquo;t know yet</p>
+      <h2 id="colours">What are the colours of love?</h2>
+      <p>We haven&rsquo;t figured that out from our research yet. Until we do, this site stays black and white.</p>
     </div>
   </section>
 
@@ -161,11 +174,11 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
   import { start } from '../lib/light/front.js';
   const root = document.documentElement;
   const sections = [...document.querySelectorAll<HTMLElement>('[data-light]')].map((el) => ({ el, kind: el.dataset.light }));
-  const light = start(document.getElementById('light') as HTMLCanvasElement, { sections, texts: [...document.querySelectorAll<HTMLElement>('.hero .say, .step span, .panel .say')], button: document.getElementById('hold') });
+  const light = start(document.getElementById('light') as HTMLCanvasElement, { sections, texts: [...document.querySelectorAll<HTMLElement>('.hero .say, .step span, .panel .say')], button: document.getElementById('hold'), data: '/figures/front/light.bin' });
   if (light) root.classList.add('lit');
   // "Moment" links in checks and stills: /?t=30 holds the picture at second 30.
   const t = new URLSearchParams(location.search).get('t');
-  if (light && t) light.seek(Number(t) || 0);
+  if (light && t) light.ready.then(() => { light.seek(Number(t) || 0); root.dataset.ready = '1'; });
 </script>
 
 <style is:global>
@@ -199,7 +212,7 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
   .panel { min-height: 150svh; }
   /* One more half screen after the words: the fall toward the hole. */
   .hero { min-height: 160svh; padding-bottom: calc(60svh + clamp(64px, 9svh, 96px)); }
-  @media (min-aspect-ratio: 1/1) { .panel:not([data-light='sound']) { padding-bottom: 26svh; } .panel .say { max-width: min(36rem, 44vw); } }
+  @media (min-aspect-ratio: 1/1) { .panel:not([data-light='sound'], [data-light='hand']) { padding-bottom: 26svh; } .panel .say { max-width: min(36rem, 44vw); } }
   .say { max-width: 36rem; text-shadow: 0 0 18px #000, 0 0 4px #000; }
   .say > * { margin: 0; }
   .say > * + * { margin-top: 1rem; }
@@ -219,6 +232,9 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
   .btn:hover { background: #fff; color: #000; }
   .btn.full { background: #fff; color: #000; border-color: #fff; }
   .btn.full:hover { background: #d8d8d8; }
+
+  .fall { height: 170svh; }
+  @media (prefers-reduced-motion: reduce) { .fall { height: 60svh; } }
 
   /* Four lines, one screen each, over the mark coming together. */
   .mark { padding-bottom: 30svh; }
