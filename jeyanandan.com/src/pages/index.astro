@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Being from '../components/Being.astro';
 import { listedPosts, fullTitle, formatDate } from './_posts.js';
 import { ROLLING, FUNNY_BAG } from './_quotes.js';
 // 2026-11-05: the first two quote bands roll (Jason: "a rolling list of quotes, but the
@@ -44,6 +45,18 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
 //     purpose: it is set as a coda, the largest quote on the page. The page
 //     opens and closes on the same sentence.
 //
+// 2026-12-25 (Jason: "can we go epic", and his own colours): the facelift.
+//   - The first screen is a picture of the Being line (components/Being.astro): threads of light
+//     in his three colours running into one purple light, and a human being standing in it.
+//   - Under the name, three doors say what is here at once: purpose, company, writing. Their
+//     words are lines already on this page; the third is the newest post, generated.
+//   - Each part of the page is a full-width field of one of his colours: maroon for what he is
+//     working on now, army green for his purpose, navy for the writing.
+//   - The purple is the through line, literally: one thread runs down the page beside the text,
+//     drawn as you scroll, and ends in the point above the closing line.
+//   - NOTHING was removed. Two long lists fold (what Meta DAX has built so far, and the posts
+//     after the newest three); both are plain <details>, so every link is still in the page.
+//
 // THE WRITING LIST IS GENERATED. It reads listedPosts (and fullTitle,
 // formatDate) from ./_posts.js, the same module /blog/ and /sitemap.xml
 // read, so an unlisted post (fuckarian, the-constraint) cannot appear here
@@ -87,18 +100,29 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
 // emits an HTML comment nested inside an element straight into the built
 // page, and a gate sentence living in a shipped comment would pass the grep
 // happily while the paragraph it was meant to guard was gone.
+const newest = listedPosts.slice(0, 3);
+const earlier = listedPosts.slice(3);
 ---
 <Base
   title="Jason Jeyanandan"
   description="I'm a Being that just happens to be human."
+  image="/og-being.jpg"
+  night
 >
-  <section class="hero"><div class="shell narrow">
-    <h1>Jason Jeyanandan</h1>
-    <div class="rule"></div>
+  <main class="home">
+  <section class="hero"><Being /><div class="shell">
+    <div class="hero-name">
+    <h1>Jason <span>Jeyanandan</span></h1>
     <p class="lede">I'm a <a class="be" href="https://github.com/ObsidianDelta/Fuckery/blob/main/FUCKERY.md#45-be-be-ing-and-the--ing" title="BE: the ground state (Fuckery v0.51, section 4.5)"><strong>Be</strong></a><a class="ing" href="https://github.com/ObsidianDelta/Fuckery/blob/main/FUCKERY.md#65-consciousness-as-governance" title="The -ing: consciousness, the choosing of your own constraints (Fuckery v0.51, section 6.5)"><em>ing</em></a> that just happens to be human.</p>
+    </div>
+    <nav class="doors" aria-label="What is here">
+      <a class="d-army" href="#purpose"><b>My purpose</b> <span>Every human being. Any subject. Free, forever.</span></a>
+      <a class="d-maroon" href="#now"><b>What I build</b> <span>formaddie.com, built at Obsidian Delta</span></a>
+      {listedPosts[0] && <a class="d-navy" href="#writing"><b>What I write</b> <span>Newest: {listedPosts[0].title}</span></a>}
+    </nav>
   </div></section>
 
-  <section class="feature"><div class="shell narrow">
+  <section class="band maroon" id="now"><div class="shell">
     <h2 class="eyebrow">Working on now</h2>
     <div class="feature-card">
       <a class="mark" href="https://formaddie.com"><img src="/assets/formaddie-bristlecone.png" width="140" height="145" alt="formaddie.com" /></a>
@@ -119,7 +143,7 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
     ))}
   </div></section>
 
-  <section class="feature"><div class="shell narrow">
+  <section class="band army" id="purpose"><div class="shell">
     <h2 class="eyebrow">My purpose</h2>
     <div class="feature-card">
       <a class="mark" href="/blog/meta-dax/" aria-label="Meta DAX"><svg class="dax-mark" viewBox="0 0 32 32" width="140" height="140" aria-hidden="true" focusable="false"><rect class="dax-tile" width="32" height="32" rx="6"/><circle class="dax-ring" cx="16" cy="16" r="8.5"/><circle class="dax-dot" cx="16" cy="16" r="2"/></svg></a>
@@ -129,8 +153,9 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
         <p class="feature-lede"><a href="https://daxfoundation.org/#learning">DAX Foundation's</a> universal learning initiative: every human being, any subject, free, forever. Now in the open — fourteen small experiments, plus X13 and X14, with countless more to come, and the 2024 prototype that started it.</p>
         <p class="feature-links"><a href="/blog/meta-dax/">The introduction</a><span aria-hidden="true">·</span><a href="https://github.com/daxfoundation/metadax">The repository</a><span aria-hidden="true">·</span><a href="https://youtu.be/pMVwtGqUSh4" title="The 2024 prototype: a fractions course for an eleven-year-old, through baseball (2:27)">The prototype, 2:27</a></p>
         <p class="feature-links"><a href="https://daxfoundation.org/metadax/homeschool/">Parent</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/tutor/">Tutor</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/teacher/">Teacher</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/trainer/">Trainer</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/research/">Research</a></p>
-        <p class="feature-built">What it has built so far</p>
+        <details class="fold"><summary>What it has built so far</summary>
         <p class="feature-links"><a href="https://daxfoundation.org/metadax/showcases/tamil-chicken-curry/" rel="noopener">One dish, its story</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/words-into-algebra/" rel="noopener">Words into Algebra</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/stockage-imbrique/" rel="noopener">Stockage imbriqué, en français</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/samples/stade-des-fractions/" rel="noopener">Le Stade des Fractions</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/first-week-at-the-bakery/" rel="noopener">First Week at the Bakery</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/proton-mill/" rel="noopener">The Proton Mill</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/tutors-desk/" rel="noopener">The Tutor's Desk</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/grade-6-science-year/" rel="noopener">The Year on the Wall</a><span aria-hidden="true">·</span><a href="https://www.obsidiandelta.com/opportunities/sample-report/" rel="noopener">A sample tutor report</a><span aria-hidden="true">·</span><a href="https://github.com/daxfoundation/metadax/blob/main/experiments/FINDINGS-20261010.md" rel="noopener">X13 / X14 findings</a><span aria-hidden="true">·</span><a href="https://claude.ai/artifact/Nv4j2tpPh9PidXvLiAaP31" rel="noopener">the Newton's laws run report</a><span aria-hidden="true">·</span><a href="https://daxfoundation.org/metadax/showcases/" rel="noopener">the whole library</a></p>
+        </details>
         <p class="feature-tag">"Every human being. Any subject. Free, forever."</p>
       </div>
     </div>
@@ -142,7 +167,7 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
     ))}
   </div></section>
 
-  <section><div class="shell">
+  <section id="initiatives"><div class="shell">
     <h2 class="eyebrow">Initiatives</h2>
     <div class="tiles">
       <div class="tile">
@@ -178,10 +203,10 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
   </div></section>
 
   {listedPosts.length > 0 && (
-    <section><div class="shell narrow">
+    <section class="band navy" id="writing"><div class="shell">
       <h2 class="eyebrow">Writing</h2>
       <ul class="posts">
-        {listedPosts.map((p) => (
+        {newest.map((p) => (
           <li>
             <a href={`/blog/${p.slug}/`}>{fullTitle(p)}</a>
             <time datetime={new Date(p.date).toISOString()}>{formatDate(p.date)}</time>
@@ -189,6 +214,19 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
           </li>
         ))}
       </ul>
+      {earlier.length > 0 && (
+      <details class="fold"><summary>{earlier.length} earlier pieces</summary>
+      <ul class="posts">
+        {earlier.map((p) => (
+          <li>
+            <a href={`/blog/${p.slug}/`}>{fullTitle(p)}</a>
+            <time datetime={new Date(p.date).toISOString()}>{formatDate(p.date)}</time>
+            {p.description && <p>{p.description}</p>}
+          </li>
+        ))}
+      </ul>
+      </details>
+      )}
     </div></section>
   )}
 
@@ -196,7 +234,7 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
     <p class="quote">"Wealth is not how much money I have. It is how happy and well off the people I love are."</p>
   </div></section>
 
-  <section><div class="shell narrow">
+  <section class="series"><div class="shell">
     <h2 class="eyebrow">Four series, October 2026</h2>
     <ul class="posts">
       <li>
@@ -219,13 +257,14 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
     <p>All of it: <a href="https://daxfoundation.org/writing/" rel="noopener">daxfoundation.org/writing/</a> and <a href="https://www.obsidiandelta.com/blog/" rel="noopener">obsidiandelta.com/blog/</a></p>
   </div></section>
 
-  <section><div class="shell narrow">
+  <section class="coffee"><div class="shell narrow">
     <p>If any of this is useful to you, <a href="https://ko-fi.com/jeyanandan">buy me a coffee</a>, or a monthly one. If it's Meta DAX you want to keep going, <a href="https://github.com/sponsors/ObsidianDelta">sponsor it on GitHub</a>. It goes to me: this is my personal site — not the Foundation and not the company.</p>
   </div></section>
 
   <section class="quote-band coda"><div class="shell narrow">
     <p class="quote">"I am a being that just happens to be human."</p>
   </div></section>
+  </main>
 
   <script is:inline>
     // Rolling quote bands: one quote shows; every 9 s (or on a tap) the next takes its place.
@@ -247,6 +286,53 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
       });
     })();
   </script>
+
+  <script is:inline>
+    // The through line: one purple thread down the page, drawn as you scroll. It keeps to the
+    // margins, changes side in the gap between two sections, and ends in the point over the coda.
+    (function () {
+      var main = document.querySelector('.home'), hero = document.querySelector('.hero'), coda = document.querySelector('.coda');
+      if (!main || !coda) return;
+      var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), len = 0, ys = [];
+      svg.setAttribute('class', 'thread'); svg.setAttribute('aria-hidden', 'true');
+      var glow = document.createElementNS(NS, 'path'), line = document.createElementNS(NS, 'path'), tip = document.createElementNS(NS, 'circle');
+      glow.setAttribute('class', 'thread-glow'); tip.setAttribute('r', 4);
+      svg.appendChild(glow); svg.appendChild(line); svg.appendChild(tip); main.appendChild(svg);
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function build() {
+        var w = main.clientWidth, h = main.scrollHeight, pad = parseFloat(getComputedStyle(main.querySelector('.shell')).paddingLeft);
+        var text = Math.min(w, 1120), edge = Math.max(9, (w - text) / 2 + pad * .42), L = edge, R = w - edge;
+        svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        var y = hero.offsetHeight, x = L, d = 'M' + x + ' ' + y, side = 0;
+        main.querySelectorAll('.hero ~ section').forEach(function (s) {
+          var top = s.offsetTop, gap = Math.min(26, parseFloat(getComputedStyle(s).paddingTop) * .45);
+          if (s === coda) {
+            var end = top + parseFloat(getComputedStyle(s).paddingTop) * .62;
+            d += 'L' + x + ' ' + (top - gap) + 'C' + x + ' ' + (top + gap) + ' ' + w / 2 + ' ' + (top - gap * .5) + ' ' + w / 2 + ' ' + end;
+          } else if (s.classList.contains('quote-band')) {
+            var to = side ? L : R; side = 1 - side;
+            d += 'L' + x + ' ' + (top - gap) + 'C' + x + ' ' + (top + gap) + ' ' + to + ' ' + (top - gap) + ' ' + to + ' ' + (top + gap); x = to;
+          }
+        });
+        line.setAttribute('d', d); glow.setAttribute('d', d); len = line.getTotalLength();
+        ys = []; for (var i = 0; i <= 300; i++) ys.push(line.getPointAtLength(len * i / 300).y);
+        move();
+      }
+      function move() {
+        var at = window.scrollY + innerHeight * .72, i = 0;
+        if (still || window.scrollY + innerHeight > document.documentElement.scrollHeight - 80) i = 300;
+        else while (i < 300 && ys[i + 1] < at) i++;
+        var f = i < 300 && ys[i + 1] > ys[i] ? Math.max(0, Math.min(1, (at - ys[i]) / (ys[i + 1] - ys[i]))) : 0;
+        var on = Math.min(len, len * (i + f) / 300), p = line.getPointAtLength(on);
+        line.style.strokeDasharray = glow.style.strokeDasharray = on + ' ' + len;
+        tip.setAttribute('cx', p.x); tip.setAttribute('cy', p.y);
+        coda.classList.toggle('lit', i >= 300);
+      }
+      var q = 0;
+      window.addEventListener('scroll', function () { if (!q) q = requestAnimationFrame(function () { q = 0; move(); }); }, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(build).observe(main); else { build(); window.addEventListener('resize', build); }
+    })();
+  </script>
 </Base>
 
 <style is:global>
@@ -254,150 +340,127 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
 .roll{cursor:default}
 .roll .quote.fade{animation:quotefade .7s ease both}
 @keyframes quotefade{from{opacity:0}to{opacity:1}}
-/* ---------- the hero: one name, one rule, one line ----------
-   A faint warm glow sits above the name, the colour of the accent at a tenth
-   of its strength: the only thing on the page that is not paper, ink or the
-   accent itself, and it is the accent, diluted. */
-.hero{
-  position:relative;
-  padding:clamp(4.5rem,13vw,9rem) 0 clamp(3rem,8vw,5.5rem);
-  background:radial-gradient(60% 55% at 50% -12%,rgba(201,114,36,.11),transparent 70%);
-}
-.hero h1{
-  font-size:clamp(2.6rem,8.5vw,5rem);letter-spacing:-.03em;line-height:1.02;
-  margin:0 0 1.25rem;
-}
-.hero .rule{margin:0 0 1.75rem;transform-origin:left center}
-.lede{
-  font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.3;letter-spacing:-.01em;
-  color:var(--strong);margin:0;text-wrap:balance;
-}
-.lede a{
-  color:inherit;text-decoration:underline;
-  text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:.16em;
-}
-.lede a:hover{color:var(--orange)}
-.lede strong{font-weight:700;color:var(--strong)}
-.lede em{font-style:italic}
 
-section + section{border-top:1px solid var(--line);padding:clamp(2.25rem,6vw,3.5rem) 0}
-section p:last-child{margin-bottom:0}
-section a{text-decoration-thickness:1px;text-underline-offset:.16em}
-section a:hover{color:var(--orange)}
-section strong{font-weight:600;color:var(--strong)}
+.home{position:relative;overflow-x:clip}
+.home section{position:relative}
+.home .shell{position:relative;z-index:1}
+.home p:last-child{margin-bottom:0}
+.home a{text-decoration-thickness:1px;text-underline-offset:.16em}
+.home strong{font-weight:600;color:var(--strong)}
 
-/* ---------- eyebrows: a chapter head, the hairline runs to the edge ---------- */
-h2.eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
-h2.eyebrow::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
-
-/* ---------- quotes: punctuation between sections, not clustered ----------
-   Larger than the body, wider apart, and each one opens with a short orange
-   tick that rhymes with the rule under the name. */
-.quote-band{padding:clamp(2.5rem,7vw,4.25rem) 0}
-.quote-band .narrow{max-width:32rem}
-.quote-band .narrow::before{content:"";display:block;width:22px;height:2px;background:var(--orange);margin:0 auto 1.15rem}
-.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.8vw,1.5rem);line-height:1.5;color:var(--soft);text-align:center;margin:0;text-wrap:balance}
-.quote em{font-style:italic}
-.quote a{color:inherit;text-decoration-color:var(--line)}
-.quote a:hover{color:var(--orange);text-decoration-color:currentColor}
-
-/* The coda: the page closes on the line it opened with, set largest. */
-.coda{padding:clamp(3.5rem,10vw,6.5rem) 0 clamp(2rem,5vw,3rem)}
-.coda .narrow{max-width:38rem}
-.coda .narrow::before{width:56px;margin-bottom:1.5rem}
-.coda .quote{font-size:clamp(1.5rem,3.8vw,2.1rem);line-height:1.3;color:var(--strong)}
-
-/* ---------- feature cards: working on now, and my purpose ---------- */
-.feature-card{
-  display:flex;gap:1.75rem;align-items:flex-start;
-  margin-top:.5rem;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-top:3px solid var(--orange);
-  border-radius:6px;
-  padding:clamp(1.5rem,4vw,2.5rem);
+/* ---------- the first screen ----------
+   The picture fills it. Name at the top (left, on a wide screen), the figure in the clear,
+   the three doors along the bottom. --fx/--fy/--fh tell the picture where to stand him. */
+.hero{height:100vh;height:100svh;min-height:610px;max-height:1200px;color:var(--strong)}
+.hero .being{--fx:.5;--fy:.535;--fh:.30}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;pointer-events:none;background:linear-gradient(transparent,rgba(6,7,15,.82) 52%,var(--sky))}
+.hero > .shell{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(2.2rem,6vh,4.5rem);padding-bottom:1.1rem;pointer-events:none}
+.hero > .shell a{pointer-events:auto}
+.hero h1{font-size:clamp(3.5rem,17.5vw,5.4rem);line-height:.9;letter-spacing:-.025em;margin:0 0 1rem;text-shadow:0 0 34px rgba(6,7,15,.75)}
+.hero h1 span{display:block}
+.lede{font-size:1.28rem;line-height:1.35;color:var(--strong);margin:0;text-wrap:balance;text-shadow:0 0 16px rgba(6,7,15,.9)}
+.lede a{color:inherit;text-decoration:underline;text-decoration-color:var(--lilac);text-decoration-thickness:1.5px}
+.lede a:hover{color:var(--accent)}
+.lede strong{font-weight:700}
+.hero-name{position:relative;align-self:flex-start}
+.hero-name::before{content:"";position:absolute;z-index:-1;inset:-3rem -12% -1.8rem -5rem;background:radial-gradient(closest-side,rgba(6,7,15,.72),transparent)}
+.doors{display:grid}
+.doors a{display:block;padding:.62rem 0 .62rem 1rem;border-left:4px solid var(--c);margin-top:.45rem;text-decoration:none;font-family:var(--sans);line-height:1.3}
+.doors b{display:block;font-family:var(--display);font-weight:600;font-size:1.5rem;line-height:1.05;color:var(--strong)}
+.doors span{font-size:.92rem;color:var(--ink)}
+.doors a:hover b{color:var(--accent)}
+.d-army{--c:#8A9C4C}.d-maroon{--c:#C23A55}.d-navy{--c:#4A6FDB}
+@media (min-width:800px){
+  .hero .being{--fx:.69;--fy:.47;--fh:.54}
+  .hero::after{height:34%}
+  .hero > .shell{padding-top:clamp(3rem,13vh,9rem);padding-bottom:2rem}
+  .hero h1{font-size:clamp(5rem,9.6vw,8.6rem);margin-bottom:1.5rem}
+  .lede{font-size:clamp(1.4rem,2vw,1.8rem);max-width:24ch}
+  .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
 }
-.feature-card .mark{flex:0 0 auto;display:block;line-height:0}
-.feature-card img{display:block;width:140px;max-width:100%;height:auto}
-.feature-body{min-width:0}
-.feature-title{font-family:var(--sans);font-weight:600;font-size:clamp(1.9rem,4.5vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 .4rem;color:var(--strong)}
+
+/* ---------- the fields of colour ---------- */
+.home section + section{padding:clamp(3rem,8vw,5.5rem) 0}
+.band{background:var(--field);--line:rgba(255,255,255,.22);--muted:var(--dim);--ink:#F0EAE2}
+.maroon{--field:radial-gradient(90% 120% at 85% 0%,#7E1C34,#4A0E1D 70%);--accent:#FFC2CC;--dim:#E2B5BD}
+.army{--field:radial-gradient(90% 90% at 12% 0%,#586733,#2F381A 72%);--accent:#E1ECB4;--dim:#C6CFA6}
+.navy{--field:radial-gradient(90% 70% at 88% 0%,#24408F,#0E1B45 74%);--accent:#BDD0FF;--dim:#AFBDE4}
+.home h2.eyebrow{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--accent);margin:0 0 1.4rem}
+
+/* ---------- quotes: the night between two fields ---------- */
+.quote-band{padding:clamp(4rem,11vw,7rem) 0!important}
+.quote-band .narrow{max-width:40rem}
+.quote{font-family:var(--display);font-weight:600;font-style:italic;font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.18;color:var(--soft);text-align:center;margin:0;text-wrap:balance}
+.quote a{color:inherit;text-decoration:none}
+.quote a:hover{color:var(--accent)}
+
+/* The coda: the page closes on the line it opened with, set largest, under the point. */
+.coda{padding:clamp(9rem,26vw,14rem) 0 clamp(4rem,10vw,7rem)!important;background:radial-gradient(34rem 24rem at 50% clamp(5.6rem,16vw,8.7rem),rgba(108,63,209,.5),transparent 72%);background-repeat:no-repeat}
+.coda .quote{font-size:clamp(2.3rem,7vw,4rem);line-height:1.06;color:var(--strong)}
+
+/* ---------- working on now, and my purpose ---------- */
+.feature-card{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.feature-card .mark{display:block;line-height:0;justify-self:start}
+.feature-card img,.dax-mark{display:block;width:9.5rem;height:auto;max-width:100%}
+.feature-card img{background:#F3ECE1;border-radius:1.75rem;padding:1rem}
+.feature-title{font-family:var(--display);font-weight:600;font-size:clamp(3rem,10vw,5.6rem);line-height:.95;letter-spacing:-.02em;margin:0 0 .7rem;color:var(--strong)}
 .feature-title a{text-decoration:none}
-.feature-title a:hover{color:var(--orange)}
-.feature-date{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 1.1rem}
-.feature-lede{font-size:clamp(17px,2vw,19px);margin:0 0 1rem}
-.feature-links{
-  display:flex;flex-wrap:wrap;gap:.6rem .75rem;align-items:baseline;
-  font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 1.1rem;
+.feature-title a:hover{color:var(--accent)}
+.feature-date{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 1rem}
+.feature-lede{font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.55;margin:0 0 1.3rem;max-width:40rem}
+.feature-links{display:flex;flex-wrap:wrap;gap:0 1.5rem;font-family:var(--sans);font-size:16px;margin:0 0 .5rem}
+.feature-links a{color:var(--strong);padding:.6rem 0;text-decoration:underline;text-decoration-color:var(--muted)}
+.feature-links a:hover{color:var(--accent);text-decoration-color:currentColor}
+.feature-links span{display:none}
+.feature-tag{font-family:var(--display);font-weight:600;font-style:italic;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;color:var(--accent);margin:1.4rem 0 0}
+@media (min-width:800px){
+  .feature-card{grid-template-columns:auto minmax(0,1fr);gap:4.5rem;align-items:start}
+  .feature-card img,.dax-mark{width:15rem}
+  .navy .shell > .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3rem}
+  .navy .shell > .posts li,.home .series .posts li{border-top:1px solid var(--line);padding-top:1.3rem}
+  .series .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
 }
-.feature-links a{color:var(--strong);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:.1em}
-.feature-links a:hover{color:var(--orange);border-bottom-color:var(--orange)}
-.feature-links span{color:var(--line)}
-.feature-built{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
-.feature-tag{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--orange);margin:0}
 
-/* The Meta DAX mark: the DAX Foundation favicon, redrawn in this palette.
-   Ink tile, bone ring, and the centre dot in the accent. */
-.dax-mark{display:block;width:140px;height:140px;max-width:100%}
-.dax-tile{fill:var(--ink)}
-.dax-ring{fill:none;stroke:var(--bone);stroke-width:2}
-.dax-dot{fill:var(--orange);transition:r .25s ease}
+/* The Meta DAX mark: the DAX Foundation favicon, redrawn in this palette. */
+.dax-tile{fill:#1A2010}
+.dax-ring{fill:none;stroke:#F3ECE1;stroke-width:1.6}
+.dax-dot{fill:var(--lilac);transition:r .25s ease}
 .mark:hover .dax-dot{r:3}
 
-@media (max-width:600px){
-  .feature-card{flex-direction:column;gap:1.1rem;padding:1.5rem}
-  .feature-card img,.dax-mark{width:110px;height:auto}
-  .feature-links span{display:none}
-}
+/* ---------- a long list, folded; every line is still in the page ---------- */
+.fold{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:1.2rem 0 0}
+.fold summary{font-family:var(--sans);font-weight:600;font-size:1.05rem;color:var(--strong);padding:.95rem 0;cursor:pointer}
+.fold summary:hover{color:var(--accent)}
+.fold[open]{padding-bottom:1.2rem}
 
-/* ---------- initiatives: tile grid, the whole shape at a glance ---------- */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem;margin-top:.25rem}
-.tile{
-  display:flex;flex-direction:column;
-  background:var(--card);border:1px solid var(--line);border-radius:6px;
-  padding:1.4rem 1.5rem 1.6rem;
-  transition:border-color .2s ease,transform .2s ease;
-}
-.tile:hover{border-color:var(--orange);transform:translateY(-2px)}
-.tile.coming{border-style:dashed}
-.tile-kind{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--orange);margin:0 0 .55rem}
-.tile h3{font-family:var(--sans);font-weight:600;font-size:1.08rem;line-height:1.25;margin:0 0 .55rem;color:var(--strong)}
+/* ---------- initiatives: named large, one line each ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 3rem}
+.tile{border-top:1px solid var(--line);padding:1.3rem 0 1.7rem}
+.tile-kind{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 .15rem}
+.tile h3{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.08;margin:0 0 .5rem;color:var(--strong)}
 .tile h3 a{text-decoration:none}
-.tile h3 a:hover{color:var(--orange)}
-.tile p{font-size:.95rem;line-height:1.55;margin:0;color:var(--ink)}
-.tile .badge{
-  align-self:flex-start;margin-top:.9rem;
-  font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--orange);border:1px solid var(--orange);border-radius:3px;padding:.2rem .45rem;
-}
+.tile h3 a:hover{color:var(--accent)}
+.tile p:last-child{font-size:1rem;line-height:1.55;margin:0}
 
-/* ---------- writing, given real prominence ---------- */
-.posts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.5rem}
-.posts li{border-top:1px solid var(--line);padding-top:1.1rem}
-.posts li:first-child{border-top:none;padding-top:0}
-.posts a{font-family:var(--sans);font-weight:600;font-size:1.3rem;line-height:1.3;color:var(--strong);text-decoration:none;display:block}
-.posts a:hover{color:var(--orange)}
-.posts time{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
-.posts p{margin:.6rem 0 0;color:var(--muted)}
+/* ---------- writing ---------- */
+.posts{list-style:none;margin:0;padding:0}
+.posts li{border-top:1px solid var(--line);padding:1.3rem 0 1.5rem}
+.posts li:first-child{border-top:0;padding-top:0}
+.posts a{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.12;color:var(--strong);text-decoration:none;display:block;text-wrap:balance}
+.posts a:hover{color:var(--accent)}
+.posts time{display:block;font-family:var(--sans);font-size:15px;color:var(--muted);margin-top:.45rem}
+.posts p{margin:.6rem 0 0;max-width:44rem;font-size:1.02rem;line-height:1.55}
+.fold .posts a{font-size:1.5rem}
+.coffee{border-top:1px solid var(--line)}
 
-/* ---------- motion: all CSS, all off under prefers-reduced-motion ----------
-   On load the hero fades up in three beats and the rule draws itself. Below
-   the fold, each section rises as it enters the viewport (fully in by the time
-   its top edge is 180px up, a fixed distance, so a tall section does not sit
-   half-faded while it is being read) -- but only where the browser can drive
-   an animation from scroll. Anywhere else the @supports
-   block is skipped and the page is simply there, which is the right fallback:
-   nothing is ever hidden behind a script. */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero .rule{animation:draw .9s cubic-bezier(.2,.7,.2,1) .25s both}
-.hero .lede{animation:rise .8s cubic-bezier(.2,.7,.2,1) .35s both}
-@supports (animation-timeline: view()){
-  .hero ~ section{
-    animation:rise linear both;
-    animation-timeline:view();
-    animation-range:entry 0% entry 180px;
-  }
-}
+/* ---------- the through line ---------- */
+.thread{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.thread path{fill:none;stroke:var(--lilac);stroke-width:1.6;stroke-linecap:round}
+.thread .thread-glow{stroke:#8A5BEF;stroke-width:9;opacity:.2}
+.thread circle{fill:#F3EAFF;filter:drop-shadow(0 0 7px #B98CFF) drop-shadow(0 0 18px #8A5BEF)}
+
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .3s both}
+.hero .lede{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .7s both}
+.hero .doors{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) 1.2s both}
 </style>
