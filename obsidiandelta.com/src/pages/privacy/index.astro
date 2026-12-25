@@ -41,15 +41,22 @@ const updated = '24 December 2026';
     <p>When you register on the <a href="/partners/">partners page</a>, we collect what you type into the form: your organisation, contact details, where you work, the markets, languages and services you serve, and the tier you apply for. We use it for one purpose: to review your application and contact you about the partner program. We don't sell it, and we don't share it outside Obsidian Delta except with the processors below.</p>
     <p>We also store the time you sent it. We don't keep your network (IP) address or browser type with your registration. To stop spam we may check the submission with Cloudflare Turnstile and count requests from your network address; that count expires within an hour.</p>
 
+    <h2>Making a site in the studio</h2>
+    <p>Partners can make websites by talking to an AI assistant they connect to our studio. Your conversation stays between you and the company that makes your assistant; we receive what it sends to the studio to do what you ask.</p>
+    <p>The first time you sign in, we also register you as a partner, with your name, organisation, email address, phone number, country, province or region, and city. That is your partner registration, described above. In the studio we keep your email address, your name and registration number, when you asked for sign-in codes, when you last used it, which assistants you connected, and your sites: what is on them, up to 20 earlier versions, their web address, and Stripe's reference if you pay for one. We use this to sign you in, to make and publish your sites, to check that a site is paid for, and to email you before we delete an unused account.</p>
+    <p>To stop abuse we count sign-in tries and registrations from your network address. That count is deleted after a day. If you ask for a code and never register, we delete that after a day too. When you look for a web address, we ask the registry about that address without saying who is asking. Signing in and publishing may set a short-lived cookie needed for that step. We don't use it for tracking.</p>
+    <p>Anyone who has a site's preview link can see everything in the draft. Anyone who has its finishing link can publish it, so keep that one to yourself. When you publish, the site goes into your own Cloudflare account and everything in it is public, including lists that only assistants read. The access you give us is used once and never stored. If you pasted a token, delete it in Cloudflare afterwards.</p>
+    <p>You can delete a site, or everything the studio keeps about you, by telling your assistant to, or by asking us. If a monthly payment is running, ask us to stop it first. Stripe keeps its own record of payments. If you don't use the studio for 12 months, we delete your account and drafts, and we email you a month before. Our host can restore deleted storage for up to 30 days. What is in your own Cloudflare account stays until you delete it there, and your partner registration is separate: ask us to delete it.</p>
+
     <h2>The card check</h2>
     <p>Some tiers ask you to confirm a payment card. That step runs on Stripe's own secure page, and nothing is charged by the check. Stripe holds your card; we never see your full card number. In Stripe we can see the name on the card, the billing address, the card type, the last four digits, the expiry date and whether the check passed. We keep Stripe's reference for you and your place in your territory's queue.</p>
     <p>The card stays saved with Stripe until you ask us to remove it. It is charged only if you agree to a specific amount.</p>
 
     <h2>Who processes it for us</h2>
     <ul>
-      <li><strong>Cloudflare</strong> hosts this site and stores partner registrations.</li>
+      <li><strong>Cloudflare</strong> hosts this site and the studio, and stores partner registrations, studio accounts and draft sites.</li>
       <li><strong>Stripe</strong> runs the card check and any payment you choose to make.</li>
-      <li><strong>Resend</strong> delivers the notification email that tells us a registration arrived.</li>
+      <li><strong>Resend</strong> delivers the notification email that tells us a registration arrived, and the studio's sign-in codes and account notices.</li>
       <li><strong>Twilio</strong> carries phone calls and text messages.</li>
       <li><strong>Cloudflare Workers AI</strong> processes a call while it happens: it turns what you say into text, writes the liaison's answer and turns it into the voice you hear, using AI models that run on Cloudflare's own network. Under Cloudflare's terms for this service, the AI service itself does not keep what was said once each request is done, and does not use it to train AI models. What we keep ourselves is described under Calling us.</li>
     </ul>
