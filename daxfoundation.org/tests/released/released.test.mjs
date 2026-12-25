@@ -10,7 +10,7 @@ const visit = (path) => onRequest({
 });
 
 test('released pages and the files they load are served, still noindex', async () => {
-  for (const p of ['/gift/', '/metadax', '/metadax/', '/metadax/guide/', '/metadax/play/', '/privacy/', '/security/', '/_astro/a.css', '/robots.txt', '/version.json', '/.well-known/security.txt']) {
+  for (const p of ['/', '/?v=1', '/gift/', '/figures/front/card.jpg', '/metadax', '/metadax/', '/metadax/guide/', '/metadax/play/', '/privacy/', '/security/', '/_astro/a.css', '/robots.txt', '/version.json', '/.well-known/security.txt']) {
     const res = await visit(p);
     assert.equal(res.status, 200, p);
     assert.match(res.headers.get('X-Robots-Tag'), /noindex/);
@@ -18,7 +18,7 @@ test('released pages and the files they load are served, still noindex', async (
 });
 
 test('everything else still goes to the gift', async () => {
-  for (const p of ['/', '/home/', '/writing/', '/explain/skippy-dax/', '/about/', '/preview/', '/metadaxother/', '/metadax/epic', '/metadax/epic/', '/metadax/%65pic/', '/metadax//epic/', '/metadax/Epic/', '/sitemap.xml']) {
+  for (const p of ['/home/', '/writing/', '/explain/skippy-dax/', '/about/', '/preview/', '/metadaxother/', '/metadax/epic', '/metadax/epic/', '/metadax/%65pic/', '/metadax//epic/', '/metadax/Epic/', '/sitemap.xml']) {
     const res = await visit(p);
     assert.equal(res.status, 302, p);
     assert.equal(res.headers.get('Location'), '/gift/');

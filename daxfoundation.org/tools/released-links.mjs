@@ -7,8 +7,6 @@ import { isReleased } from '../lib-functions/released.js';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const SITE = 'https://daxfoundation.org';
-// "/" always leads somewhere public: the veil sends it to the gift.
-const open = (path) => path === '/' || isReleased(path);
 
 export function unlinkHidden(html, page) {
   let n = 0;
@@ -16,7 +14,7 @@ export function unlinkHidden(html, page) {
     const href = /\shref="([^"]*)"/.exec(attrs)?.[1];
     if (!href) return whole;
     const url = new URL(href.replace(/&#38;|&amp;/g, '&'), SITE + page);
-    if (url.origin !== SITE || open(url.pathname)) return whole;
+    if (url.origin !== SITE || isReleased(url.pathname)) return whole;
     n += 1;
     return `<span data-in-preview>${inner}</span>`;
   });

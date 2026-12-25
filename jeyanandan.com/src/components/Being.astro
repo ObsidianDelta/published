@@ -1,0 +1,210 @@
+---
+// The hero picture on the home page (2026-12-25, Jason: "can we go epic").
+//
+// "I'm a Being that just happens to be human", drawn: beaded threads of light in his three
+// colours (maroon, navy blue, army green) run away from the viewer into one purple light, turning
+// purple as they arrive, and a human being stands in that light. Scrolling walks you into it.
+//
+// Plain WebGL, no library, three draws a frame: the light (one full-screen shader), the beads
+// (points moved entirely by the vertex shader), the figure (a second shader, one small rectangle).
+// It stops when it is off screen, in a hidden tab, or paused. Under reduced motion it draws one
+// still frame. Without WebGL the picture below (/assets/being.jpg) stays, so nothing is ever blank.
+---
+<div class="being" id="being">
+  <canvas id="beingCanvas" aria-hidden="true"></canvas>
+  <button type="button" class="being-pause" id="beingPause" aria-label="Pause the moving picture" hidden>Pause</button>
+</div>
+
+<script is:inline>
+(function () {
+  var box = document.getElementById('being'), cv = document.getElementById('beingCanvas'), btn = document.getElementById('beingPause');
+  if (!box || !cv) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  if (!gl) return;
+
+  var HEAD = 'precision highp float;uniform vec2 uRes,uC;uniform float uS,uT,uIn,uDive;';
+  var NOISE = 'float h(float n){return fract(sin(n)*43758.5453);}' +
+    'float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}';
+  var QUAD = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+
+  // The light: p is in figure heights, y up, feet at -.5.
+  var LIGHT = HEAD + NOISE +
+    'vec3 light(vec2 p){' +
+    ' vec2 q=p-vec2(0.,.12);float d=length(q),a=atan(q.y,q.x);' +
+    ' float r=n1(a*7.+uT*.11)*n1(a*17.-uT*.17+40.);' +
+    ' float open=uIn*(1.+uDive*1.5);' +
+    ' vec3 c=vec3(.17,.075,.42)*exp(-d*1.25)*1.25;' +
+    ' c+=vec3(.42,.25,.82)*exp(-d*2.7)*.85;' +
+    ' c+=vec3(.85,.72,1.)*exp(-d*d*9.)*.8;' +
+    ' vec3 sky=vec3(.62,.05,.16)*smoothstep(-.1,1.,-q.x/(d+.2))+vec3(.06,.17,.62)*smoothstep(-.1,1.,q.x/(d+.2))+vec3(.26,.32,.06)*smoothstep(.25,1.,q.y/(d+.2));' +
+    ' float out_=smoothstep(.45,1.15,d);c=mix(c,c*.45,out_);' +
+    ' c+=sky*out_*exp(-d*.62)*(.35+1.1*r);' +
+    ' c+=mix(vec3(.55,.36,1.),sky*1.6+.06,out_)*r*exp(-d*1.15)*.75*smoothstep(.1,.6,d);' +
+    ' float R=.74;' +
+    ' c+=vec3(.73,.55,1.)*(exp(-abs(d-R)*150.)*.8+exp(-abs(d-R)*20.)*.22)*(.55+.45*n1(a*3.+uT*.3));' +
+    ' return c*open;}' +
+    'void main(){vec2 p=(gl_FragCoord.xy-uC)/uS;vec3 c=vec3(.022,.027,.062);' +
+    ' if(p.y>-.5)c+=light(p);' +
+    ' else{float k=-.5-p.y;vec2 m=vec2(p.x+sin(k*70./(1.+k*3.)-uT*1.6)*.02*(.3+k*2.),-.5+k*1.5);' +
+    '  c+=light(m)*.42*exp(-k*2.3);' +
+    '  c+=vec3(.6,.45,1.)*exp(-k*46.)*exp(-abs(p.x)*2.2)*.4*uIn;}' +
+    ' c+=(h(dot(gl_FragCoord.xy,vec2(12.98,78.23)))-.5)/170.;' +
+    ' gl_FragColor=vec4(c,1.);}';
+
+  // The figure: one distance field, so its edge can catch the light behind it.
+  var BODY = HEAD +
+    'float sm(float a,float b,float k){float x=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,x)-k*x*(1.-x);}' +
+    'float cone(vec2 p,vec2 a,vec2 b,float r1,float r2){vec2 v=b-a;float t=clamp(dot(p-a,v)/dot(v,v),0.,1.);return length(p-a-v*t)-mix(r1,r2,t);}' +
+    'float body(vec2 p){float b=sin(uT*.9)*.0022;float up=smoothstep(-.1,.3,p.y);p.x-=sin(uT*.35)*.004*up;' +
+    ' float d=length((p-vec2(.003,.440+b))*vec2(1.28,1.))-.056;' +
+    ' d=sm(d,length((p-vec2(.003,.405+b))*vec2(1.,1.))-.032,.02);' +
+    ' d=sm(d,cone(p,vec2(0.,.39),vec2(0.,.32),.023,.027),.014);' +
+    ' float t=cone(p,vec2(0.,.318+b),vec2(-.098,.283+b),.022,.027);' +
+    ' t=min(t,cone(p,vec2(0.,.318+b),vec2(.098,.283+b),.022,.027));' +
+    ' t=sm(t,cone(p,vec2(-.046,.25),vec2(-.026,.11),.060,.050),.03);' +
+    ' t=sm(t,cone(p,vec2(.046,.25),vec2(.026,.11),.060,.050),.03);' +
+    ' t=sm(t,cone(p,vec2(-.030,.03),vec2(.032,.03),.052,.052),.06);' +
+    ' d=sm(d,t,.035);' +
+    ' float al=sm(cone(p,vec2(-.106,.276+b),vec2(-.133,.13),.027,.0205),cone(p,vec2(-.133,.13),vec2(-.141,.0),.0205,.0125),.006);' +
+    ' al=sm(al,cone(p,vec2(-.142,-.018),vec2(-.137,-.052),.0135,.008),.018);' +
+    ' float ar=sm(cone(p,vec2(.106,.276+b),vec2(.138,.133),.027,.0205),cone(p,vec2(.138,.133),vec2(.151,.005),.0205,.0125),.006);' +
+    ' ar=sm(ar,cone(p,vec2(.152,-.013),vec2(.148,-.047),.0135,.008),.018);' +
+    ' d=sm(d,al,.012);d=sm(d,ar,.012);' +
+    ' float ll=sm(cone(p,vec2(-.041,.02),vec2(-.046,-.22),.049,.031),cone(p,vec2(-.046,-.22),vec2(-.050,-.45),.0305,.0205),.006);' +
+    ' ll=sm(ll,cone(p,vec2(-.053,-.478),vec2(-.070,-.488),.017,.011),.02);' +
+    ' float lr=sm(cone(p,vec2(.043,.02),vec2(.058,-.22),.049,.031),cone(p,vec2(.058,-.22),vec2(.071,-.45),.0305,.0205),.006);' +
+    ' lr=sm(lr,cone(p,vec2(.075,-.478),vec2(.097,-.488),.017,.011),.02);' +
+    ' return sm(d,min(ll,lr),.02);}' +
+    'void main(){vec2 p=(gl_FragCoord.xy-uC)/uS;float f=1.,k=0.;' +
+    ' if(p.y<-.5){k=-.5-p.y;p=vec2(p.x+sin(k*70./(1.+k*3.)-uT*1.6)*.012*(.3+k*3.),-.5+k*1.25);f=.62*exp(-k*2.6);}' +
+    ' float d=body(p),px=1.4/uS;' +
+    ' float a=smoothstep(px,-px,d);' +
+    ' vec3 c=vec3(.016,.014,.045)+vec3(.62,.44,1.)*exp(d*170.)*.8*smoothstep(-.6,.3,p.y);' +
+    ' float g=length(p-vec2(0.,.225));' +
+    ' c+=vec3(.95,.86,1.)*exp(-g*g*9000.)*(1.05+.25*sin(uT*.9))+vec3(.5,.3,1.)*exp(-g*26.)*.5;' +
+    ' float born=smoothstep(.25,.95,uIn);' +
+    ' gl_FragColor=vec4(c,a*f*born);}';
+
+  // The beads. aA: thread angle, radius, colour index, seed. aB: place on the thread, jitter.
+  var BEADV = 'attribute vec4 aA;attribute vec2 aB;uniform vec2 uRes,uC;uniform float uS,uT,uIn,uDive,uPx;uniform vec2 uLook;varying vec4 vC;' +
+    'void main(){float s=fract(aB.x+uT*(.018+.006*aA.w));float z=mix(11.,.42,pow(1.-s,1.7));' +
+    ' float a=aA.x+.55*sin(z*.33+aA.z*2.1+uT*.05)*smoothstep(12.,3.,z)+.05*sin(z*1.7+aA.w*6.3)*smoothstep(8.,2.,z);' +
+    ' float r=aA.y*(1.+.18*sin(z*.9+aA.w*9.+uT*.12));' +
+    ' vec2 p=vec2(cos(a),sin(a))*r/z*1.55;p*=1.+uDive*.9;p+=uLook*(.16/z);p.y+=.12*smoothstep(2.,9.,z);' +
+    ' if(p.y<-.5&&z>3.)p.y=mix(p.y,-.5,.35);' +
+    ' vec2 px=uC+p*uS;gl_Position=vec4(px/uRes*2.-1.,0.,1.);' +
+    ' float sz=uPx*(1.7+4.6/z)*(.75+.7*aB.y);gl_PointSize=clamp(sz,1.8,uPx*13.);' +
+    ' vec3 m=aA.z<.5?vec3(1.,.17,.30):(aA.z<1.5?vec3(.20,.42,1.):vec3(.56,.70,.24));' +
+    ' float home=smoothstep(2.6,8.5,z);' +
+    ' vec3 c=mix(m,vec3(.78,.6,1.),home);' +
+    ' float l=smoothstep(.42,1.1,z)*(1.-smoothstep(9.,11.,z))*(.5+.8*aB.y*aB.y)*mix(1.25,.38,home);' +
+    ' vC=vec4(c,l*(.25+.75*uIn));}';
+  var BEADF = 'precision mediump float;varying vec4 vC;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);' +
+    'gl_FragColor=vec4(vC.rgb*vC.a*(exp(-d*4.5)+.5*exp(-d*22.)),1.);}';
+
+  function prog(v, f) {
+    var p = gl.createProgram();
+    [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (x) {
+      var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s);
+    });
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+    p.u = {}; ['uRes', 'uC', 'uS', 'uT', 'uIn', 'uDive', 'uPx', 'uLook'].forEach(function (n) { p.u[n] = gl.getUniformLocation(p, n); });
+    return p;
+  }
+  var light = prog(QUAD, LIGHT), body = prog(QUAD, BODY), bead = prog(BEADV, BEADF);
+  if (!light || !body || !bead) return;
+
+  // Six ribbons, two of each colour, each a sheaf of threads lying close together.
+  var RIBBONS = [[2.62, 0], [.62, 1], [4.35, 2], [5.55, 0], [3.55, 1], [1.62, 2]], THREADS = 17, BEADS = 190, data = [], seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  RIBBONS.forEach(function (rb) {
+    for (var i = 0; i < THREADS; i++) {
+      var a = rb[0] + (i / THREADS - .5) * .62, r = .78 + .5 * i / THREADS + rnd() * .1, w = rnd();
+      for (var j = 0; j < BEADS; j++) data.push(a, r, rb[1], w, (j + rnd() * .5) / BEADS, rnd());
+    }
+  });
+  var count = data.length / 6;
+  var quadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  var beadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, beadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+
+  var W = 1, H = 1, dpr = 1, S = 1, cx = 0, cy = 0, t = 20, born = still ? 1 : 0, look = [0, 0], want = [0, 0], dive = 0;
+  function size() {
+    var r = box.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, r.width < 700 ? 2 : 1.5);
+    W = cv.width = Math.max(1, Math.round(r.width * dpr)); H = cv.height = Math.max(1, Math.round(r.height * dpr));
+    // CSS says where the figure stands: --fx, --fy (its middle, share of the box) and --fh (its height).
+    var st = getComputedStyle(box);
+    S = H * (parseFloat(st.getPropertyValue('--fh')) || .4);
+    cx = W * (parseFloat(st.getPropertyValue('--fx')) || .5);
+    cy = H * (1 - (parseFloat(st.getPropertyValue('--fy')) || .5));
+  }
+  function use(p) {
+    gl.useProgram(p);
+    var s = S * (1 + dive * .55), y = cy - look[1] * S * .012 - dive * S * .1;
+    gl.uniform2f(p.u.uRes, W, H); gl.uniform2f(p.u.uC, cx + look[0] * S * .02, y);
+    gl.uniform1f(p.u.uS, s); gl.uniform1f(p.u.uT, t);
+    gl.uniform1f(p.u.uIn, 1 - Math.pow(1 - born, 3)); gl.uniform1f(p.u.uDive, dive);
+    return [cx + look[0] * S * .02, y, s];
+  }
+  function quad(p) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    var a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(a);
+  }
+  function draw() {
+    gl.viewport(0, 0, W, H); gl.disable(gl.BLEND);
+    use(light); quad(light);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    use(bead); gl.uniform1f(bead.u.uPx, Math.max(1, S / 300)); gl.uniform2f(bead.u.uLook, look[0], look[1]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, beadBuf);
+    var a = gl.getAttribLocation(bead, 'aA'), b = gl.getAttribLocation(bead, 'aB');
+    gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(b); gl.vertexAttribPointer(b, 2, gl.FLOAT, false, 24, 16);
+    gl.drawArrays(gl.POINTS, 0, count); gl.disableVertexAttribArray(a); gl.disableVertexAttribArray(b);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var g = use(body);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(Math.floor(g[0] - g[2] * .26), Math.floor(g[1] - g[2] * 1.3), Math.ceil(g[2] * .52), Math.ceil(g[2] * 1.82));
+    quad(body); gl.disable(gl.SCISSOR_TEST);
+  }
+
+  var running = false, seen = true, held = false, raf = 0, last = 0, lost = false;
+  function loop(now) {
+    if (!running) return;
+    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    t += dt; born = Math.min(1, born + dt / 2.6);
+    look[0] += (want[0] - look[0]) * Math.min(1, dt * 3); look[1] += (want[1] - look[1]) * Math.min(1, dt * 3);
+    draw(); raf = requestAnimationFrame(loop);
+  }
+  function set() {
+    var go = seen && !document.hidden && !held && !still && !lost;
+    if (go && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
+    else if (!go && running) { running = false; cancelAnimationFrame(raf); }
+  }
+  size(); draw(); box.classList.add('is-live');
+  if (!still) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () { held = !held; btn.textContent = held ? 'Play' : 'Pause'; btn.setAttribute('aria-label', (held ? 'Play' : 'Pause') + ' the moving picture'); set(); });
+    window.addEventListener('scroll', function () { dive = Math.max(0, Math.min(1, window.scrollY / box.offsetHeight)); }, { passive: true });
+    window.addEventListener('pointermove', function (e) { want = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]; }, { passive: true });
+  }
+  cv.addEventListener('webglcontextlost', function () { lost = true; box.classList.remove('is-live'); set(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; set(); }).observe(box);
+  document.addEventListener('visibilitychange', set);
+  // Android Chrome fires resize as its address bar slides away; only a real change of size redraws.
+  window.addEventListener('resize', function () { var r = box.getBoundingClientRect(); if (Math.round(r.width * dpr) !== W || Math.round(r.height * dpr) !== H) { size(); if (!running) draw(); } });
+  set();
+})();
+</script>
+
+<style is:global>
+.being{position:absolute;inset:0;overflow:hidden;background:#06070f url(/assets/being.jpg) 50% 50%/cover no-repeat;--fx:.5;--fy:.5;--fh:.3}
+.being canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
+.being.is-live canvas{opacity:1}
+.being-pause{position:absolute;right:max(.6rem,env(safe-area-inset-right));top:.6rem;z-index:3;min-width:44px;min-height:44px;padding:0 .8rem;background:none;border:0;color:#CFC6E6;font:500 14px/1 var(--sans);cursor:pointer;opacity:.75}
+.being-pause:hover,.being-pause:focus-visible{opacity:1;color:#fff}
+</style>

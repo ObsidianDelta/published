@@ -4,6 +4,8 @@
 // paths: scripts/cf/research-preview-gate.mjs. Opening a page means changing both.
 //
 // 2026-12-22 (Jason: "let's release Metadax"): /metadax/ and the policies are out.
+// 2026-12-25 (Jason: a front page like obsidiandelta.com's): / is a page of its own again.
+const FRONT = '/';
 export const RELEASED = ['/gift/', '/metadax/', '/privacy/', '/security/'];
 
 // Inside a released section, but still in preview. /metadax/epic/ describes
@@ -21,6 +23,7 @@ export function isReleased(pathname) {
   let p;
   try { p = decodeURIComponent(pathname); } catch { return false; }
   p = p.replace(/\/{2,}/g, '/');
+  if (p === FRONT) return true;
   if (ASSET_FILES.includes(p) || ASSET_DIRS.some((d) => p.startsWith(d))) return true;
   if (HELD.some((d) => under(p.toLowerCase(), d))) return false;
   return RELEASED.some((d) => under(p, d));
