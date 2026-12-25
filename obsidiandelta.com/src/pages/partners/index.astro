@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 // /partners/ -- the Obsidian Delta partner program and a global registration form.
 //
 // Program (from state/cro/PRICE-BOOK-v1-20261218.md):
-//   Basic       free, any country; no-charge card check; listed after review.
+//   Basic       free, any country; no card and no credit check; listed after review.
 //   Certified   $990/yr; training, platform access, partner pricing, routed leads.
 //   Premier     founding seats per territory, "reserve a seat" (2026-12-23); first
 //               offer on leads, never "exclusive territory"; revenue share.
@@ -130,6 +130,17 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
         <li><strong>WebMCP out of the box.</strong> Every build exposes tools AI assistants can call, so your clients are ready for the way people are starting to search and buy.</li>
         <li><strong>Priced for your market.</strong> Global pricing bands mean the same platform is affordable whether you sell in Toronto, Lagos or Manila.</li>
         <li><strong>You own the relationship.</strong> You are the face to the client. We stay underneath, keeping the lights on.</li>
+      </ul>
+    </section>
+
+    <!-- What free means. Kept true by od-partner-register (no card check for basic) and od-partner-studio (PAYMENTS). -->
+    <section class="block" aria-labelledby="free-h">
+      <h2 id="free-h">Free means free</h2>
+      <ul class="why">
+        <li><strong>No card.</strong> The Basic tier never asks for one, so there is nothing for us to charge.</li>
+        <li><strong>No credit check.</strong> We don’t run one on you or your business.</li>
+        <li><strong>No quiet upgrade.</strong> Basic does not turn into a paid tier. You move up only if you ask to.</li>
+        <li><strong>No surprise charge.</strong> If you ever choose something that costs money, you see the exact amount and how often it is charged, and you approve it yourself on Stripe’s payment page.</li>
       </ul>
     </section>
 
