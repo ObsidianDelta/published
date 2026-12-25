@@ -160,12 +160,12 @@ const assumed = CELEB.filter((c) => c.assumed).map((c) => c.name);
 .hero{padding:clamp(2.5rem,7vw,4.5rem) 0 clamp(.5rem,2vw,1rem)}
 .hero .eyebrow{margin-bottom:1.1rem}
 .lede{font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.4;color:var(--strong);margin:0;max-width:44rem;text-wrap:balance}
-.lede em{font-style:italic;color:var(--orange)}
+.lede em{font-style:italic;color:var(--accent)}
 
 /* The generated line: the same quote band as the home page's rolling quotes. */
 .quote-band{padding:clamp(2.5rem,7vw,4.25rem) 0}
 .quote-band .narrow{max-width:38rem}
-.quote-band .narrow::before{content:"";display:block;width:22px;height:2px;background:var(--orange);margin:0 auto 1.15rem}
+.quote-band .narrow::before{content:"";display:block;width:22px;height:2px;background:var(--accent);margin:0 auto 1.15rem}
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.8vw,1.5rem);line-height:1.5;color:var(--soft);text-align:center;margin:0;text-wrap:balance}
 .quote.fade{animation:quotefade .7s ease both}
 @keyframes quotefade{from{opacity:0}to{opacity:1}}
@@ -174,7 +174,7 @@ const assumed = CELEB.filter((c) => c.assumed).map((c) => c.name);
 .controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.9rem 1.4rem;margin:1.5rem 0 0}
 button.big{
   font-family:var(--sans);font-weight:600;font-size:1.05rem;letter-spacing:.02em;
-  color:var(--paper);background:var(--orange);border:0;border-radius:6px;
+  color:var(--paper);background:var(--accent);border:0;border-radius:6px;
   padding:.8rem 1.9rem;cursor:pointer;
 }
 button.big:hover{background:var(--red)}
@@ -184,9 +184,9 @@ button.small{
   color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:4px;
   padding:.4rem .7rem;cursor:pointer;
 }
-button.small:hover{color:var(--orange);border-color:var(--orange)}
+button.small:hover{color:var(--accent);border-color:var(--accent)}
 .toggle{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:.45rem;cursor:pointer}
-.toggle input{accent-color:var(--orange);width:1rem;height:1rem;margin:0}
+.toggle input{accent-color:var(--accent);width:1rem;height:1rem;margin:0}
 .ladder{font-family:var(--sans);font-size:.9rem;line-height:1.5;color:var(--muted);text-align:center;margin:1.6rem 0 0}
 .ladder strong{color:var(--strong);font-weight:600}
 
@@ -197,18 +197,18 @@ h2.eyebrow::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
 .how{font-size:1rem;color:var(--muted);margin:0 0 .6rem}
 .how strong{color:var(--strong);font-weight:600}
 .count{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 1.5rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.copied{color:var(--orange)}
-.fav{color:var(--orange);font-style:normal}
+.copied{color:var(--accent)}
+.fav{color:var(--accent);font-style:normal}
 .group{margin:0 0 2rem}
-.group h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:0 0 .6rem}
+.group h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
 .group ol{list-style:none;margin:0;padding:0;counter-reset:line}
 .group li{border-top:1px solid var(--line);counter-increment:line}
 .group li:last-child{border-bottom:1px solid var(--line)}
 .group label{display:grid;grid-template-columns:auto 1.6rem 1fr;gap:.6rem;align-items:start;padding:.9rem 0;cursor:pointer}
 .group label::before{content:counter(line);font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:.35rem;grid-column:2}
-.group input{accent-color:var(--orange);width:1.1rem;height:1.1rem;margin:.3rem 0 0;grid-column:1}
+.group input{accent-color:var(--accent);width:1.1rem;height:1.1rem;margin:.3rem 0 0;grid-column:1}
 .group .text{font-family:var(--serif);font-style:italic;font-size:1.1rem;line-height:1.5;color:var(--ink);grid-column:3}
 .group li.is-fav .text{color:var(--strong)}
-.group label:hover .text{color:var(--orange)}
-.group input:checked ~ .text{color:var(--strong);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:.16em}
+.group label:hover .text{color:var(--accent)}
+.group input:checked ~ .text{color:var(--strong);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.16em}
 </style>
