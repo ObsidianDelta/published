@@ -20,7 +20,7 @@ Two pages carry the detail, and both are open now:
 
 Credentials matter, so here is our record. No promises, just the work, all of it already public.
 
-**Obsidian Delta, since 2017.** This is not a first attempt. We have shipped systems that businesses depend on for the better part of a decade.
+**Obsidian Delta, since 2015.** This is not a first attempt. We have shipped systems that businesses depend on for more than a decade.
 
 **Telephony at scale.** Our roots are in the phone. Delta Suite is our enterprise telephony platform for taxi dispatch, handling thousands of simultaneous calls. Delta Suite 2.0 added voice automation in 2022, built with Microsoft Research on 3CX; the company reports it cut the need for live call takers by up to 60%. That is the foundation under Phase 1 of the agency roadmap, the phone liaison: we have done telephony at scale, under load, for real operators, and we are bringing that to every business we build for.
 

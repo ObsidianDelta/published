@@ -48,7 +48,7 @@ That is the thing that was missing in 2011. It is also a precise description of 
 
 ## The decade of building infrastructure
 
-None of what came next looks like charity work. In 2015 our first product, Delta Suite, went live for the taxi industry — enterprise telephony, dispatch, call automation, its voice work forged in coordination with Microsoft Research. Obsidian Delta was incorporated in 2017. For years the work was voice automation for fleets, and then a platform rebuilt more than once.
+None of what came next looks like charity work. In 2015 our first product, Delta Suite, went live for the taxi industry — enterprise telephony, dispatch, call automation, its voice work forged in coordination with Microsoft Research. Obsidian Delta was incorporated that same year. For years the work was voice automation for fleets, and then a platform rebuilt more than once.
 
 But read the shape of it rather than the subject. The whole decade was spent learning how to make separate parties — a caller, a dispatcher, a fleet, a system acting on someone's behalf — coordinate reliably and leave a record of what each was bound to. That is the taxi problem and it is also, exactly, the corporate-social-synergy problem. The subject changed from giving to dispatch and the structure did not move an inch.
 

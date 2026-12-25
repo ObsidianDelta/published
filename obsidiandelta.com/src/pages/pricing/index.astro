@@ -140,7 +140,7 @@ const STRIP = [
 ];
 // Why trust us — ONLY facts already public on obsidiandelta.com and jeyanandan.com.
 const TRUST = [
-  ['Obsidian Delta, since 2017', 'Nearly a decade of shipped systems, not a first attempt.'],
+  ['Obsidian Delta, since 2015', 'More than a decade of shipped systems, not a first attempt.'],
   ['Telephony at scale', 'Delta Suite is our enterprise telephony platform for taxi dispatch, handling thousands of simultaneous calls. Delta Suite 2.0 added voice automation in 2022, built with Microsoft Research on 3CX; the company reports it cut the need for live call takers by up to 60%. This is the foundation under Phase 1, the phone liaison.'],
   ['On the record', 'First sponsor of the DAX Foundation. MetaDAX publishes open learning recipes with five live showcases. formaddie.com released 21 September 2026. Cloudflare granted us startup credits in December 2026. Our site and work are published in public and versioned on GitHub.'],
 ];
@@ -198,6 +198,7 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
          price on the page until Jason sets it; plain wording about him. -->
     <section class="block" aria-labelledby="principal-h">
       <h2 id="principal-h">Principal engagement</h2>
+      <img class="founder" src="/jason-jeyanandan.webp" width="96" height="96" loading="lazy" decoding="async" alt="Jason Jeyanandan" />
       <p class="lead">Some work needs the founder directly: the architecture of a whole system, a constraint review, or the design of a multi-location build. Jason Jeyanandan takes a small number of these engagements each quarter, by application. Each starts with a paid diagnostic run by the core team; the core team and partners carry the build after it. Priced per engagement, the same in every region. <a class="prose-link" href="mailto:jason@obsidiandelta.com?subject=Principal%20engagement">Apply for a seat</a>.</p>
     </section>
 
@@ -276,7 +277,7 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
           <tr><td>{label}<span class="src">{source}</span></td><td>{range}</td></tr>
         ))}
       </tbody></table>
-      <p class="lead small">Figures are published prices with sources in <code>state/cro/competitive/</code> (every number has a source URL and date, or is recorded as “not published”). Brand names stay off this page; we compare by category. Our strength is the combination, built for the medium and long term.</p>
+      <p class="lead small">Figures are published prices. We keep a source and a date for each one, and will share them if you ask. Brand names stay off this page; we compare by category. Our strength is the combination, built for the medium and long term.</p>
     </section>
 
     <!-- Need something we don't do? -->
@@ -340,6 +341,7 @@ const money = (n) => '$' + n.toLocaleString('en-CA');
     .block:first-of-type { border-top: none; }
     .block h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
     .lead { max-width: 66ch; color: var(--ash); margin: 12px 0 22px; }
+    .founder { display: block; border-radius: 50%; margin-top: 16px; }
     .lead.small { font-size: 14px; margin-top: 16px; }
     .prose-link { color: var(--orange); text-decoration: none; border-bottom: 1px solid var(--orange); }
     .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
