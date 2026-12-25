@@ -254,7 +254,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
 
         <fieldset>
           <legend>Consent</legend>
-          <label class="chk consent"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that Obsidian Delta may store the information above to review my application and contact me about the partner program. *</span></label>
+          <label class="chk consent"><input type="checkbox" name="consent" value="yes" required /> <span>I agree that Obsidian Delta may store the information above to review my application, run my partner account and contact me about the partner program. *</span></label>
           <p class="privacy">We use what you submit here only to review your application and to contact you about the partner program. We don’t sell it. We share it only with the companies that run this service for us, listed in our <a href="/privacy/">privacy notice</a>. Ask us any time to see or delete what you’ve sent.</p>
         </fieldset>
 
@@ -391,7 +391,9 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
               window.location.assign(data.card_check_url);
             } else if (data && data.ok) {
               status.className = 'form-status ok';
-              status.textContent = 'Thank you — your registration is in. We review every submission and reply to each one.';
+              status.textContent = 'Thank you, your registration is in. We read every one ourselves. ' + (data.told
+                ? 'We have just emailed you what happens next. If you don\u2019t see it, look in your spam folder.'
+                : 'When we say yes, you get an email with the steps to make your first website.');
               form.reset();
             } else {
               status.className = 'form-status err';
@@ -454,7 +456,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
           var box = ui.assistant('This page offers one tool, register_partner. It sends a real registration, so an assistant only runs it when the person says so. I have not run it.');
           ui.list(box, [
             { title: 'What it needs', what: ['The legal name of your organisation, a contact name, an email, a phone number, your country, and your consent.'] },
-            { title: 'What happens next', what: ['A person reads every registration and replies to each one.'] }
+            { title: 'What happens next', what: ['A person reads every registration and replies to each one. When we say yes, you get an email with the steps to make your first website.'] }
           ]);
           ui.actions(box, [ui.show('register-h', 'Fill in the form yourself')]);
         } });
