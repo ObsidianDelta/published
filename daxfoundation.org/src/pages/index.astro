@@ -1,60 +1,258 @@
 ---
-// 2026-11-08 (Jason, launch): the curtain IS the gift -- / opened straight into the
-// gift (the heart, the languages, the beeps) at /gift/.
+// The front page. 2026-12-25 (Jason: give daxfoundation.org the treatment obsidiandelta.com
+// got, "people go there and they get it", with epic visuals). Until now / sent every visitor
+// straight to the gift, which is unchanged at /gift/ and is the first button here.
+//
+// One canvas of light sits behind the page (src/lib/light/). It opens on a black hole with a
+// dot kept at its centre and a delta opening from it, and the same light then becomes each
+// idea as the reader scrolls. Without WebGL or JavaScript a still picture shows instead.
+//
+// Rules for the words:
+// - The DAX line is Jason's, verbatim, and the deploy checks for it.
+// - Ring, dot and delta follow state/foundation/MEANING.md.
+// - The three research lines and the "moving slowly" paragraph are the approved wording of
+//   "A note while we build" on /gift/. Who is behind it comes
+//   from the same note, shortened; his work outside the Foundation and the transfer stay there.
+// - Never non-profit, charity or registered. Link only to what is out of the preview.
+// - Black and white until Jason picks the Foundation's colours.
+import '../styles/tokens.css';
+
+const chairs = [
+  ['/metadax/homeschool/', 'You homeschool'],
+  ['/metadax/tutor/', 'You tutor'],
+  ['/metadax/teacher/', 'You teach a class'],
+  ['/metadax/trainer/', 'You train at work'],
+  ['/metadax/research/', 'You want the evidence'],
+];
+const title = 'DAX Foundation';
+const line = 'DAX: preservation and expansion of life, humanity, and consciousness.';
+const says = 'We research how people learn, feel and remember. What we make is free, and we share it in the open.';
+const card = 'https://daxfoundation.org/figures/front/card.jpg';
 ---
 <!doctype html>
-<html lang="en" data-countdown>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="od-no-beacon" content="1">
-<meta http-equiv="refresh" content="0; url=/gift/">
-<title>DAX Foundation</title>
-
+<title>{title}</title>
+<meta name="description" content={`${line} ${says}`}>
+<link rel="canonical" href="https://daxfoundation.org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DAX Foundation">
-<meta property="og:title" content="What does love sound like?">
-<meta property="og:description" content="A research project of the DAX Foundation. Discover what love sounds like, make your own, and share it.">
+<meta property="og:site_name" content={title}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={line}>
 <meta property="og:url" content="https://daxfoundation.org/">
-<meta property="og:image" content="https://daxfoundation.org/gift/og/preview.jpg">
+<meta property="og:image" content={card}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A card with the word &quot;love&quot; and a ring of musical notes. A research project of the DAX Foundation.">
+<meta property="og:image:alt" content="A ring of light around a dark centre, with one bright dot in the middle and a triangle of light opening below it.">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:locale:alternate" content="es_LA">
-<meta property="og:locale:alternate" content="pt_BR">
-<meta property="og:locale:alternate" content="de_DE">
-<meta property="og:locale:alternate" content="ru_RU">
-<meta property="og:locale:alternate" content="tr_TR">
-<meta property="og:locale:alternate" content="ar_AR">
-<meta property="og:locale:alternate" content="hi_IN">
-<meta property="og:locale:alternate" content="bn_BD">
-<meta property="og:locale:alternate" content="ta_IN">
-<meta property="og:locale:alternate" content="id_ID">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="sw_KE">
-<meta property="og:locale:alternate" content="yo_NG">
+<meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What does love sound like?">
-<meta name="twitter:description" content="A research project of the DAX Foundation. Discover, make your own, and share.">
-<meta name="twitter:image" content="https://daxfoundation.org/gift/og/preview.jpg">
-<meta name="twitter:image:alt" content="A card with the word &quot;love&quot; and a ring of musical notes. A research project of the DAX Foundation.">
-
-<style>
-  html,body{margin:0;height:100%;background:#000;color:#f2f2f2;
-    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  body{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px}
-  #d{font-size:clamp(1rem,3vw,1.6rem);max-width:34em;line-height:1.4;font-weight:400;opacity:.85}
-  #privz{position:fixed;left:-9999px;opacity:0}
-</style>
-<script is:inline>window.location.replace('/gift/');</script>
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={line}>
+<meta name="twitter:image" content={card}>
 </head>
 <body>
-<p id="d">DAX: preservation and expansion of life, humanity, and consciousness.</p>
-<a id="privz" href="/privacy/" tabindex="-1" aria-hidden="true">Privacy</a>
+{/* A shared creation is opened by the gift. Old links to one at / used to be forwarded there. */}
+<script is:inline>if (/^#x=/.test(location.hash) || /[?&]s=/.test(location.search)) location.replace('/gift/' + location.search + location.hash);</script>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="sky" aria-hidden="true"><canvas id="light"></canvas></div>
+
+<header class="top">
+  <a class="name" href="/" aria-current="page">DAX Foundation</a>
+  <nav aria-label="Site">
+    <a href="/gift/#app">Love studio</a>
+    <a href="/metadax/">Meta DAX</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" data-light="hole" aria-labelledby="dax">
+    <div class="say">
+      <h1 id="dax">{line}</h1>
+      <p class="lead">{says}</p>
+      <p class="go">
+        <a class="btn full" href="/gift/#app">Hear what love sounds like</a>
+        <a class="btn" href="/metadax/">Learn any subject, free</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="mark" data-light="mark" aria-label="What our mark means">
+    <p class="step"><span>The ring is the ground we all stand on.</span></p>
+    <p class="step"><span>The dot is a life. We keep it whole. <b>That is preservation.</b></span></p>
+    <p class="step"><span>The delta is everything that life can grow into. <b>That is expansion.</b></span></p>
+    <p class="step"><span>From the side they look like three things. Turn, and they are one.</span></p>
+  </section>
+
+  <section class="panel" data-light="sound" aria-labelledby="sound">
+    <div class="say">
+      <p class="kick">What we&rsquo;re researching</p>
+      <h2 id="sound">Sound</h2>
+      <p>A shared language of feeling, built with people from many cultures.</p>
+      <p class="go"><a class="btn" href="/gift/#app">Make your own sound of love</a></p>
+    </div>
+  </section>
+
+  <section class="panel" data-light="hand" aria-labelledby="movement">
+    <div class="say">
+      <p class="kick">What we&rsquo;re researching</p>
+      <h2 id="movement">Movement</h2>
+      <p>Gesture and motion as a way to learn and communicate, without giving up who you are.</p>
+      <p class="soon">In research preview</p>
+    </div>
+  </section>
+
+  <section class="panel" data-light="rings" aria-labelledby="memory">
+    <div class="say">
+      <p class="kick">What we&rsquo;re researching</p>
+      <h2 id="memory">Memory and culture</h2>
+      <p>Helping elders and communities keep their stories in their own words, attributable and theirs.</p>
+      <p class="soon">In research preview</p>
+    </div>
+  </section>
+
+  <section class="panel learn" data-light="world" aria-labelledby="learning">
+    <div class="say">
+      <p class="kick">Meta DAX, open now</p>
+      <h2 id="learning">Every human being. Any subject. Any domain. Free, forever.</h2>
+      <p>Our initiative of universal learning. Anyone a step ahead can be a guide; everyone is a learner. These are early experiments, not a final product.</p>
+      <ul class="chairs" aria-label="Pick your chair">
+        {chairs.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" data-light="out" aria-label="Who is behind this, and how we work">
+    <div class="who">
+      <img src="/figures/front/jason-jeyanandan.jpg" width="960" height="1200" alt="Jason Jeyanandan, looking straight at the camera." loading="lazy" decoding="async">
+      <div class="say">
+        <p class="kick">Who&rsquo;s behind it</p>
+        <h2>Jason Jeyanandan</h2>
+        <p>He is serving as the Foundation&rsquo;s interim principal while it is set up. His focus: how new technologies can be researched with accountability and responsibility.</p>
+      </div>
+    </div>
+    <div class="say">
+      <h2 id="how">Moving slowly, in public</h2>
+      <p>The DAX Foundation is newly established. Before we ask anyone to trust us, we are putting the basics in place properly: verified identity, strict email authentication on this domain, and privacy and security built into how things work, not promised afterwards.</p>
+      <p>Everything is a research preview: unfinished on purpose, and shared so it can be held accountable from the start.</p>
+      <ul class="rows">
+        <li><a href="/gift/">A note while we build</a><span>Where things stand, and what&rsquo;s next</span></li>
+        <li><a href="/metadax/research/">The research and its results</a><span>What worked, and what didn&rsquo;t</span></li>
+        <li><a href="https://github.com/daxfoundation/constraint-protocol" rel="noopener">The Constraint Protocol</a><span>A way for people, companies and software to say in advance what they will not do, and be checked against it. A public working draft</span></li>
+        <li><a href="https://www.obsidiandelta.com/" rel="noopener">Obsidian Delta</a><span>The Foundation&rsquo;s first sponsor, and its cognition provider. It donated Meta DAX, and the Foundation holds the intellectual property</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>DAX Foundation</span>
+  <span><a href="/privacy/">Privacy</a> <a href="/security/">Security</a> <a href="https://github.com/ObsidianDelta/published/tree/main/daxfoundation.org" rel="noopener">Versioned, in public</a></span>
+</footer>
+<button class="hold" id="hold" type="button" aria-pressed="false" aria-label="Pause the moving picture" hidden></button>
+
+<script>
+  import { start } from '../lib/light/front.js';
+  const root = document.documentElement;
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-light]')].map((el) => ({ el, kind: el.dataset.light }));
+  const light = start(document.getElementById('light') as HTMLCanvasElement, { sections, texts: [...document.querySelectorAll<HTMLElement>('.hero .say, .step span, .panel .say')], button: document.getElementById('hold') });
+  if (light) root.classList.add('lit');
+  // "Moment" links in checks and stills: /?t=30 holds the picture at second 30.
+  const t = new URLSearchParams(location.search).get('t');
+  if (light && t) light.seek(Number(t) || 0);
+</script>
+
+<style is:global>
+  html { background: #000; color: #f4f4f4; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font: 400 1.0625rem/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: inherit; text-underline-offset: .25em; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+</style>
+<style>
+  .skip { position: absolute; left: -999px; z-index: 9; }
+  .skip:focus { left: 16px; top: 12px; background: #fff; color: #000; padding: 8px 14px; }
+
+  .sky { position: fixed; inset: 0; height: 100lvh; background: #000 url('/figures/front/still-wide.jpg') center / cover no-repeat; }
+  @media (max-aspect-ratio: 1/1) { .sky { background-image: url('/figures/front/still-tall.jpg'); } }
+  .sky canvas { display: block; width: 100%; height: 100%; opacity: 0; }
+  :global(.lit) .sky { background-image: none; }
+  :global(.lit) .sky canvas { opacity: 1; animation: dawn 1.8s ease-out; }
+  @keyframes dawn { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { :global(.lit) .sky canvas { animation: none; } }
+
+  .top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding: 20px clamp(20px, 4vw, 56px); }
+  .name { font-size: .9375rem; font-weight: 600; text-decoration: none; }
+  .top nav { display: flex; gap: 20px; font-size: .9375rem; }
+  .top nav a { text-decoration: none; color: #d2d2d2; padding-block: 6px; }
+  .top nav a:hover { color: #fff; text-decoration: underline; }
+
+  main { position: relative; z-index: 1; }
+  section { box-sizing: border-box; }
+  .hero, .panel { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px clamp(20px, 4vw, 56px) clamp(64px, 9svh, 96px); }
+  .panel { min-height: 150svh; }
+  /* One more half screen after the words: the fall toward the hole. */
+  .hero { min-height: 160svh; padding-bottom: calc(60svh + clamp(64px, 9svh, 96px)); }
+  @media (min-aspect-ratio: 1/1) { .panel:not([data-light='sound']) { padding-bottom: 26svh; } .panel .say { max-width: min(36rem, 44vw); } }
+  .say { max-width: 36rem; text-shadow: 0 0 18px #000, 0 0 4px #000; }
+  .say > * { margin: 0; }
+  .say > * + * { margin-top: 1rem; }
+  h1, h2 { font-weight: 300; letter-spacing: -.02em; text-wrap: balance; }
+  h1 { font-size: clamp(1.8rem, 1.3rem + 2vw, 3.1rem); line-height: 1.12; }
+  h2 { font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem); line-height: 1.05; }
+  .hero .say { max-width: 54rem; margin-inline: auto; text-align: center; }
+  .lead { font-size: clamp(1.0625rem, 1rem + .4vw, 1.3125rem); max-width: 36rem; color: #e2e2e2; }
+  .hero .lead { margin-inline: auto; }
+  .kick { font-size: .9375rem; color: #c4c4c4; }
+  .kick + h2 { margin-top: .35rem; }
+  .soon { color: #b4b4b4; font-size: .9375rem; }
+
+  .go { display: flex; flex-wrap: wrap; gap: 12px; padding-top: .5rem; }
+  .hero .go { justify-content: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 1px solid rgb(255 255 255 / .55); border-radius: 999px; background: rgb(0 0 0 / .55); text-decoration: none; text-shadow: none; font-weight: 500; transition: background .2s, color .2s; }
+  .btn:hover { background: #fff; color: #000; }
+  .btn.full { background: #fff; color: #000; border-color: #fff; }
+  .btn.full:hover { background: #d8d8d8; }
+
+  /* Four lines, one screen each, over the mark coming together. */
+  .mark { padding-bottom: 30svh; }
+  .step { margin: 0; min-height: 105svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 clamp(20px, 4vw, 56px) 16svh; box-sizing: border-box; text-align: center; }
+  .step span { max-width: 24em; font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.35rem); line-height: 1.25; font-weight: 300; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 0 18px #000, 0 0 4px #000; }
+  .step b { font-weight: 600; display: block; }
+
+  .learn .say { max-width: min(40rem, 100%); }
+  @media (min-aspect-ratio: 1/1) { .learn .say { max-width: min(38rem, 44vw); } }
+  .learn h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); line-height: 1.1; }
+  .chairs { list-style: none; padding: .5rem 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chairs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / .4); border-radius: 999px; background: rgb(0 0 0 / .6); text-decoration: none; text-shadow: none; }
+  .chairs a:hover { background: #fff; color: #000; }
+
+  .close { min-height: 100svh; padding: 28svh clamp(20px, 4vw, 56px) 72px; display: grid; justify-content: center; grid-template-columns: minmax(0, 52rem); gap: 18svh; }
+  .close .say { max-width: none; }
+  .who { display: grid; gap: 1.5rem 3rem; align-items: center; }
+  .who img { display: block; width: 100%; max-width: 24rem; height: auto; margin-inline: auto; -webkit-mask-image: var(--fade); mask-image: var(--fade); --fade: radial-gradient(ellipse 50% 50% at 52% 50%, #000 62%, transparent 100%); }
+  @media (min-width: 44rem) { .who { grid-template-columns: 5fr 6fr; } }
+  .close h2 { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); }
+  .close p { color: #e2e2e2; }
+  .rows { list-style: none; padding: 1.25rem 0 0; }
+  .rows li { padding: 1rem 0; border-top: 1px solid rgb(255 255 255 / .22); display: grid; gap: .15rem 2rem; }
+  .rows a { font-size: 1.1875rem; font-weight: 500; }
+  .rows span { color: #c4c4c4; font-size: .9375rem; }
+  @media (min-width: 44rem) { .rows li { grid-template-columns: 1fr 1fr; align-items: baseline; } }
+
+  .foot { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 20px clamp(20px, 4vw, 56px) 80px; font-size: .9375rem; color: #c4c4c4; background: #000; }
+  .foot a { margin-right: 16px; display: inline-block; padding-block: 6px; }
+  .hold { position: fixed; z-index: 3; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); background: #000; cursor: pointer; }
+  .hold[hidden] { display: none; }
+  .hold::before { content: ""; display: block; box-sizing: border-box; width: 12px; height: 14px; margin: auto; border: solid #e2e2e2; border-width: 0 4px; }
+  .hold[aria-pressed="true"]::before { width: 0; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #e2e2e2; translate: 1px; }
+  .hold:hover { border-color: #fff; }
+</style>
 </body>
 </html>
