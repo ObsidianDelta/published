@@ -1,7 +1,7 @@
 # jeyanandan.com. A personal site: an introduction, the writing, and one
 # outbound link to ko-fi.com. Nothing is submitted, and the only thing embedded
-# is YouTube video in the writing (see FRAMES below). Fonts are the system's,
-# there is no CDN, and the only third-party script is the analytics beacon
+# is YouTube video in the writing (see FRAMES below). Fonts are the system's
+# plus one self-hosted face in /fonts/, there is no CDN, and the only third-party script is the analytics beacon
 # (see ANALYTICS below). img-src allows data: for the one-byte inline favicon in
 # Base.astro.
 #
