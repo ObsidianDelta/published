@@ -57,6 +57,13 @@ import { ROLLING, FUNNY_BAG } from './_quotes.js';
 //   - NOTHING was removed. Two long lists fold (what Meta DAX has built so far, and the posts
 //     after the newest three); both are plain <details>, so every link is still in the page.
 //
+// 2026-12-25, second round (Jason: "a magnitude greater", and "a riff off Leonardo da Vinci's
+// human being ... palms should be out"): the picture now runs behind the whole page. It is one
+// 3D figure; each section names a view of him in data-view and the camera travels between them:
+// his open palm for what is being worked on now, the heart for the purpose, the mind for the
+// writing. The fields of colour open onto it (above the words on a phone, beside them on a wide
+// screen). Where the picture cannot move, html has the class `flat` and the fields are solid.
+//
 // THE WRITING LIST IS GENERATED. It reads listedPosts (and fullTitle,
 // formatDate) from ./_posts.js, the same module /blog/ and /sitemap.xml
 // read, so an unlisted post (fuckarian, the-constraint) cannot appear here
@@ -106,11 +113,12 @@ const earlier = listedPosts.slice(3);
 <Base
   title="Jason Jeyanandan"
   description="I'm a Being that just happens to be human."
-  image="/og-being.jpg"
+  image="/og-vitruvian.jpg"
   night
 >
+  <Being />
   <main class="home">
-  <section class="hero"><Being /><div class="shell">
+  <section class="hero" data-view="hero"><div class="shell">
     <div class="hero-name">
     <h1>Jason <span>Jeyanandan</span></h1>
     <p class="lede">I'm a <a class="be" href="https://github.com/ObsidianDelta/Fuckery/blob/main/FUCKERY.md#45-be-be-ing-and-the--ing" title="BE: the ground state (Fuckery v0.51, section 4.5)"><strong>Be</strong></a><a class="ing" href="https://github.com/ObsidianDelta/Fuckery/blob/main/FUCKERY.md#65-consciousness-as-governance" title="The -ing: consciousness, the choosing of your own constraints (Fuckery v0.51, section 6.5)"><em>ing</em></a> that just happens to be human.</p>
@@ -122,7 +130,7 @@ const earlier = listedPosts.slice(3);
     </nav>
   </div></section>
 
-  <section class="band maroon" id="now"><div class="shell">
+  <section class="band maroon" id="now" data-view="palm"><div class="shell">
     <h2 class="eyebrow">Working on now</h2>
     <div class="feature-card">
       <a class="mark" href="https://formaddie.com"><img src="/assets/formaddie-bristlecone.png" width="140" height="145" alt="formaddie.com" /></a>
@@ -143,7 +151,7 @@ const earlier = listedPosts.slice(3);
     ))}
   </div></section>
 
-  <section class="band army" id="purpose"><div class="shell">
+  <section class="band army" id="purpose" data-view="heart"><div class="shell">
     <h2 class="eyebrow">My purpose</h2>
     <div class="feature-card">
       <a class="mark" href="/blog/meta-dax/" aria-label="Meta DAX"><svg class="dax-mark" viewBox="0 0 32 32" width="140" height="140" aria-hidden="true" focusable="false"><rect class="dax-tile" width="32" height="32" rx="6"/><circle class="dax-ring" cx="16" cy="16" r="8.5"/><circle class="dax-dot" cx="16" cy="16" r="2"/></svg></a>
@@ -167,7 +175,7 @@ const earlier = listedPosts.slice(3);
     ))}
   </div></section>
 
-  <section id="initiatives"><div class="shell">
+  <section class="open" id="initiatives" data-view="rings"><div class="shell">
     <h2 class="eyebrow">Initiatives</h2>
     <div class="tiles">
       <div class="tile">
@@ -203,7 +211,7 @@ const earlier = listedPosts.slice(3);
   </div></section>
 
   {listedPosts.length > 0 && (
-    <section class="band navy" id="writing"><div class="shell">
+    <section class="band navy" id="writing" data-view="mind"><div class="shell">
       <h2 class="eyebrow">Writing</h2>
       <ul class="posts">
         {newest.map((p) => (
@@ -234,7 +242,7 @@ const earlier = listedPosts.slice(3);
     <p class="quote">"Wealth is not how much money I have. It is how happy and well off the people I love are."</p>
   </div></section>
 
-  <section class="series"><div class="shell">
+  <section class="open series" data-view="above"><div class="shell">
     <h2 class="eyebrow">Four series, October 2026</h2>
     <ul class="posts">
       <li>
@@ -257,11 +265,11 @@ const earlier = listedPosts.slice(3);
     <p>All of it: <a href="https://daxfoundation.org/writing/" rel="noopener">daxfoundation.org/writing/</a> and <a href="https://www.obsidiandelta.com/blog/" rel="noopener">obsidiandelta.com/blog/</a></p>
   </div></section>
 
-  <section class="coffee"><div class="shell narrow">
+  <section class="open coffee"><div class="shell narrow">
     <p>If any of this is useful to you, <a href="https://ko-fi.com/jeyanandan">buy me a coffee</a>, or a monthly one. If it's Meta DAX you want to keep going, <a href="https://github.com/sponsors/ObsidianDelta">sponsor it on GitHub</a>. It goes to me: this is my personal site — not the Foundation and not the company.</p>
   </div></section>
 
-  <section class="quote-band coda"><div class="shell narrow">
+  <section class="quote-band coda" data-view="coda"><div class="shell narrow">
     <p class="quote">"I am a being that just happens to be human."</p>
   </div></section>
   </main>
@@ -300,14 +308,16 @@ const earlier = listedPosts.slice(3);
       svg.appendChild(glow); svg.appendChild(line); svg.appendChild(tip); main.appendChild(svg);
       var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function build() {
-        var w = main.clientWidth, h = main.scrollHeight, pad = parseFloat(getComputedStyle(main.querySelector('.shell')).paddingLeft);
+        var w = main.clientWidth, h = main.offsetHeight, pad = parseFloat(getComputedStyle(main.querySelector('.shell')).paddingLeft);
         var text = Math.min(w, 1120), edge = Math.max(9, (w - text) / 2 + pad * .42), L = edge, R = w - edge;
         svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
         var y = hero.offsetHeight, x = L, d = 'M' + x + ' ' + y, side = 0;
         main.querySelectorAll('.hero ~ section').forEach(function (s) {
           var top = s.offsetTop, gap = Math.min(26, parseFloat(getComputedStyle(s).paddingTop) * .45);
           if (s === coda) {
-            var end = top + parseFloat(getComputedStyle(s).paddingTop) * .62;
+            var vh = innerHeight, heart = w > vh * 1.02 ? .262 : .37 - .175 / Math.max(2, 1.42 * vh / w);
+            // in the moving picture, his heart; where it is still, the point above the line
+            var end = document.documentElement.classList.contains('flat') ? top + parseFloat(getComputedStyle(s).paddingTop) * .62 : document.documentElement.scrollHeight - vh * (1 - heart);
             d += 'L' + x + ' ' + (top - gap) + 'C' + x + ' ' + (top + gap) + ' ' + w / 2 + ' ' + (top - gap * .5) + ' ' + w / 2 + ' ' + end;
           } else if (s.classList.contains('quote-band')) {
             var to = side ? L : R; side = 1 - side;
@@ -341,7 +351,8 @@ const earlier = listedPosts.slice(3);
 .roll .quote.fade{animation:quotefade .7s ease both}
 @keyframes quotefade{from{opacity:0}to{opacity:1}}
 
-.home{position:relative;overflow-x:clip}
+.home{position:relative;z-index:1;overflow-x:clip}
+.night footer{position:relative;z-index:1;margin:0;background:var(--sky)}
 .home section{position:relative}
 .home .shell{position:relative;z-index:1}
 .home p:last-child{margin-bottom:0}
@@ -349,11 +360,10 @@ const earlier = listedPosts.slice(3);
 .home strong{font-weight:600;color:var(--strong)}
 
 /* ---------- the first screen ----------
-   The picture fills it. Name at the top (left, on a wide screen), the figure in the clear,
-   the three doors along the bottom. --fx/--fy/--fh tell the picture where to stand him. */
-.hero{height:100vh;height:100svh;min-height:610px;max-height:1200px;color:var(--strong)}
-.hero .being{--fx:.5;--fy:.535;--fh:.30}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;pointer-events:none;background:linear-gradient(transparent,rgba(6,7,15,.82) 52%,var(--sky))}
+   Name at the top (left, on a wide screen), the figure in the clear, the doors along the bottom. */
+.hero{height:100vh;height:100svh;min-height:620px;color:var(--strong)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:44%;pointer-events:none;background:linear-gradient(transparent,rgba(6,7,15,.72) 60%,rgba(6,7,15,.86))}
+.flat .hero::after{background:linear-gradient(transparent,var(--sky) 90%)}
 .hero > .shell{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(2.2rem,6vh,4.5rem);padding-bottom:1.1rem;pointer-events:none}
 .hero > .shell a{pointer-events:auto}
 .hero h1{font-size:clamp(3.5rem,17.5vw,5.4rem);line-height:.9;letter-spacing:-.025em;margin:0 0 1rem;text-shadow:0 0 34px rgba(6,7,15,.75)}
@@ -371,38 +381,59 @@ const earlier = listedPosts.slice(3);
 .doors a:hover b{color:var(--accent)}
 .d-army{--c:#8A9C4C}.d-maroon{--c:#C23A55}.d-navy{--c:#4A6FDB}
 @media (min-width:800px){
-  .hero .being{--fx:.69;--fy:.47;--fh:.54}
-  .hero::after{height:34%}
+  .hero::after{height:30%}
   .hero > .shell{padding-top:clamp(3rem,13vh,9rem);padding-bottom:2rem}
   .hero h1{font-size:clamp(5rem,9.6vw,8.6rem);margin-bottom:1.5rem}
   .lede{font-size:clamp(1.4rem,2vw,1.8rem);max-width:24ch}
   .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
 }
 
-/* ---------- the fields of colour ---------- */
+/* ---------- the fields of colour ----------
+   Each opens onto the picture: above the words on a phone, beside them on a wide screen. */
 .home section + section{padding:clamp(3rem,8vw,5.5rem) 0}
-.band{background:var(--field);--line:rgba(255,255,255,.22);--muted:var(--dim);--ink:#F0EAE2}
-.maroon{--field:radial-gradient(90% 120% at 85% 0%,#7E1C34,#4A0E1D 70%);--accent:#FFC2CC;--dim:#E2B5BD}
-.army{--field:radial-gradient(90% 90% at 12% 0%,#586733,#2F381A 72%);--accent:#E1ECB4;--dim:#C6CFA6}
-.navy{--field:radial-gradient(90% 70% at 88% 0%,#24408F,#0E1B45 74%);--accent:#BDD0FF;--dim:#AFBDE4}
+.band{--muted:var(--dim);--ink:#F4EFE8;--line:rgba(255,255,255,.24)}
+.maroon{--rgb:74,14,30;--lit:118,24,48;--accent:#FFC2CC;--dim:#EBC3CA}
+.army{--rgb:44,53,23;--lit:80,95,44;--accent:#E1ECB4;--dim:#D3DCB4}
+.navy{--rgb:13,26,68;--lit:30,56,130;--accent:#BDD0FF;--dim:#C0CCEC}
+.home .band{padding-top:56vh;padding-top:56svh;padding-bottom:20vh}
+.band::before,.open::before{content:"";position:absolute;inset:0}
+.band::before{background:linear-gradient(rgba(var(--rgb),0) 0,rgba(var(--rgb),.12) 24svh,rgba(var(--rgb),.93) 54svh,rgba(var(--lit),.95) 70svh,rgba(var(--rgb),.97) calc(100% - 18vh),rgba(var(--rgb),0))}
+.home .open{padding-top:18vh;padding-bottom:18vh}
+.open::before{background:linear-gradient(transparent,rgba(6,7,15,.78) 14vh,rgba(6,7,15,.78) calc(100% - 14vh),transparent)}
+.flat .band::before,.flat .open::before{display:none}
+.flat .home section + section{padding-top:clamp(3rem,8vw,5.5rem);background:var(--sky)}
+.flat .home .band{background:radial-gradient(90% 100% at 85% 0%,rgb(var(--lit)),rgb(var(--rgb)) 70%)}
+@media (min-width:800px){
+  .home .band{min-height:120vh;display:flex;align-items:center;padding:20vh 0}
+  .flat .home .band{min-height:0;padding:6rem 0}
+  .band::before{-webkit-mask:linear-gradient(transparent,#000 16vh,#000 calc(100% - 16vh),transparent);mask:linear-gradient(transparent,#000 16vh,#000 calc(100% - 16vh),transparent);background:linear-gradient(90deg,rgba(var(--rgb),.96) 0,rgba(var(--lit),.90) 42%,rgba(var(--rgb),.42) 62%,rgba(var(--rgb),0) 80%)}
+  .army::before{background:linear-gradient(270deg,rgba(var(--rgb),.96) 0,rgba(var(--lit),.90) 42%,rgba(var(--rgb),.42) 62%,rgba(var(--rgb),0) 80%)}
+  .band > .shell{width:100%}
+  .band .shell > *{max-width:33rem}
+  .army .shell > *{margin-left:auto}
+  .home .army h2.eyebrow{width:33rem;margin-left:auto}
+}
 .home h2.eyebrow{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.1;letter-spacing:0;text-transform:none;color:var(--accent);margin:0 0 1.4rem}
 
 /* ---------- quotes: the night between two fields ---------- */
-.quote-band{padding:clamp(4rem,11vw,7rem) 0!important}
+.quote-band{padding:32vh 0!important;background:linear-gradient(rgba(6,7,15,.0),rgba(6,7,15,.62) 34%,rgba(6,7,15,.62) 66%,rgba(6,7,15,0))}
+.flat .home .quote-band{padding:clamp(4rem,11vw,7rem) 0!important}
 .quote-band .narrow{max-width:40rem}
-.quote{font-family:var(--display);font-weight:600;font-style:italic;font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.18;color:var(--soft);text-align:center;margin:0;text-wrap:balance}
+.quote{text-shadow:0 0 22px rgba(6,7,15,.9);font-family:var(--display);font-weight:600;font-style:italic;font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.18;color:var(--soft);text-align:center;margin:0;text-wrap:balance}
 .quote a{color:inherit;text-decoration:none}
 .quote a:hover{color:var(--accent)}
 
-/* The coda: the page closes on the line it opened with, set largest, under the point. */
-.coda{padding:clamp(9rem,26vw,14rem) 0 clamp(4rem,10vw,7rem)!important;background:radial-gradient(34rem 24rem at 50% clamp(5.6rem,16vw,8.7rem),rgba(108,63,209,.5),transparent 72%);background-repeat:no-repeat}
+/* The coda: he stands whole again, and the page closes on the line it opened with. */
+.home .coda{min-height:100vh;min-height:100svh;padding:0 0 9vh!important;display:flex;align-items:flex-end;background:linear-gradient(transparent 58%,rgba(6,7,15,.8) 82%,var(--sky))}
+.flat .home .coda{min-height:0;padding:clamp(9rem,26vw,14rem) 0 clamp(4rem,10vw,7rem)!important;background:radial-gradient(34rem 24rem at 50% clamp(5.6rem,16vw,8.7rem),rgba(108,63,209,.5),transparent 72%) no-repeat var(--sky)}
+.coda > .shell{width:100%}
 .coda .quote{font-size:clamp(2.3rem,7vw,4rem);line-height:1.06;color:var(--strong)}
 
 /* ---------- working on now, and my purpose ---------- */
 .feature-card{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
 .feature-card .mark{display:block;line-height:0;justify-self:start}
-.feature-card img,.dax-mark{display:block;width:9.5rem;height:auto;max-width:100%}
-.feature-card img{background:#F3ECE1;border-radius:1.75rem;padding:1rem}
+.feature-card img,.dax-mark{display:block;width:7.5rem;height:auto;max-width:100%}
+.feature-card img{background:#F3ECE1;border-radius:1.4rem;padding:.8rem}
 .feature-title{font-family:var(--display);font-weight:600;font-size:clamp(3rem,10vw,5.6rem);line-height:.95;letter-spacing:-.02em;margin:0 0 .7rem;color:var(--strong)}
 .feature-title a{text-decoration:none}
 .feature-title a:hover{color:var(--accent)}
@@ -414,11 +445,8 @@ const earlier = listedPosts.slice(3);
 .feature-links span{display:none}
 .feature-tag{font-family:var(--display);font-weight:600;font-style:italic;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;color:var(--accent);margin:1.4rem 0 0}
 @media (min-width:800px){
-  .feature-card{grid-template-columns:auto minmax(0,1fr);gap:4.5rem;align-items:start}
-  .feature-card img,.dax-mark{width:15rem}
-  .navy .shell > .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3rem}
-  .navy .shell > .posts li,.home .series .posts li{border-top:1px solid var(--line);padding-top:1.3rem}
   .series .posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
+  .home .series .posts li{border-top:1px solid var(--line);padding-top:1.3rem}
 }
 
 /* The Meta DAX mark: the DAX Foundation favicon, redrawn in this palette. */
@@ -451,7 +479,7 @@ const earlier = listedPosts.slice(3);
 .posts time{display:block;font-family:var(--sans);font-size:15px;color:var(--muted);margin-top:.45rem}
 .posts p{margin:.6rem 0 0;max-width:44rem;font-size:1.02rem;line-height:1.55}
 .fold .posts a{font-size:1.5rem}
-.coffee{border-top:1px solid var(--line)}
+.home .coffee{padding-top:10vh}
 
 /* ---------- the through line ---------- */
 .thread{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
