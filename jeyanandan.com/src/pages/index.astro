@@ -352,7 +352,8 @@ const earlier = listedPosts.slice(3);
 @keyframes quotefade{from{opacity:0}to{opacity:1}}
 
 .home{position:relative;z-index:1;overflow-x:clip}
-.night footer{position:relative;z-index:1;margin:0;background:var(--sky)}
+/* not fully opaque on purpose: under an opaque footer Chromium clipped the wrong end of the canvas behind it */
+.night footer{position:relative;z-index:1;margin:0;background:rgba(6,7,15,.94)}
 .home section{position:relative}
 .home .shell{position:relative;z-index:1}
 .home p:last-child{margin-bottom:0}
