@@ -33,4 +33,4 @@ Contact: call +1 506 503 7590 (answered by our AI liaison, which can take a mess
 ## Optional
 
 - [DAX Foundation](https://daxfoundation.org/): where our open work goes, and the DAX constraint we operate under
-- [Constraint Protocol](https://daxfoundation.org/constraint-protocol/): a public working draft
+- [Constraint Protocol](https://github.com/daxfoundation/constraint-protocol): a public working draft
