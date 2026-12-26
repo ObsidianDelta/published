@@ -90,6 +90,16 @@ const relatedLinks = (frontmatter.related || []).flatMap((entry) => {
   }
 });
 
+// --- Who wrote it, the film, and the way in for partners ---
+// `by: jason`      a byline with his photo; he is then the author in the JSON-LD too.
+// `film: {...}`    src, poster, seconds, title, alt, note: a Delta Studio film above the text.
+//                  Its poster is also the share picture. Films are 1280x720 and under 25 MiB (Pages' limit).
+// `partners: true` the partner box under the text.
+const byJason = frontmatter.by === 'jason';
+const film = frontmatter.film;
+const filmLength = film && `${Math.floor(film.seconds / 60)}:${String(Math.round(film.seconds % 60)).padStart(2, '0')}`;
+const absolute = (path) => new URL(path, Astro.site).toString();
+
 // --- JSON-LD ---
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
@@ -102,11 +112,23 @@ const jsonLd = {
     ? revised.toISOString().slice(0, 10)
     : published.toISOString().slice(0, 10),
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical.toString() },
-  author: {
-    '@type': 'Organization',
-    name: 'Obsidian Delta',
-    url: 'https://www.obsidiandelta.com/',
-  },
+  author: byJason
+    ? { '@type': 'Person', name: 'Jason Jeyanandan', url: 'https://jeyanandan.com/' }
+    : { '@type': 'Organization', name: 'Obsidian Delta', url: 'https://www.obsidiandelta.com/' },
+  ...(film
+    ? {
+        image: absolute(film.poster),
+        video: {
+          '@type': 'VideoObject',
+          name: film.title,
+          description: film.alt,
+          thumbnailUrl: absolute(film.poster),
+          contentUrl: absolute(film.src),
+          uploadDate: published.toISOString(),
+          duration: `PT${Math.round(film.seconds)}S`,
+        },
+      }
+    : {}),
   publisher: {
     '@type': 'Organization',
     name: 'Obsidian Delta',
@@ -129,6 +151,7 @@ const jsonLdStr = JSON.stringify(jsonLd);
   description={frontmatter.description || fullTitle}
   noindex={noindex}
   ogType="article"
+  image={film && { src: film.poster, width: 1280, height: 720, alt: film.alt }}
 >
   <Fragment slot="head">
     <link rel="alternate" type="application/rss+xml" title="Obsidian Delta: Blog" href="/blog/feed.xml" />
@@ -163,12 +186,36 @@ const jsonLdStr = JSON.stringify(jsonLd);
     <p class="eyebrow">{[frontmatter.date && formatDate(frontmatter.date), showUpdated && `Updated ${formatDate(frontmatter.updated)}`, draft && 'Draft'].filter(Boolean).join(' · ')} <span aria-hidden="true">·</span> <a class="history" href={history} rel="noopener">History</a></p>
     <h1>{frontmatter.title}</h1>
     {frontmatter.subtitle && <p class="deck">{frontmatter.subtitle}</p>}
+    {byJason && (
+      <p class="byline">
+        <img src="/jason-jeyanandan.webp" width="52" height="52" alt="" />
+        <span><a href="https://jeyanandan.com/" rel="author">Jason Jeyanandan</a><br />Managing director, Obsidian Delta</span>
+      </p>
+    )}
     <div class="rule"></div>
   </div></section>
+
+  {film && (
+    <figure class="film"><div class="shell">
+      <video controls playsinline preload="metadata" width="1280" height="720" poster={film.poster} aria-label={`Film: ${film.title}`}>
+        <source src={film.src} type="video/mp4" />
+        <a href={film.src}>Download the film</a>
+      </video>
+      <figcaption><strong>{film.title}</strong> · {filmLength} · Delta Studio, a division of Obsidian Delta.{film.note && ` ${film.note}`}</figcaption>
+    </div></figure>
+  )}
 
   <article><div class="shell narrow prose">
     <Content />
   </div></article>
+
+  {frontmatter.partners && (
+    <aside class="join" aria-labelledby="join-h"><div class="shell narrow"><div class="join__box">
+      <h2 id="join-h">Come build with us</h2>
+      <p>Registering as a partner is free, from any country. We don’t ask for a card.</p>
+      <p class="join__go"><a class="join__button" href="/partners/#register-h">Register as a partner</a> <a href="mailto:jason@obsidiandelta.com">or write to jason@obsidiandelta.com</a></p>
+    </div></div></aside>
+  )}
 
   {(prevPost || nextPost) && (
     <nav class="series-nav" aria-label="Series navigation"><div class="shell narrow">
@@ -224,6 +271,26 @@ const jsonLdStr = JSON.stringify(jsonLd);
   font-size:clamp(20px,3vw,26px);line-height:1.3;letter-spacing:-.01em;
   color:var(--ash);margin-top:16px;text-wrap:balance;
 }
+
+/* Byline, film, partner box */
+.byline{display:flex;align-items:center;gap:14px;margin-top:26px;font-size:14px;line-height:1.5;color:var(--ash)}
+.byline img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.byline a{color:var(--white);text-decoration:none;font-size:16px}
+.byline a:hover{color:var(--orange)}
+.film{margin:0 0 clamp(32px,6vw,52px)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--black);border:1px solid var(--steel);border-radius:12px}
+.film figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ash)}
+.film figcaption strong{color:var(--bone);font-weight:500}
+@media(max-width:560px){.film .shell{padding:0}.film video{border-width:1px 0;border-radius:0}.film figcaption{padding:0 var(--gutter)}}
+.join{padding:0 0 clamp(32px,6vw,52px)}
+.join__box{border:1px solid var(--orange);border-radius:16px;background:var(--ink);padding:clamp(22px,4vw,32px)}
+.join h2{font-family:var(--font-display);font-weight:500;font-size:clamp(24px,3.4vw,30px);line-height:1.2;letter-spacing:-.02em}
+.join p{margin-top:10px;color:var(--bone)}
+.join__go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.join .join__go{margin-top:20px}
+.join__go a{color:var(--orange);font-size:15px;overflow-wrap:anywhere}
+.join__go .join__button{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:12px;background:var(--orange);color:var(--black);font-family:var(--font-display);font-weight:600;font-size:16px;text-decoration:none}
+.join__go .join__button:hover{background:var(--white)}
 
 article{padding-bottom:clamp(24px,5vw,40px)}
 .prose{color:var(--bone);font-size:17px;line-height:1.75}
