@@ -1,8 +1,9 @@
 ---
 title: "From the Suite to the Substrate"
-subtitle: "How a company that built telephones for taxi fleets ended up building cognitive infrastructure — and why it is giving the work away"
-description: "Obsidian Delta started by selling enterprise telephony to taxi fleets in 2015. It is now the cognition provider behind a personal AI agent, an open learning platform, and an accountability protocol. This is the honest shape of how one became the other, and the decision to hand it all over."
+subtitle: "How a company that built telephones for taxi fleets ended up building cognitive infrastructure — and what it gives away"
+description: "Obsidian Delta started by selling enterprise telephony to taxi fleets in 2015. It is now the cognition provider behind a personal AI agent, an open learning platform, and an accountability protocol. This is the honest shape of how one became the other, and of a decision about who should hold the work, which changed in December 2026."
 date: 2026-11-09
+updated: 2026-12-26
 draft: false
 ---
 
@@ -11,6 +12,19 @@ Here is a decision, in the plainest words we can give it:
 > As the managing director of Obsidian Delta, I am in the process of donating all of our intellectual property to the DAX Foundation, and making all the work done under it open source and public. The research should be shared. Research done over decades — and intensively over the last five years — **here in Bathurst, New Brunswick**.
 
 That is the whole of it. The rest of this piece is how a company got to a place where that sentence makes sense — a company that, for most of its life, built telephones for taxis.
+
+> **Update, 26 December 2026. I have changed this decision, and I want to say so plainly.**
+>
+> In November I said Obsidian Delta was donating all of its intellectual property to the DAX Foundation. That is no longer the plan for all of it.
+>
+> - **Meta DAX stays given.** It was donated, and its code is public.
+> - **Delta Signal is not donated.** This post says it was. I have changed that too: the Foundation gets it as a white-label product, like the rest.
+> - **The rest stays with Obsidian Delta.** Obsidian Delta is the Foundation's cognition provider. The Foundation gets what we build as a white-label product: it runs under the Foundation's name, and it is ours underneath. I want other companies to give the Foundation white-label versions of what they make, too.
+> - **The code goes into escrow.** I started both the company and the Foundation, so the holder has to be a third party with no tie to me. If something happens to Obsidian Delta, the code is released. This is not set up yet. I will say here when it is, and who holds it.
+>
+> Where the text below says Delta Signal was donated, or that the rest is "in the process of being donated", this note replaces it. I have left the original words in place, so you can see what I said then.
+>
+> Jason
 
 ## It started with telephones
 

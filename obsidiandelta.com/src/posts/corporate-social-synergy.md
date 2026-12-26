@@ -1,8 +1,9 @@
 ---
 title: "Corporate Social Synergy"
 subtitle: "One idea, attempted four times across twenty-two years, and why it kept failing"
-description: "When a telephony company starts talking about donating its intellectual property to a foundation, the natural reading is a pivot. It is the opposite. It is the fourth attempt at a single idea that began in 2004, and that only ever failed for one reason: coordinating what companies give had nothing to run on."
+description: "When a telephony company starts putting its work behind a foundation, the natural reading is a pivot. It is the opposite. It is the fourth attempt at a single idea that began in 2004, and that only ever failed for one reason: coordinating what companies give had nothing to run on."
 date: 2026-11-09
+updated: 2026-12-26
 draft: false
 ---
 
@@ -61,6 +62,10 @@ Set it beside 2011 and it is the missing plumbing, line for line. Declared respo
 Which brings us to the thing that looks like a pivot and is not.
 
 Obsidian Delta is in the process of donating intellectual property to the [DAX Foundation](https://daxfoundation.org). That sentence is the fourth run at the 2004 idea, and it is the most literal one yet.
+
+> **Update, 26 December 2026.** The plan in that sentence has changed, and the original words stay here so the change can be seen. Meta DAX was donated and stays donated. Everything else Obsidian Delta builds, Delta Signal included, stays with the company, and the Foundation gets it as a white-label product, with Obsidian Delta as its cognition provider. Jason intends to put the code in escrow with a third party that has no tie to him, to be released if something happens to the company. The escrow is not set up yet.
+>
+> The idea of this post survives the change. The party that makes a promise should not be the only one holding it, and an escrow holder is that neutral party again. Where the text below says "donating" or "the donation", read it with this note.
 
 The logic is the one from the taxi-fleet outreach, turned on ourselves. In corporate social synergy, a company commits to a cause, and a neutral party in the middle holds that commitment — because the party that makes a promise should not also be the only party that gets to decide whether it was kept. That was 1Click1Life's job in the plan. It is now structural. A company can commit to a constraint; it should not also be the body that holds the constraint. So the work that holds it sits in the Foundation, apart from the company. The neutral party in the middle, which in 2011 was one overcommitted man picking up litter in a snowstorm, is finally a thing that exists outside him.
 

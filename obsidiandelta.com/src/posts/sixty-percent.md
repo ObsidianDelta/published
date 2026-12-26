@@ -3,6 +3,7 @@ title: "Sixty Percent"
 subtitle: "What Delta Suite 2.0 took to build, feature by feature — and where those features actually came from"
 description: "In February 2022 we shipped voice automation for taxi dispatch that sat in front of any backend and cut the need for live call takers by up to 60%. This is what that number cost, and an honest note on which of its conveniences were ever new."
 date: 2026-11-09
+updated: 2026-12-26
 draft: false
 ---
 
@@ -49,6 +50,12 @@ Masked passenger-to-driver calling, saved and historical addresses, live trackin
 ## Who ran it
 
 The one operator we will name is Blue and White, in Mississauga — roughly three hundred vehicles. Obsidian Delta ran dispatch automation in that business, not as a slide but as something that answered real phones. Other operators are better described than named, and they are not named here.
+
+## How it ended
+
+Delta Suite 2.0 was working at Blue and White when it ended. Before the automation was finished, the operator had already signed an agreement with another dispatch vendor, and when they moved, our work there stopped. The automation did what it was built to do, and it did not keep the account.
+
+The idea was older than the product. Jason built the phone system first, and the call data from it showed him that the calls could be automated. Delta Suite 2.0 was that, built.
 
 ## What is not here
 
