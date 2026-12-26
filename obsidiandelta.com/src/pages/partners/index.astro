@@ -386,10 +386,10 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
           back.textContent = 'Card confirmed, and nothing was charged. Your registration is in and your place in the territory queue is recorded. We will be in touch.';
         } else if (card === 'unconfirmed') {
           back.className = 'form-status';
-          back.textContent = 'We have your registration, but we couldn\u2019t confirm your card. Nothing was charged. Email jason@obsidiandelta.com and we\u2019ll sort it out.';
+          back.textContent = 'We have your registration, but we couldn\u2019t confirm your card. Nothing was charged. Email info@obsidiandelta.com and we\u2019ll sort it out.';
         } else if (card === 'skipped') {
           back.className = 'form-status';
-          back.textContent = 'Your registration is in, but the card check was not finished, so your place in the territory queue is not held yet. Email jason@obsidiandelta.com and we will send a fresh link.';
+          back.textContent = 'Your registration is in, but the card check was not finished, so your place in the territory queue is not held yet. Email info@obsidiandelta.com and we will send a fresh link.';
         }
         if (card) document.getElementById('register-h').scrollIntoView();
       } catch (e) {}
@@ -415,12 +415,12 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
               form.reset();
             } else {
               status.className = 'form-status err';
-              status.textContent = (data && data.error) ? data.error : 'Something went wrong. Please email jason@obsidiandelta.com.';
+              status.textContent = (data && data.error) ? data.error : 'Something went wrong. Please email info@obsidiandelta.com.';
             }
           })
           .catch(function () {
             status.className = 'form-status err';
-            status.textContent = 'Could not reach the server. Please email jason@obsidiandelta.com.';
+            status.textContent = 'Could not reach the server. Please email info@obsidiandelta.com.';
           });
       });
 
