@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 //
 // Program (from state/cro/PRICE-BOOK-v1-20261218.md):
 //   Basic       free, any country; no card and no credit check; listed after review.
-//   Certified   $990/yr; training, platform access, partner pricing, routed leads.
+//   Certified   $990/yr; platform access, partner pricing, routed leads.
 //   Premier     founding seats per territory, "reserve a seat" (2026-12-23); first
 //               offer on leads, never "exclusive territory"; revenue share.
 //   Economics   the partner keeps all of what clients pay. Obsidian Delta charges C$45 a
@@ -101,7 +101,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
           <h3>Certified</h3>
           <div class="price">$990<span class="per"> / year</span></div>
           <ul>
-            <li>Training on the platform and the delivery playbook</li>
+            <li><strong>First ten partners: you work with Jason directly.</strong> <a class="prose-link" href="#first-ten-h">What that means</a></li>
             <li>Full platform access and partner pricing</li>
             <li>Leads we route to you in your market</li>
             <li>Listed as a Certified partner in the directory</li>
@@ -121,6 +121,22 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
       </div>
       <p class="econ"><strong>The economics are simple.</strong> What your client pays you is yours: <strong>100% of the build fee and 100% of the monthly fee</strong>. A website you make in Delta Nexus is free, and it runs in your own Cloudflare account. When Obsidian Delta runs an AI concierge and liaisons on a client’s website, you pay us <strong>C$45 a month for that client</strong>, plus tax, whatever you charge them. You quote in your local currency, and our reference prices for clients scale by your country’s pricing band.</p>
       <p class="econ">The concierge and liaisons are not open to partners yet, so nobody pays this today. They open in Canada and the United States first. Phone lines are priced separately.</p>
+    </section>
+
+    <!-- The first ten (Jason, 2026-12-26): Certified comes with Jason's own time for the first
+         ten partners. It replaced the "training and playbook" line. When the tenth has joined, take
+         this section and the line in the Certified box down, and the line in scripts/m23/od-base.mjs. -->
+    <section class="block" aria-labelledby="first-ten-h">
+      <h2 id="first-ten-h">The first ten work with Jason</h2>
+      <img class="founder" src="/jason-jeyanandan.webp" width="96" height="96" loading="lazy" decoding="async" alt="Jason Jeyanandan" />
+      <p class="lead">Jason Jeyanandan leads Obsidian Delta. The first ten Certified partners have Jason in the loop for their first 90 days, inside the $990. After the tenth, this offer closes.</p>
+      <ul class="why">
+        <li><strong>A call to start.</strong> One hour with Jason: your market, your first client, and what to offer them.</li>
+        <li><strong>Your first client website, together.</strong> You build it. Jason goes through it with you before it goes live.</li>
+        <li><strong>A direct line for 90 days.</strong> Your questions go to Jason, and Jason answers them, not a help desk.</li>
+        <li><strong>You talk before you pay.</strong> Pick Certified on the form. Jason tells you what is ready and what is not, and then you decide.</li>
+      </ul>
+      <p class="econ"><a class="prose-link" href="#register-h">Register as a partner</a></p>
     </section>
 
     <!-- Why partner -->
@@ -288,6 +304,7 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
     .tier li { margin: 5px 0; padding-left: 16px; position: relative; color: var(--bone); }
     .tier li::before { content: "›"; position: absolute; left: 0; color: var(--orange); }
     .econ { max-width: 70ch; color: var(--bone); margin-top: 22px; line-height: 1.6; }
+    .founder { display: block; border-radius: 50%; margin-top: 16px; }
     .econ strong { color: var(--white); }
     .why { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 14px; max-width: 72ch; }
     .why li { color: var(--ash); padding-left: 18px; position: relative; }
