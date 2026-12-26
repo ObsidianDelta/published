@@ -49,7 +49,7 @@ That's the partner I'm looking for. You keep the client, and you keep everything
 You can come in at three levels:
 
 - **Basic** is free. We don't ask for a card.
-- **Certified** is $990 a year.
+- **Certified** is C$990, one payment, plus tax.
 - **Premier** is a founding seat for a territory. There are only a few per region.
 
 The [partners page](/partners/) says what goes with each one.
