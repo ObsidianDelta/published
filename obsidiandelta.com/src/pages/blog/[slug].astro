@@ -97,6 +97,9 @@ const relatedLinks = (frontmatter.related || []).flatMap((entry) => {
 // `partners: true` the partner box under the text.
 const byJason = frontmatter.by === 'jason';
 const film = frontmatter.film;
+// iPhones only play a film that is sent in pieces, which Pages can't do. The od-films Worker can; the
+// site's own file stays second, for when that Worker is down.
+const filmInPieces = film && `https://od-films.jason-d22.workers.dev/${film.src.split('/').pop()}`;
 const filmLength = film && `${Math.floor(film.seconds / 60)}:${String(Math.round(film.seconds % 60)).padStart(2, '0')}`;
 const absolute = (path) => new URL(path, Astro.site).toString();
 
@@ -198,6 +201,7 @@ const jsonLdStr = JSON.stringify(jsonLd);
   {film && (
     <figure class="film"><div class="shell">
       <video controls playsinline preload="metadata" width="1280" height="720" poster={film.poster} aria-label={`Film: ${film.title}`}>
+        <source src={filmInPieces} type="video/mp4" />
         <source src={film.src} type="video/mp4" />
         <a href={film.src}>Download the film</a>
       </video>
