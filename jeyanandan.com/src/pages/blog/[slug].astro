@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { isUnlisted } from '../_posts.js';
+import Film from '../../components/Film.astro';
+import { filmFor } from '../../data/films.js';
 
 export async function getStaticPaths() {
   const modules = import.meta.glob('../../posts/*.md', { eager: true });
@@ -45,6 +47,8 @@ const noindex = isUnlisted(Astro.params.slug, frontmatter);
 // Every post is in the public record, github.com/ObsidianDelta/published: the
 // History link beside the dates is this file's commit list there, every change
 // readable as a diff. Jason, 2026-10-01: nothing is quietly edited.
+// A post that has a film (src/data/films.js) shows it between the title and the text.
+const film = filmFor(Astro.params.slug);
 const history = `https://github.com/ObsidianDelta/published/commits/main/jeyanandan.com/src/posts/${Astro.params.slug}.md`;
 ---
 <Base title={`${fullTitle} — Jason Jeyanandan`} description={frontmatter.description || fullTitle} noindex={noindex} image={frontmatter.image} imageAlt={frontmatter.imageAlt}>
@@ -54,6 +58,7 @@ const history = `https://github.com/ObsidianDelta/published/commits/main/jeyanan
     {frontmatter.subtitle && <p class="deck">{frontmatter.subtitle}</p>}
     <div class="rule"></div>
   </div></section>
+  {film && <div class="shell narrow"><Film film={film} title={fullTitle} /></div>}
   <article><div class="shell narrow prose">
     <Content />
   </div></article>

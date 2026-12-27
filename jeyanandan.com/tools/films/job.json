@@ -1,0 +1,18 @@
+{
+ "tag": "jey-films-001",
+ "source": "views/jeyanandan/tools/films",
+ "machines": 10,
+ "slots": 6,
+ "chunk": 150,
+ "max_minutes": 45,
+ "scenes": {
+  "everybody-texts-but-nobody-reads.wide": [
+   0,
+   4124
+  ],
+  "everybody-texts-but-nobody-reads.tall": [
+   0,
+   4124
+  ]
+ }
+}

@@ -34,7 +34,8 @@ import { listedPosts } from './_posts.js';
 
 const SITE = 'https://jeyanandan.com';
 
-const STATIC_ROUTES = ['/', '/blog/', '/telemetry/'];
+// 2026-12-27: /films/ added, the index of the films of the posts.
+const STATIC_ROUTES = ['/', '/blog/', '/films/', '/telemetry/'];
 
 const day = (value) => {
   const d = new Date(value);

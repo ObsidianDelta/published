@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from '../_posts.js';
+import { FILMS, runtime } from '../../data/films.js';
+
+// Every film of a post, in the order src/data/films.js gives them. Nothing plays or loads here: each still
+// links to its post, where the film sits under the title.
+const films = posts
+  .filter((p) => FILMS[p.slug] && !p.unlisted)
+  .map((p) => ({ ...p, film: FILMS[p.slug] }))
+  .sort((a, b) => (a.film.order || 99) - (b.film.order || 99));
+---
+<Base title="Films — Jason Jeyanandan" description="The films of the writing on jeyanandan.com: each piece in about two minutes, drawn by code, with the piece's own sentences spoken and subtitled.">
+  <section class="hero"><div class="shell">
+    <h1>Films</h1>
+    <div class="rule"></div>
+    <p class="lede">Each piece of writing here, in about two minutes. The spoken words are sentences from the piece itself, read by Cora, a computer voice, with subtitles. Every picture is drawn by code. Made by I found my second Sasquatch, Delta Studio.</p>
+  </div></section>
+  <section><div class="shell">
+    <ul class="films">
+      {films.map((p) => (
+        <li>
+          <a href={`/blog/${p.slug}/`}>
+            <img src={`/films/${p.slug}.jpg`} alt="" width="1280" height="720" loading="lazy" />
+            <span class="t">{p.title}</span>
+            <span class="m">{runtime(p.film.seconds)}{p.subtitle && ` · ${p.subtitle}`}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+</Base>
+
+<style is:global>
+.hero{padding:clamp(2.5rem,7vw,4.5rem) 0 clamp(.5rem,2vw,1rem)}
+.lede{font-family:var(--sans);font-size:17px;line-height:1.5;color:var(--muted);max-width:44rem;margin:1.1rem 0 0}
+section{padding-bottom:clamp(2.5rem,6vw,4rem)}
+.films{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.8rem 1.4rem}
+.films a{display:block;text-decoration:none;color:inherit}
+.films img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#03040b;border-radius:8px;border:1px solid var(--line)}
+.films .t{display:block;font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.14;color:var(--strong);margin-top:.7rem}
+.films a:hover .t{color:var(--accent)}
+.films .m{display:block;font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:.3rem}
+</style>

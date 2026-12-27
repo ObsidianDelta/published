@@ -1,0 +1,22 @@
+---
+// The film of a post: a plain <video>, nothing loaded until it is played. A phone held upright gets the
+// tall cut when there is one. media-src 'self' in public/_headers is what lets it play.
+import { runtime } from '../data/films.js';
+const { film, title } = Astro.props;
+const base = `/films/${film.slug}`;
+---
+<figure class="film">
+  <video controls playsinline preload="none" poster={`${base}.jpg`} aria-label={`Film: ${title}`}>
+    {film.tall && <source src={`${base}-tall.mp4`} type="video/mp4" media="(orientation: portrait) and (max-width: 700px)" />}
+    <source src={`${base}.mp4`} type="video/mp4" />
+    <a href={`${base}.mp4`}>Watch the film</a>
+  </video>
+  <figcaption>The film of this piece, {runtime(film.seconds)}. The spoken words are sentences from the text below, read by Cora, a computer voice, with subtitles. Every picture is drawn by code. <span class="studio">I found my second Sasquatch · Delta Studio</span></figcaption>
+</figure>
+
+<style is:global>
+.film{margin:0 0 clamp(1.6rem,4vw,2.4rem)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#03040b;border-radius:8px;border:1px solid var(--line)}
+.film figcaption{font-family:var(--sans);font-size:14px;line-height:1.45;color:var(--muted);margin-top:.6rem}
+.film .studio{white-space:nowrap}
+</style>
