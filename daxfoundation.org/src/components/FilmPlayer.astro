@@ -1,0 +1,65 @@
+---
+// The film player: one full screen dialog per page. Any link with data-film="<slug>" opens it; without
+// JavaScript the link goes to /films/. A phone held upright gets the tall film.
+import { films } from '../data/studio-films.js';
+---
+<dialog class="film" id="film" aria-labelledby="film-name">
+  <video id="film-video" controls playsinline preload="none"></video>
+  <div class="film-bar">
+    <p id="film-name"></p>
+    <a id="film-next" href="/films/"></a>
+    <button type="button" id="film-close">Close</button>
+  </div>
+</dialog>
+<script type="application/json" id="film-list" is:inline set:html={JSON.stringify(films.map(({ slug, title, next }) => ({ slug, title, next }))).replace(/</g, '\\u003c')} />
+<script>
+  // Set up once: the guided pages swap their body on navigation, so everything is looked up on use.
+  const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const w = window as unknown as { filmsReady?: boolean };
+  if (!w.filmsReady) {
+    w.filmsReady = true;
+    let held = false; // the page's own moving picture was stopped by us
+    const still = (stop: boolean) => {
+      const b = document.getElementById('hold');
+      if (!b || b.hidden) return;
+      const on = b.getAttribute('aria-pressed') === 'true';
+      if (stop && !on) { b.click(); held = true; } else if (!stop && held) { if (on) b.click(); held = false; }
+    };
+    const open = (slug: string) => {
+      const list = JSON.parse(el('film-list').textContent || '[]') as { slug: string; title: string; next: [string, string] }[];
+      const f = list.find((x) => x.slug === slug), d = el<HTMLDialogElement>('film'), v = el<HTMLVideoElement>('film-video');
+      if (!f || !d.showModal) return false;
+      const tall = matchMedia('(max-aspect-ratio: 3/4)').matches ? '-tall' : '';
+      v.poster = `/figures/films/${slug}${tall}.jpg`;
+      v.src = `/films/${slug}${tall}.mp4`;
+      el('film-name').textContent = f.title;
+      const n = el<HTMLAnchorElement>('film-next'); n.href = f.next[0]; n.textContent = f.next[1];
+      d.showModal(); still(true);
+      v.play().catch(() => { /* the person presses play */ });
+      return true;
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target as Element, a = t.closest<HTMLElement>('[data-film]');
+      if (a && !e.defaultPrevented && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && open(a.dataset.film || '')) { e.preventDefault(); return; }
+      if (t.closest('#film-close') || t.closest('#film-next')) el<HTMLDialogElement>('film').close();
+    });
+    // however it closes (the button, Escape, the back gesture): stop, and stop loading
+    document.addEventListener('close', (e) => {
+      if ((e.target as Element).id !== 'film') return;
+      const v = el<HTMLVideoElement>('film-video'); v.pause(); v.removeAttribute('src'); v.load(); still(false);
+    }, true);
+  }
+</script>
+<style>
+  .film { box-sizing: border-box; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #f4f4f4; }
+  .film[open] { display: flex; flex-direction: column; }
+  .film::backdrop { background: #000; }
+  .film video { flex: 1; min-height: 0; width: 100%; background: #000; object-fit: contain; }
+  .film-bar { display: flex; align-items: center; gap: 8px 20px; padding: 8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); font-size: .9375rem; }
+  .film-bar p { margin: 0 auto 0 0; color: #c4c4c4; }
+  .film-bar a { color: #fff; text-underline-offset: .25em; padding-block: 10px; }
+  .film-bar button { min-height: 44px; padding: 0 20px; border: 1px solid rgb(255 255 255 / .55); border-radius: 999px; background: #000; color: #fff; font: inherit; cursor: pointer; }
+  .film-bar button:hover { background: #fff; color: #000; }
+  .film :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 30rem) { .film-bar p { display: none; } .film-bar a { margin-right: auto; } }
+</style>

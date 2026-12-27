@@ -8,12 +8,13 @@
 // 2026-12-27 (Jason: "I need everything that we had up for metadax before up and running,
 // especially like the definition sections"): what was public before 15 November is back,
 // except /home/ (the front page took its place; the middleware sends it to /) and
-// /preview/, the sign-up list, which waits for his word, and /films/ (same day: "We'll redo
-// the films for the DAX Foundation").
+// /preview/, the sign-up list, which waits for his word.
+// 2026-12-27, evening (Jason: "create those videos and put them live"): /films/ is out, with the new
+// films only. The two older ones are held below.
 const FRONT = '/';
 export const RELEASED = [
   '/gift/', '/metadax/', '/privacy/', '/security/',
-  '/about/', '/constraint-protocol/', '/contact/', '/definitions/', '/explain/', '/partners/', '/press/', '/site-index/', '/what-this-is/', '/writing/',
+  '/about/', '/constraint-protocol/', '/contact/', '/definitions/', '/explain/', '/films/', '/partners/', '/press/', '/site-index/', '/what-this-is/', '/writing/',
 ];
 
 // Inside a released section, but still in preview.
@@ -22,6 +23,7 @@ export const RELEASED = [
 // addresses to /writing/. To release one, take its line out. Parts 2 and 3 are out (same day), `unlisted`:
 // the list keeps one piece per series, and part 1 links to them.
 export const HELD = [
+  '/films/39.4-from-the-dark.mp4', '/films/hey-skippy-01-family-hub.mp4', // the films from before, being redone
   '/writing/hinton-04-the-turning/', '/writing/hinton-05-what-a-teacher-is-for/',
   '/writing/everybody-moves-04-progress-not-profit/', '/writing/everybody-moves-05-team-up-with-anyone/',
 ];

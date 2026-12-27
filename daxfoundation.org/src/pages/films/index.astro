@@ -1,126 +1,53 @@
 ---
-// /films/ (2026-11-14, site/sasquatch-films): every film, newest first, read from
-// the one films registry (src/data/films.js). Append an answer there and it shows
-// up here and in the home band automatically. The studio that makes them is called,
-// exactly, "I Found My Second Sasquatch"; they are published in the open, as they
-// happen ("resonant publishing"). The films are a collective digest of everyone who
-// shares the constraint -- no Jason/Skippy narrative, no technology names, no "AI".
+// /films/: the films of MetaDAX Studios, the Foundation's own studio (Jason, 2026-12-27: "We'll redo the
+// films for the DAX Foundation"). Everything reads from src/data/studio-films.js. The older films
+// (src/data/films.js) stay down.
 import Explain from '../../layouts/Explain.astro';
-import { byNewest, CREDIT } from '../../data/films.js';
-
-const films = byNewest().filter((f) => !f.held);
-const fmtDate = (iso) =>
-  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-CA', {
-    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
-  });
+import FilmPlayer from '../../components/FilmPlayer.astro';
+import { films } from '../../data/studio-films.js';
 ---
-<Explain
-  title="Films · DAX Foundation"
-  description="The DAX Foundation's films, published in the open as they happen. Made by I Found My Second Sasquatch."
->
-  <section class="films-page" aria-labelledby="films-page-h">
-    <p class="fp-kicker">
-      <img class="fp-mark" src="/films/mark.png" width="32" height="32" alt="" decoding="async" />
-      <span>Films&nbsp;<span class="fp-dot">·</span>&nbsp;resonant publishing</span>
-    </p>
-    <h1 class="fp-h" id="films-page-h">Made in the open, as it happens.</h1>
-    <p class="fp-lede">A collective digest of everyone who shares the constraint. Each one is published as it is made &mdash; dark, then a light comes in.</p>
-
-    <ol class="fp-list">
-      {films.map((f) => (
-        <li class="fp-item" id={f.slug}>
-          <figure class="fp-figure" data-film-play>
-            <div class="fp-stage">
-              <video class="fp-video" playsinline preload="none" poster={f.poster}>
-                <source src={f.src} type="video/mp4" />
-              </video>
-              <button type="button" class="fp-play" data-film-play-btn aria-label={`Play: ${f.title}`}>
-                <span class="fp-play-cue">Play</span>
-              </button>
-            </div>
-            <figcaption class="fp-meta">
-              <p class="fp-title">
-                {f.kind === 'answer' && <span class="fp-tag">Answer {f.n}</span>}
-                {f.kind === 'film' && <span class="fp-tag fp-tag-film">Film</span>}
-                <span class="fp-name">{f.title}</span>
-              </p>
-              {f.blurb && <p class="fp-blurb">{f.blurb}</p>}
-              <p class="fp-date">{fmtDate(f.date)}</p>
-            </figcaption>
-          </figure>
+<Explain title="Films · DAX Foundation" description="Three short films by MetaDAX Studios: what the DAX Foundation is for, what we’re researching, and how Meta DAX works.">
+  <section class="films" aria-labelledby="films-h">
+    <h1 id="films-h">Watch it instead</h1>
+    <p class="lede">Three short films. They say what this site says, so you don&rsquo;t have to read it.</p>
+    <ol>
+      {films.map((f, i) => (
+        <li id={f.slug}>
+          <a class="play" href={`/films/${f.slug}.mp4`} data-film={f.slug} aria-label={`Watch ${f.title}, ${f.length}`}>
+            <img src={`/figures/films/${f.slug}.jpg`} width="1280" height="720" alt={f.alt} loading={i ? 'lazy' : 'eager'} decoding="async" />
+            <span aria-hidden="true">{f.length}</span>
+          </a>
+          <h2>{f.title}</h2>
+          <p>{f.blurb}</p>
+          <p class="next"><a href={f.next[0]}>{f.next[1]}</a></p>
+          <details><summary>Read the words</summary><p>{f.words.join(' ')}</p></details>
         </li>
       ))}
     </ol>
-
-    <p class="fp-credit">{CREDIT}</p>
-
-    <div class="fp-start">
-      <p class="fp-start-h">What now?</p>
-      <ul class="fp-steps">
-        <li><a href="/partners/">Work with people who learn? Research with us &rarr;</a></li>
-        <li><a href="/contact/">Teach already? Join as a guide &rarr;</a> <span class="fp-note">(18+ while we validate; guides first)</span></li>
-      </ul>
-    </div>
+    <p class="made">Made by MetaDAX Studios. No camera and no actors: every picture is points of light, drawn by code. The voice is made by a computer. Nobody in these films is a real person.</p>
   </section>
-
-  <script>
-    function wireFilmsPage() {
-      document.querySelectorAll("[data-film-play]").forEach(function (stage) {
-        if (stage.dataset.wired === "1") return;
-        stage.dataset.wired = "1";
-        var v = stage.querySelector("video");
-        var btn = stage.querySelector("[data-film-play-btn]");
-        if (v && btn) {
-          btn.addEventListener("click", function () {
-            v.setAttribute("controls", "");
-            stage.classList.add("playing");
-            v.play().catch(function () {});
-          });
-        }
-      });
-    }
-    document.addEventListener("astro:page-load", wireFilmsPage);
-  </script>
+  <FilmPlayer />
 </Explain>
 
 <style>
-  .films-page { width: 100%; max-width: 56rem; margin-inline: auto; padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 1rem; }
-  .fp-kicker { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.7rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--learner, #f7b452); }
-  .fp-mark { display: block; width: 32px; height: 32px; object-fit: contain; }
-  .fp-dot { color: var(--faint); }
-  .fp-h { margin: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.12; font-size: clamp(1.8rem, 1.2rem + 2.6vw, 2.75rem); color: var(--fg); text-wrap: balance; }
-  .fp-lede { margin: 0.9rem 0 2rem; max-width: 42em; font-size: 1rem; line-height: 1.6; color: #cfcfcf; }
-
-  .fp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; }
-  .fp-item { scroll-margin-top: 5rem; }
-  .fp-figure { margin: 0; }
-  .fp-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background:
-      radial-gradient(120% 85% at 50% 118%, rgba(247, 180, 82, 0.08), rgba(247, 180, 82, 0) 60%), #000; }
-  .fp-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-  .fp-play { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; }
-  .fp-figure.playing .fp-play { display: none; }
-  .fp-play-cue { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg); border: 1px solid var(--record); border-radius: 999px; padding: 0.55rem 1.3rem; background: color-mix(in srgb, #0a0a0a 68%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .fp-play:hover .fp-play-cue, .fp-play:focus-visible .fp-play-cue { border-color: var(--learner); color: var(--learner); }
-
-  .fp-meta { margin-top: 0.85rem; }
-  .fp-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin: 0; }
-  .fp-tag { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--learner); border: 1px solid color-mix(in oklch, var(--learner) 40%, var(--line)); border-radius: 999px; padding: 0.1rem 0.6rem; }
-  .fp-tag-film { color: var(--record); border-color: color-mix(in oklch, var(--record) 40%, var(--line)); }
-  .fp-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 400; color: var(--fg); line-height: 1.25; }
-  .fp-blurb { margin: 0.4rem 0 0; font-size: 0.9375rem; color: #cfcfcf; max-width: 40em; }
-  .fp-date { margin: 0.3rem 0 0; font-size: 0.8125rem; color: var(--faint); }
-
-  .fp-credit { margin: 2.25rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--muted); }
-
-  .fp-start { margin: 1.75rem 0 0; }
-  .fp-start-h { margin: 0 0 0.7rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .fp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-  .fp-steps a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--faint); }
-  .fp-steps a:hover, .fp-steps a:focus-visible { border-bottom-color: var(--learner); }
-  .fp-note { color: var(--faint); font-size: 0.875rem; }
-
-  @media (max-width: 40rem) {
-    .fp-stage { border-radius: 10px; }
-    .fp-list { gap: 1.75rem; }
-  }
+  .films { width: 100%; max-width: 60rem; margin-inline: auto; padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 2rem; }
+  h1 { margin: 0; font-family: var(--font-sans); font-weight: 300; letter-spacing: -.02em; line-height: 1.08; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem); color: #fff; text-wrap: balance; }
+  .lede { margin: 1rem 0 2.5rem; max-width: 34em; font-size: 1.125rem; line-height: 1.55; color: #d8d8d8; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.75rem, 6vw, 4.5rem); }
+  li { scroll-margin-top: 5rem; }
+  .play { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid rgb(255 255 255 / .18); border-radius: 10px; }
+  .play img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
+  .play:hover img { scale: 1.02; }
+  @media (prefers-reduced-motion: reduce) { .play img { transition: none; } .play:hover img { scale: none; } }
+  .play::after { content: ''; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; translate: -50% -50%; border-radius: 50%; background: #fff; -webkit-mask: radial-gradient(circle, #000 70%, transparent 71%); }
+  .play::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 50%; translate: -38% -50%; border: solid transparent; border-width: 14px 0 14px 23px; border-left-color: #000; }
+  .play span { position: absolute; right: 12px; bottom: 12px; padding: 2px 10px; border-radius: 999px; background: #000; color: #fff; font-size: .875rem; }
+  .play:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  h2 { margin: 1.1rem 0 0; font-family: var(--font-sans); font-weight: 400; letter-spacing: -.01em; font-size: clamp(1.4rem, 1.2rem + .9vw, 1.875rem); color: #fff; }
+  li > p { margin: .35rem 0 0; font-size: 1.0625rem; line-height: 1.5; color: #d2d2d2; }
+  .next a, summary { display: inline-block; padding-block: 10px; color: #fff; text-underline-offset: .25em; }
+  .next a { text-decoration: underline; }
+  summary { cursor: pointer; color: #c4c4c4; list-style-position: inside; }
+  details p { margin: 0; max-width: 40em; line-height: 1.6; color: #d2d2d2; }
+  .made { margin: 3.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .2); max-width: none; font-size: .9375rem; line-height: 1.55; color: #c4c4c4; }
 </style>
