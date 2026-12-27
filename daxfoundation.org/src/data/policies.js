@@ -1,4 +1,4 @@
-// The Privacy Policy and the Security Policy of daxfoundation.org, v1.0 (2026-11-05).
+// The Privacy Policy and the Security Policy of daxfoundation.org, v2.0 (2026-12-27).
 //
 // One file, both languages, so the English and the French cannot drift apart
 // (tests/policies/policies.test.mjs checks that every section exists in both).
@@ -16,7 +16,7 @@
 // AI model vendors, personal names, or capture capabilities beyond the Re·UI sentence.
 
 export const POLICY = {
-  version: '1.1',
+  version: '2.0',
   date: '2026-12-27',
   dateEn: '27 December 2026',
   dateFr: '27 décembre 2026',
@@ -35,7 +35,8 @@ const privacyEn = {
   kicker: 'Privacy is architecture, not policy',
   lead: 'This page does not ask you to trust a promise. It describes what our systems already do: what they collect, what they never receive, where it is kept and how you control it. The code behind this site is public.',
   short: [
-    'We collect as little as we can. Reading this site, playing Meta DAX and trying Re·UI need no account.',
+    'We collect as little as we can. Reading this site, playing Meta DAX, following a course and trying Re·UI need no account.',
+    'New on 27 December 2026: <a href="#collect-courses">MetaDAX accounts</a>, for adults who want to make courses. We keep an email address, a name and the courses, and you can delete it all yourself. Only invited people can join for now. We will not open it to everybody before 1 February 2027.',
     'Re·UI: your phone reads your hand as 21 points, on the phone. We never receive an image or sound: only points, gesture names and, if you use your voice, the recognised words.',
     'No cookies on our public pages, no advertising, no third-party trackers. We count visits with cookieless analytics.',
     'We never sell personal information, and we never give it to anyone to advertise to you.',
@@ -89,7 +90,14 @@ const privacyEn = {
 <p>Our administration pages are not public. They sit behind Cloudflare Access with Google sign-in, open only to our administrator addresses, and they check the sign-in again in our own code.</p>
 
 <h3 id="collect-logs">3.8 Technical logs</h3>
-<p>Our hosting provider, Cloudflare, keeps short technical logs of requests to our servers (for example the time, the address requested and network details) so we can run and protect the services. For the Re·UI services these logs are switched on, and they are kept for up to 7 days.</p>` },
+<p>Our hosting provider, Cloudflare, keeps short technical logs of requests to our servers (for example the time, the address requested and network details) so we can run and protect the services. For the Re·UI services these logs are switched on, and they are kept for up to 7 days.</p>
+
+<h3 id="collect-courses">3.9 MetaDAX accounts and courses (metadax.daxfoundation.org)</h3>
+<p>Anyone can read the shared courses, or copy one for their own AI assistant, without an account. To make courses, or to have us remember where you are in one, you connect your assistant and sign in with a code we send to your email. Accounts are for people 18 and older.</p>
+<p><strong>What we keep.</strong> Your email address, the name you choose, when you joined and last used it, which assistant you connected, the courses you make with their latest 20 earlier versions, and, for each course you follow, the lessons you finished and one short note. We ask assistants never to put personal details, or anything about a child, in that note.</p>
+<p><strong>What others see.</strong> A course is private until you share it. Then the course and the name you chose are public on daxfoundation.org, and others may copy it. We receive an email about each course that is shared, so that we can read it. You can stop sharing at any time, but we cannot call back copies that others made.</p>
+<p><strong>The sign-in page</strong> sets one short-lived cookie that protects your sign-in. To stop abuse, we count sign-in codes under a scrambled (hashed) form of your network address, for one day.</p>
+<p>Your assistant is not ours. What you say to it is handled by the company that makes it, under that company’s terms. We receive only what it sends us to save or to look up for you.</p>` },
     { id: 'never', h: '4. What never happens', html: `
 <ul>
 <li>We never sell or rent personal information.</li>
@@ -100,7 +108,7 @@ const privacyEn = {
 </ul>` },
     { id: 'purposes', h: '5. Why we use it, and on what basis', html: `
 <ul>
-<li><strong>To provide what you asked for</strong> (a room, the preview list, a reply): your consent, and our legitimate interest in answering you.</li>
+<li><strong>To provide what you asked for</strong> (a room, a MetaDAX account, the preview list, a reply): your consent, and our legitimate interest in answering you.</li>
 <li><strong>Research</strong> (Re·UI rooms, the research pipeline): your consent, given when you start.</li>
 <li><strong>Counting visits and keeping services safe</strong> (cookieless analytics, technical logs, spam limits): our legitimate interest, using the least data that works.</li>
 <li><strong>When the law requires it.</strong></li>
@@ -113,6 +121,7 @@ const privacyEn = {
 <ul>
 <li><strong>Cloudflare</strong>: hosting, databases and storage, DNS, email routing, access control for administration pages, cookieless analytics, technical logs.</li>
 <li><strong>Google</strong>: the mailbox that receives email sent to us; sign-in for our administrators; hosting of the Re·UI hand-reading model file and Google Fonts. If your browser uses Google’s speech service for Re·UI voice, that is between you and your browser.</li>
+<li><strong>Resend</strong>: sending MetaDAX sign-in codes and account notices to your email address, from servers in the United States.</li>
 <li><strong>jsDelivr</strong>: delivery of the Re·UI hand-reading software to your phone.</li>
 <li><strong>GitHub</strong>: our source code and the public record of this site; your own records if you choose to publish them there.</li>
 <li><strong>Research recruitment platforms</strong>, if you came through one: they are responsible for what they hold about you; we send back only a completion code.</li>
@@ -123,6 +132,7 @@ const privacyEn = {
     { id: 'retention', h: '9. How long we keep it', html: `
 <ul>
 <li><strong>Preview list</strong>: until you ask to be removed or the preview list closes; then we delete it. Spam counters: two hours.</li>
+<li><strong>MetaDAX accounts</strong>: until you delete the account, which your assistant can do for you at once and which also deletes your courses. If you do not use it for 11 months we warn you by email, and delete it 30 days later. An address that asked for a code but never joined is deleted after a day.</li>
 <li><strong>Re·UI room records</strong>: each room keeps its latest 3,000 events and latest 600 learning batches. There is no automatic deletion period yet; we delete a room’s records when you ask. Movement clips saved in the Gesture Lab, and older lab records of hand points, have no limit yet either. Automatic periods will be set before any school use.</li>
 <li><strong>Research answers</strong>: kept for the open dataset. Before publication, we delete your answers on request.</li>
 <li><strong>Email</strong>: as long as needed to answer you and keep a record of the conversation.</li>
@@ -139,7 +149,7 @@ const privacyEn = {
 </ul>
 <p>Write to ${MAIL}. We answer within 30 days, for free. To protect you, we may ask you to write from the address you signed up with, or, for a Re·UI room, to give the room name and its key. These rights come from PIPEDA and provincial laws (including Québec’s Law 25, and Alberta’s and British Columbia’s PIPA). If you live where the GDPR or the UK GDPR applies, you have the same rights and may also object to processing based on legitimate interests.</p>` },
     { id: 'children', h: '11. Children', html: `
-<p>We treat anyone under 16 as a child for these services. We do not knowingly collect personal information from a child without a parent or guardian: a child should not join the preview list or the research pipeline themselves.</p>
+<p>We treat anyone under 16 as a child for these services. We do not knowingly collect personal information from a child without a parent or guardian: a child should not join the preview list or the research pipeline themselves. MetaDAX accounts are for people 18 and older: for somebody younger, an adult follows the course and guides them.</p>
 <p>Re·UI rooms need no name or account. For children, an adult creates and runs the room. Use by a school, with its students, will happen only under a written agreement with that school, after a legal review. That is not offered yet.</p>
 <p>If you think a child has given us personal information, write to ${MAIL} and we will delete it.</p>` },
     { id: 'security', h: '12. Security', html: `
@@ -166,7 +176,8 @@ const privacyFr = {
   kicker: 'La vie privée est une architecture, pas une politique',
   lead: 'Cette page ne vous demande pas de croire une promesse. Elle décrit ce que nos systèmes font déjà : ce qu’ils recueillent, ce qu’ils ne reçoivent jamais, où c’est gardé et comment vous en gardez le contrôle. Le code de ce site est public.',
   short: [
-    'Nous recueillons le moins possible. Lire ce site, jouer à Meta DAX et essayer Re·UI ne demandent aucun compte.',
+    'Nous recueillons le moins possible. Lire ce site, jouer à Meta DAX, suivre un cours et essayer Re·UI ne demandent aucun compte.',
+    'Nouveau le 27 décembre 2026 : <a href="#fr-collect-courses">les comptes MetaDAX</a>, pour les adultes qui veulent créer des cours. Nous gardons une adresse courriel, un nom et les cours, et vous pouvez tout effacer vous-même. Seules les personnes invitées peuvent s’inscrire pour l’instant. Nous n’ouvrirons pas ce service à tous avant le 1er février 2027.',
     'Re·UI : votre téléphone lit votre main en 21 points, sur le téléphone. Nous ne recevons jamais d’image ni de son : seulement des points, des noms de gestes et, si vous utilisez votre voix, les mots reconnus.',
     'Aucun témoin (cookie) sur nos pages publiques, aucune publicité, aucun traceur tiers. Nous comptons les visites avec une mesure d’audience sans témoins.',
     'Nous ne vendons jamais de renseignements personnels, et nous ne les donnons jamais à quiconque pour vous faire de la publicité.',
@@ -220,7 +231,14 @@ const privacyFr = {
 <p>Nos pages d’administration ne sont pas publiques. Elles sont protégées par Cloudflare Access avec connexion Google, ouvertes seulement à nos adresses d’administration, et notre propre code vérifie la connexion une seconde fois.</p>
 
 <h3 id="fr-collect-logs">3.8 Journaux techniques</h3>
-<p>Notre hébergeur, Cloudflare, garde de courts journaux techniques des requêtes à nos serveurs (par exemple l’heure, l’adresse demandée et des détails réseau) pour faire fonctionner et protéger les services. Pour les services Re·UI, ces journaux sont activés, et ils sont gardés jusqu’à 7 jours.</p>` },
+<p>Notre hébergeur, Cloudflare, garde de courts journaux techniques des requêtes à nos serveurs (par exemple l’heure, l’adresse demandée et des détails réseau) pour faire fonctionner et protéger les services. Pour les services Re·UI, ces journaux sont activés, et ils sont gardés jusqu’à 7 jours.</p>
+
+<h3 id="fr-collect-courses">3.9 Comptes et cours MetaDAX (metadax.daxfoundation.org)</h3>
+<p>Tout le monde peut lire les cours partagés, ou en copier un pour son propre assistant IA, sans compte. Pour créer des cours, ou pour que nous retenions où vous en êtes, vous connectez votre assistant et ouvrez une session avec un code envoyé à votre adresse courriel. Les comptes sont réservés aux personnes de 18 ans et plus.</p>
+<p><strong>Ce que nous gardons.</strong> Votre adresse courriel, le nom que vous choisissez, la date de votre inscription et de votre dernière utilisation, l’assistant que vous avez connecté, les cours que vous créez avec leurs 20 dernières versions et, pour chaque cours que vous suivez, les leçons terminées et une courte note. Nous demandons aux assistants de ne jamais mettre dans cette note de détails personnels ni rien sur un enfant.</p>
+<p><strong>Ce que les autres voient.</strong> Un cours est privé tant que vous ne le partagez pas. Ensuite, le cours et le nom que vous avez choisi sont publics sur daxfoundation.org, et d’autres peuvent le copier. Nous recevons un courriel pour chaque cours partagé, afin de pouvoir le lire. Vous pouvez cesser de le partager en tout temps, mais nous ne pouvons pas rappeler les copies faites par d’autres.</p>
+<p><strong>La page de connexion</strong> dépose un seul témoin (cookie) de courte durée qui protège votre connexion. Contre les abus, nous comptons les codes de connexion sous une forme brouillée (hachée) de votre adresse réseau, pendant un jour.</p>
+<p>Votre assistant n’est pas à nous. Ce que vous lui dites est traité par l’entreprise qui le fabrique, selon ses propres conditions. Nous ne recevons que ce qu’il nous envoie à enregistrer ou à chercher pour vous.</p>` },
     { id: 'never', h: '4. Ce qui n’arrive jamais', html: `
 <ul>
 <li>Nous ne vendons ni ne louons jamais de renseignements personnels.</li>
@@ -231,7 +249,7 @@ const privacyFr = {
 </ul>` },
     { id: 'purposes', h: '5. Pourquoi nous les utilisons, et sur quelle base', html: `
 <ul>
-<li><strong>Fournir ce que vous avez demandé</strong> (une salle, la liste d’aperçu, une réponse) : votre consentement, et notre intérêt légitime à vous répondre.</li>
+<li><strong>Fournir ce que vous avez demandé</strong> (une salle, un compte MetaDAX, la liste d’aperçu, une réponse) : votre consentement, et notre intérêt légitime à vous répondre.</li>
 <li><strong>La recherche</strong> (salles Re·UI, chaîne de recherche) : votre consentement, donné au départ.</li>
 <li><strong>Compter les visites et protéger les services</strong> (mesure d’audience sans témoins, journaux techniques, limites anti-pourriel) : notre intérêt légitime, avec le moins de données possible.</li>
 <li><strong>Quand la loi l’exige.</strong></li>
@@ -244,6 +262,7 @@ const privacyFr = {
 <ul>
 <li><strong>Cloudflare</strong> : hébergement, bases de données et stockage, DNS, routage du courriel, contrôle d’accès aux pages d’administration, mesure d’audience sans témoins, journaux techniques.</li>
 <li><strong>Google</strong> : la boîte qui reçoit le courriel qui nous est envoyé ; la connexion de nos administrateurs ; l’hébergement du fichier de modèle de lecture de la main de Re·UI et de Google Fonts. Si votre navigateur utilise le service vocal de Google pour la voix dans Re·UI, cela relève de vous et de votre navigateur.</li>
+<li><strong>Resend</strong> : l’envoi des codes de connexion et des avis de compte MetaDAX à votre adresse courriel, depuis des serveurs aux États-Unis.</li>
 <li><strong>jsDelivr</strong> : la livraison du logiciel de lecture de la main de Re·UI à votre téléphone.</li>
 <li><strong>GitHub</strong> : notre code source et le registre public de ce site ; vos propres dossiers si vous choisissez de les y publier.</li>
 <li><strong>Les plateformes de recrutement pour la recherche</strong>, si vous venez de l’une d’elles : elles sont responsables de ce qu’elles détiennent sur vous ; nous ne leur renvoyons qu’un code de fin.</li>
@@ -254,6 +273,7 @@ const privacyFr = {
     { id: 'retention', h: '9. Combien de temps nous les gardons', html: `
 <ul>
 <li><strong>Liste d’aperçu</strong> : jusqu’à ce que vous demandiez à être retiré ou que la liste ferme ; nous l’effaçons alors. Compteurs anti-pourriel : deux heures.</li>
+<li><strong>Comptes MetaDAX</strong> : jusqu’à ce que vous effaciez le compte, ce que votre assistant peut faire pour vous sur-le-champ et qui efface aussi vos cours. Après 11 mois sans utilisation, nous vous prévenons par courriel, puis nous l’effaçons 30 jours plus tard. Une adresse qui a demandé un code sans s’inscrire est effacée après un jour.</li>
 <li><strong>Dossiers des salles Re·UI</strong> : chaque salle garde ses 3 000 derniers événements et ses 600 derniers lots d’apprentissage. Il n’y a pas encore de durée d’effacement automatique ; nous effaçons les dossiers d’une salle sur demande. Les extraits de mouvement enregistrés dans le Gesture Lab et les anciens relevés de points de la main du laboratoire n’ont pas encore de limite non plus. Des durées automatiques seront fixées avant toute utilisation scolaire.</li>
 <li><strong>Réponses de recherche</strong> : gardées pour le jeu de données ouvert. Avant publication, nous effaçons vos réponses sur demande.</li>
 <li><strong>Courriel</strong> : le temps nécessaire pour vous répondre et garder une trace de l’échange.</li>
@@ -270,7 +290,7 @@ const privacyFr = {
 </ul>
 <p>Écrivez à ${MAIL}. Nous répondons dans un délai de 30 jours, gratuitement. Pour vous protéger, nous pouvons vous demander d’écrire depuis l’adresse inscrite ou, pour une salle Re·UI, de donner le nom de la salle et sa clé. Ces droits viennent de la LPRPDE et des lois provinciales (dont la Loi 25 du Québec et les lois PIPA de l’Alberta et de la Colombie-Britannique). Si vous vivez là où s’applique le RGPD ou le RGPD du Royaume-Uni, vous avez les mêmes droits et pouvez aussi vous opposer à un traitement fondé sur l’intérêt légitime.</p>` },
     { id: 'children', h: '11. Les enfants', html: `
-<p>Pour ces services, nous considérons toute personne de moins de 16 ans comme un enfant. Nous ne recueillons pas sciemment de renseignements personnels auprès d’un enfant sans parent ou tuteur : un enfant ne devrait pas s’inscrire lui-même à la liste d’aperçu ni à la chaîne de recherche.</p>
+<p>Pour ces services, nous considérons toute personne de moins de 16 ans comme un enfant. Nous ne recueillons pas sciemment de renseignements personnels auprès d’un enfant sans parent ou tuteur : un enfant ne devrait pas s’inscrire lui-même à la liste d’aperçu ni à la chaîne de recherche. Les comptes MetaDAX sont réservés aux personnes de 18 ans et plus : pour une personne plus jeune, un adulte suit le cours et la guide.</p>
 <p>Les salles Re·UI n’exigent ni nom ni compte. Pour les enfants, un adulte crée et anime la salle. L’utilisation par une école, avec ses élèves, se fera seulement dans le cadre d’une entente écrite avec cette école, après un examen juridique. Ce n’est pas encore offert.</p>
 <p>Si vous croyez qu’un enfant nous a donné des renseignements personnels, écrivez à ${MAIL} et nous les effacerons.</p>` },
     { id: 'security', h: '12. Sécurité', html: `
@@ -426,6 +446,12 @@ const securityFr = {
 // ------------------------------------------------------------------ CHANGELOG
 // Newest first. Each entry: version, date, what changed (both languages).
 export const CHANGELOG = [
+  {
+    version: '2.0',
+    date: '2026-12-27',
+    en: 'Privacy Policy: a new service, MetaDAX accounts and courses (3.9), with what it keeps, how long, and a new provider, Resend, which sends its emails. Invited adults only for now; not open to everybody before 1 February 2027. Nothing changes for the other services. Security Policy: no change.',
+    fr: 'Politique de confidentialité : un nouveau service, les comptes et cours MetaDAX (3.9), avec ce qu’il garde, pendant combien de temps, et un nouveau fournisseur, Resend, qui envoie ses courriels. Adultes invités seulement pour l’instant ; pas d’ouverture à tous avant le 1er février 2027. Rien ne change pour les autres services. Politique de sécurité : aucun changement.',
+  },
   {
     version: '1.1',
     date: '2026-12-27',
