@@ -2,7 +2,7 @@
 title: "The Fuckarian"
 subtitle: "Where the Argument Came From"
 date: 2026-09-21
-updated: 2026-10-20
+updated: 2026-12-27
 description: "The third of three. The first was the loop, the second was the threat. This one is the person who built them: why he has always been told to listen, what he thinks responsibility actually is, and who it is owed to."
 draft: false
 ---
@@ -50,8 +50,8 @@ Maddie is there to listen, and to ask the question that gets the story rather th
 
 ### The rest, in the order that makes sense
 
-- **[Obsidian Delta](https://www.obsidiandelta.com)** — the company, and fourteen years old now. It started in telephony and voice automation, built a voice agent that took real taxi bookings on bad phone lines at night, and it now builds the cognition everything else here runs on. This is the part that pays for things.
-- **[The DAX Foundation](https://daxfoundation.org/)** — deliberately separate from the company. A company can commit to a constraint; it should not also be the thing that holds the constraint. So the Foundation holds the mission, the constraint, and the definitions that everything else refers back to. It is not incorporated yet, and the site says so plainly.
+- **[Obsidian Delta](https://www.obsidiandelta.com)** — the company, incorporated in 2015. An earlier version of this post said it was fourteen years old; 2015 is the date on the certificate. It started in telephony and voice automation, built a voice agent that took real taxi bookings on bad phone lines at night, and it now builds the cognition everything else here runs on. This is the part that pays for things.
+- **[The DAX Foundation](https://daxfoundation.org/)** — deliberately separate from the company. A company can commit to a constraint; it should not also be the thing that holds the constraint. So the Foundation holds the mission, the constraint, and the definitions that everything else refers back to. When I wrote this in September it was not incorporated yet. It has been since November 2026.
 - **[Fuckery](https://github.com/ObsidianDelta/Fuckery)** — the name is a joke, the thing is not. It is a metacognitive framework, which is a pompous way of saying it is a tool for thinking about how thinking gets shaped. One idea holds it up: structure forms under pressure, and then becomes the pressure that the next thing forms under. That loop is Fuckari. Free, openly licensed, no catch.
 - **[The Snowflake](/blog/snowflake-fuckari-in-action/)** — that loop, run against a single snowflake, step by step, twenty-eight times, in public. I chose a snowflake on purpose: nobody disputes the physics and nobody has anything at stake in the answer. If the method was going to fall over, it should fall over somewhere harmless.
 - **[The Constraint](/blog/the-constraint/)** — the serious one. Why I think the next few years are genuinely dangerous, what the people closest to this technology are actually saying about it in public, and what we built because we did not want to take the chance.
@@ -486,7 +486,7 @@ Nothing above asks to be taken on trust. Here is all of it, in one place.
 
 **The entities**
 
-- [The DAX Foundation](https://daxfoundation.org/) — the mission and the constraint. Not incorporated; that is stated where it needs to be.
+- [The DAX Foundation](https://daxfoundation.org/) — the mission and the constraint. Incorporated in November 2026; an earlier version of this post, from September, said it was not.
 - [Obsidian Delta](https://www.obsidiandelta.com) — the company. Builds the cognition.
 - [formaddie.com](https://formaddie.com) — you talk, Maddie listens, and a life becomes a memoir in your own voice.
 
