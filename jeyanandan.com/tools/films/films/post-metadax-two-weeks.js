@@ -61,7 +61,7 @@ beats:[
   show:[{s:'poly',lines:[isle],w:7,n:.24,c:['green','bone'],a:.4,at:[0,10,0]},{s:'poly',lines:[north,north],w:8,n:.2,c:['gold','hot'],a:.42,at:[0,10,0]}],cam:{d:near(1040),yaw:.14},
   then:[{on:'the line from',bg:'navy',show:[{s:'globe',r:GR,n:.55,c:['blue','lilac'],a:.24},{s:'dot',r:20,n:.03,c:'gold',a:.8,at:JAF},{s:'dot',r:20,n:.03,c:'rose',a:.8,at:TOR}],cam:{d:near(1130),y:-60,pit:-.12}}],
   words:[{t:'the dry northern\npeninsula',on:'the dry northern',x:430,y:-250,z:70,i:1,c:'gold',out:-3.4,tall:{x:0,y:-500}}],
-  labels:[{t:'Jaffna',p:[JAF[0]+(TALL?150:110),JAF[1]+20,JAF[2]],on:'Jaffna to',c:'gold',z:42},{t:'Toronto',p:[TOR[0]-(TALL?175:140),TOR[1]-10,TOR[2]],on:'Toronto',c:'rose',z:42}],
+  labels:[{t:'Jaffna',p:TALL?[JAF[0]+20,JAF[1]+85,JAF[2]]:[JAF[0]+110,JAF[1]+20,JAF[2]],on:'Jaffna to',c:'gold',z:42},{t:'Toronto',p:TALL?[TOR[0]-20,TOR[1]-85,TOR[2]]:[TOR[0]-140,TOR[1]-10,TOR[2]],on:'Toronto',c:'rose',z:42}],
   links:[{a:JAF,b:TOR,c:'gold',on:'Jaffna to',bend:-330}]},
  {say:'How to make it. The clay chatti on the fire: the fractions inside the cut bird, and the one rule no recipe writes down. No water.',bg:'maroon',hold:1.3,
   show:[...chatti(0,-40,0,290,.32),...steam(0,-170,0,200,.08),...[-2,-1,0,1,2].map(k=>({s:'icon',draw:flame,size:150+30*((k+2)%2),at:[k*105,225,40-Math.abs(k)*30],n:.06,c:['ember','rose'],a:.3}))],cam:{d:near(1080),pit:-.2,orbit:.03},
