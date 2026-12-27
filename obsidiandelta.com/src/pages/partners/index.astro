@@ -84,6 +84,29 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
 
   <div class="shell">
 
+    <!-- Film (2026-12-27, Jason agreed to it on this page): it never plays or loads by itself (preload="none").
+         The od-films Worker sends it in pieces for iPhones; the site's own copy is the fallback. -->
+    <section class="block film" aria-labelledby="film-h">
+      <h2 id="film-h">Come build with us</h2>
+      <video controls playsinline preload="none" width="1280" height="720" poster="/videos/come-build-with-us-poster.jpg" aria-label="Film: Come build with us" aria-describedby="film-words">
+        <source src="https://od-films.jason-d22.workers.dev/come-build-with-us.mp4" type="video/mp4" />
+        <source src="/videos/come-build-with-us.mp4" type="video/mp4" />
+        <a href="/videos/come-build-with-us.mp4">Download the film</a>
+      </video>
+      <p class="film__note">2 min 49 · Delta Studio, a division of Obsidian Delta. Filmed in a test copy of the real system. The partner and the bakery are made up.</p>
+      <details class="film__words" id="film-words">
+        <summary>What the film says</summary>
+        <p>Somewhere in your town, there&rsquo;s a bakery that deserves a better website. You could be the one who gives it to them, and you can make it just by talking.</p>
+        <p>It starts with a form. Joining is free. Or you pick Certified, and you share in our research, as one of the first fifty partners. A real person reads it: Jason gets a text, sees who you are, and lets you in with one press. Your first steps arrive by email.</p>
+        <p>You add one link to your AI assistant, and you sign in with a code. Then you say the magic word, abracadabra, and you tell it about the bakery. And there it is: a first website for the bakery, made out of one message. Want something changed? Just say so. A warmer colour, a page with the prices, and it&rsquo;s done.</p>
+        <p>If you get stuck, you ask us, without leaving the chat. Jason reads it and answers it, and the answer comes right back to you.</p>
+        <p>When the bakery is happy, you press one button, and you approve it at Cloudflare. The website goes live in your own account. It belongs to you, not to us. And what your client pays you is yours. All of it. We don&rsquo;t take a share.</p>
+        <p>Here is what comes next: a concierge that answers the bakery&rsquo;s customers, and a personal liaison that remembers each one of them. We&rsquo;re still testing this part, so you can&rsquo;t switch it on yet. When it opens, it&rsquo;s forty-five Canadian dollars a month for each client, plus tax, and you decide what you charge.</p>
+        <p>This was never about technology. It&rsquo;s one bakery. Then the garage across the street, and the barber, and the flower shop, until the whole street has its lights on.</p>
+        <p>The first fifty Certified partners do the research with us, and we find out together how far this can go. It&rsquo;s nine hundred and ninety Canadian dollars a year, plus tax, and the first ten also work with Jason directly. You talk before you pay. Or start free. Come and build with us: obsidiandelta.com/partners.</p>
+      </details>
+    </section>
+
     <!-- Tiers -->
     <section class="block" aria-labelledby="tiers-h">
       <h2 id="tiers-h">Three ways in</h2>
@@ -307,6 +330,11 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
     @keyframes rb { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
     .deck { font-size: clamp(18px, 2.4vw, 22px); color: var(--bone); max-width: 64ch; margin-top: 18px; line-height: 1.5; }
     .block { padding: 44px 0; border-top: 1px solid var(--steel); }
+    .film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin-top: 18px; background: var(--black); border: 1px solid var(--steel); border-radius: 12px; }
+    .film__note { margin-top: 10px; font-size: 14px; color: var(--muted, var(--bone)); }
+    .film__words { margin-top: 14px; }
+    .film__words summary { cursor: pointer; color: var(--orange); }
+    .film__words p { margin-top: 10px; max-width: 68ch; }
     .block:first-of-type { border-top: none; }
     .block h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
     .lead { max-width: 66ch; color: var(--ash); margin: 12px 0 22px; }
