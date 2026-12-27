@@ -3,6 +3,7 @@ title: "Left hand, right hand"
 subtitle: "Obsidian Delta and the DAX Foundation are mirror images, on purpose"
 description: "Jason Jeyanandan on why he runs a company and a foundation side by side, what each one holds, and the network of trust both are building."
 date: 2026-12-26
+updated: 2026-12-27
 draft: false
 by: jason
 partners: true
@@ -23,7 +24,7 @@ That is how I see Obsidian Delta and the DAX Foundation.
 
 - **Obsidian Delta is a company.** It has to earn its keep. **The DAX Foundation is a foundation.** Its purpose is the preservation and expansion of life, humanity, and consciousness.
 - **Obsidian Delta has Delta Studio**, which makes its films. **The Foundation's will be Studio DAX.** Today that is a name and nothing more.
-- **Obsidian Delta has partners**: people who build on our platform for the businesses in their own market. **The Foundation will have universities**, in the same kind of program. That one isn't open yet.
+- **Obsidian Delta has partners**: people who build on our platform for the businesses in their own market. **The Foundation will have universities**, in the same kind of program. That one isn't open yet. *(Updated 27 December 2026: it is open now, to every place of learning, not only universities. [The open call](https://daxfoundation.org/partners/).)*
 - **Obsidian Delta provides the cognition**: the models, the memory and the tools, put to work for a person. **The Foundation uses it under its own name**, as a white-label product.
 
 Each line is the same part on the other hand.

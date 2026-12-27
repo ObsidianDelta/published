@@ -3,7 +3,7 @@ title: "From the Suite to the Substrate"
 subtitle: "How a company that built telephones for taxi fleets ended up building cognitive infrastructure — and what it gives away"
 description: "Obsidian Delta started by selling enterprise telephony to taxi fleets in 2015. It is now the cognition provider behind a personal AI agent, an open learning platform, and an accountability protocol. This is the honest shape of how one became the other, and of a decision about who should hold the work, which changed in December 2026."
 date: 2026-11-09
-updated: 2026-12-26
+updated: 2026-12-27
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Out of that run, a few things survived and became the actual work. None of them 
 
 Obsidian Delta is a company. It builds things, it pays for the early compute, and it hands over what it builds. In the terms we use everywhere else, it is the **cognition provider** — the engine underneath, not the thing you point at. The cognition is provided by Obsidian Delta. That is as specific as we are going to be about it, on purpose.
 
-The place the work goes when it should belong to everyone is the DAX Foundation. On 4 November 2026 the Foundation filed its articles. The certificate is on its way.
+The place the work goes when it should belong to everyone is the DAX Foundation. On 4 November 2026 the Foundation filed its articles. The certificate is on its way. *(Updated 27 December 2026: the Foundation is incorporated now.)*
 
 So the sentence at the top is not a flourish. It is a description of something already partly done: Meta DAX and Delta Signal have been donated. The rest is in progress — the honest word, because most of it has not yet been transferred, and we are not going to say "given away" about anything still sitting on our side of the line.
 
@@ -82,7 +82,7 @@ A company that built telephones for taxi fleets ended up building cognitive infr
 
 We would rather you notice the gaps than have us paper over them.
 
-- **The Foundation's paperwork is in transit.** It filed articles on 4 November 2026 and the certificate is on its way. Until it lands, we are not reaching for the words people usually attach to a thing like this, because it is not yet those words.
+- **The Foundation's paperwork is in transit.** It filed articles on 4 November 2026 and the certificate is on its way. Until it lands, we are not reaching for the words people usually attach to a thing like this, because it is not yet those words. *(Updated 27 December 2026: the Foundation is incorporated now.)*
 - **Most of the intellectual property has not been transferred.** Meta DAX and Delta Signal are donated. Everything else is in the process of being donated. "In the process" is doing real work in that sentence.
 - **The Constraint Protocol has run in full exactly once.** Three instances, three machines, all Jason's. No outside party has yet taken part, and we will say so until one does.
 - **We do not name who builds the cognition underneath.** The public line is that it is provided by Obsidian Delta, and that is the whole line.

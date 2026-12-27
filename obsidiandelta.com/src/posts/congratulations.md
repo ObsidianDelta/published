@@ -1,11 +1,12 @@
 ---
 title: "Congratulations."
 subtitle: "Re. Interface I.J"
-description: "Obsidian Delta has been granted Cloudflare credits, in part because of the DAX Education Initiative, now MetaDAX under the Foundation. A note on one click, a night shift, and what comes next."
+description: "Obsidian Delta has been granted Cloudflare credits, in part because of our learning work, now Meta DAX under the Foundation. A note on one click, a night shift, and what comes next."
 date: 2026-12-02
+updated: 2026-12-27
 draft: false
 ---
-Congratulations are in order to Obsidian Delta for being granted the Cloudflare credits, in part because of the DAX Education Initiative, which is now MetaDAX under the Foundation.
+Congratulations are in order to Obsidian Delta for being granted the Cloudflare credits, in part because of our learning work, which is now Meta DAX under the Foundation.
 
 Recognition always arrives later than the work. It shows up long after the late nights, the false starts, the systems that broke at 3 a.m. and the ones that, quietly, did not. By the time someone outside notices, the people inside have already moved three steps further. So this isn't a victory lap. It's a marker on the trail: a place to stop, look back once, and then keep walking.
 
@@ -39,7 +40,7 @@ Credentials matter, so here are ours. Not promises, just the work.
 
 **M23, and a phone number you can call.** M23 is our voice and conversation platform. As of this week you can pick up an ordinary phone, dial a number, and hold a back-and-forth conversation with an AI that answers on M23. No app, no login, no screen. Just a voice on the line. For a lot of people, a phone call is still the most human interface there is. We think that's exactly where AI should meet them.
 
-**The DAX Foundation and MetaDAX.** What began as the DAX Education Initiative is now MetaDAX, under the Foundation. The name is a deliberate nod to Asimov: a long-horizon institution built to carry knowledge forward and put it into the hands of the people who need it. Education isn't a side project for us. It's the reason the rest exists.
+**The DAX Foundation and Meta DAX.** What began as the DAX Education Initiative is now Meta DAX, under the Foundation. The name is a deliberate nod to Asimov: a long-horizon institution built to carry knowledge forward and put it into the hands of the people who need it. Education isn't a side project for us. It's the reason the rest exists.
 
 **The Human Interface Gesture Library.** An open set of experiments, hosted at DaxFoundation.org, exploring how the smallest human gestures can drive real systems. This is where one-click deploy gets tested in the wild.
 
@@ -66,6 +67,8 @@ There's a version of this post that lists roadmaps and dates. This isn't that ve
 What I'll say is this: the guard on the night shift asked a question, and he's still asking it. The tools are better now. The team is bigger. The credits are real. And the answer, more and more, fits in a single click.
 
 More to come. Stay tuned.
+
+*(Updated 27 December 2026: the opening now says "our learning work"; the old name, the DAX Education Initiative, stays below as a name, and the name is now written Meta DAX.)*
 
 **JR**
 

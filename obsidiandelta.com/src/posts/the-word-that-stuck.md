@@ -2,6 +2,7 @@
 title: "The Word That Stuck"
 description: "Multiculturalism, kept properly: a careful way to preserve a culture so it can be shared, without the person at the centre ever losing hold of it."
 date: 2026-11-20
+updated: 2026-12-27
 draft: false
 ---
 
@@ -29,7 +30,9 @@ I wanted a third way: to keep a culture the way a careful anthropologist would, 
 
 ## Maddie
 
-This November I incorporated a not-for-profit, the DAX Foundation (legal name: Delta DAX Foundation), to carry that work.
+This November I incorporated a foundation, the DAX Foundation (legal name: Delta DAX Foundation), to carry that work.
+
+*(Updated 27 December 2026: this sentence now calls the DAX Foundation "a foundation". Maddie is built and run by Obsidian Delta, like everything except Meta DAX, which was given to the Foundation.)*
 
 The first piece of it is Maddie. Maddie holds life-story conversations. It is modelled on how cultural anthropologists engage people: non-invasively. It listens. It tries to understand. It catalogues. It does not interrogate, and it does not rush.
 
@@ -81,6 +84,8 @@ Je suis arrivé au Canada enfant. L'un de mes premiers souvenirs de ce pays, c'e
 
 Ce mot est resté. Depuis, je consacre beaucoup de temps à essayer d'en être digne.
 
-Ce mois-ci, j'ai constitué un organisme à but non lucratif, la Fondation DAX (nom légal : Delta DAX Foundation), pour porter ce travail. Sa première réalisation s'appelle Maddie : elle recueille des récits de vie à la manière d'un anthropologue, sans jamais s'imposer. Elle écoute, elle cherche à comprendre, elle catalogue. Vos mots restent vos mots, conservés tels quels et attribuables à vous. C'est vous qui décidez ce qui est partagé. Et ce qui est dit « à titre confidentiel » le reste.
+Ce mois-ci, j'ai constitué une fondation, la Fondation DAX (nom légal : Delta DAX Foundation), pour porter ce travail. Sa première réalisation s'appelle Maddie : elle recueille des récits de vie à la manière d'un anthropologue, sans jamais s'imposer. Elle écoute, elle cherche à comprendre, elle catalogue. Vos mots restent vos mots, conservés tels quels et attribuables à vous. C'est vous qui décidez ce qui est partagé. Et ce qui est dit « à titre confidentiel » le reste.
+
+*(Mis à jour le 27 décembre 2026 : cette phrase appelle maintenant la Fondation DAX « une fondation ». Maddie est conçue et exploitée par Obsidian Delta, comme tout sauf Meta DAX, qui a été donné à la Fondation.)*
 
 Si vous faites partie d'une communauté, si vous êtes un aîné porteur d'une histoire, un enseignant ou un chercheur en histoire orale, et que vous souhaitez participer, ou simplement me dire là où je me trompe, j'aimerais vous entendre. Écrivez-moi à jason@obsidiandelta.com. Il n'y a rien à acheter. Il n'y a que du travail à accomplir, ensemble, main dans la main.

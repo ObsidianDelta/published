@@ -60,7 +60,7 @@ Who files the requests in your initiative today, and where do they go?
 - Obsidian Delta, Opportunities, door 1 "Packages, built for you" ("you read it before it goes to a learner"): https://www.obsidiandelta.com/opportunities/#packages
 - Obsidian Delta, Opportunities, door 3 "Build with us" (partners, contributors, hackathon planned with no date): https://www.obsidiandelta.com/opportunities/#build-with-us
 - Obsidian Delta site, desk widget loaded on every page (view source), and the widget script's own labels "How can we help?", "Record a message", "Type a message": https://www.obsidiandelta.com/ and https://cms.daxfoundation.org/widget.js
-- Meta DAX repository, Contributing to MetaDAX (quoted lines, four ways to contribute): https://github.com/daxfoundation/metadax/blob/main/CONTRIBUTING.md
+- Meta DAX repository, Contributing to Meta DAX (quoted lines, four ways to contribute): https://github.com/daxfoundation/metadax/blob/main/CONTRIBUTING.md
 - Constraint Protocol README, "A first adopter who is not neutral" (quoted line): https://github.com/daxfoundation/constraint-protocol
 - formaddie, "The recipe is the story", 11 October 2026 (quoted lines): https://formaddie.com/blog/the-recipe-is-the-story/
 - Showcases opened for the examples: https://daxfoundation.org/metadax/showcases/stockage-imbrique/ , https://daxfoundation.org/metadax/showcases/words-into-algebra/ , https://daxfoundation.org/metadax/showcases/first-week-at-the-bakery/

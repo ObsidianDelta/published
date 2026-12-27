@@ -3,7 +3,7 @@ title: "Corporate Social Synergy"
 subtitle: "One idea, attempted four times across twenty-two years, and why it kept failing"
 description: "When a telephony company starts putting its work behind a foundation, the natural reading is a pivot. It is the opposite. It is the fourth attempt at a single idea that began in 2004, and that only ever failed for one reason: coordinating what companies give had nothing to run on."
 date: 2026-11-09
-updated: 2026-12-26
+updated: 2026-12-27
 draft: false
 ---
 
@@ -79,6 +79,6 @@ It does not claim any of the first three attempts succeeded. They did not. AllCh
 
 It does not offer numbers. We have no verified user counts, donation totals, or participating-charity figures for AllCharities.org or 1Click1Life. The original documentation of corporate social synergy is lost; the 2021 videos are the surviving record, and part of that record is still being recovered.
 
-It does not tell you the DAX Foundation is an incorporated entity, a registered charity, or anything that could issue a receipt. It is not. Obsidian Delta is *in the process of* donating intellectual property to it. That process is under way, not finished, and we will say when it is.
+It does not tell you the DAX Foundation is an incorporated entity, a registered charity, or anything that could issue a receipt. It is not. Obsidian Delta is *in the process of* donating intellectual property to it. That process is under way, not finished, and we will say when it is. *(Updated 27 December 2026: the DAX Foundation is incorporated now. It still cannot issue a receipt.)*
 
 And it does not claim the fourth attempt has worked. The Constraint Protocol has run in full once. The donation is in progress. This is an idea with twenty-two years and three failures behind it, being attempted a fourth time with, at last, something underneath it to run on. Whether that is enough is not yet a thing we are entitled to say. When it has run, we will say how many times.

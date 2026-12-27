@@ -7,6 +7,8 @@ draft: false
 ---
 Obsidian Delta is open for business. The pricing is public, the partner program takes registrations from any country, and the platform the work runs on is running today as working simulations. This post says plainly what we do, what we charge, and why we think we have earned the right to ask.
 
+*(Updated 27 December 2026: our core team is at capacity, so new work goes to our partner network, and the partner program opens in Canada and the United States first. Where this post said "built with Microsoft Research", the exact words are "forged in coordination with Microsoft Research".)*
+
 ## What we are
 
 Obsidian Delta is a web agency with a decade of shipped systems behind it. We design one platform — a fast bilingual site, direct ordering with no marketplace commission, point-of-sale integration, in-store screens, a multilingual phone liaison and tools that AI assistants can call directly — and we run it as a single backend. Our core team is at capacity right now, so you get the same platform from a certified partner in your own market. (Updated 27 December 2026: we no longer take clients directly for now.)
@@ -22,9 +24,9 @@ Credentials matter, so here is our record. No promises, just the work, all of it
 
 **Obsidian Delta, since 2015.** This is not a first attempt. We have shipped systems that businesses depend on for more than a decade.
 
-**Telephony at scale.** Our roots are in the phone. Delta Suite is our enterprise telephony platform for taxi dispatch, handling thousands of simultaneous calls. Delta Suite 2.0 added voice automation in 2022, built with Microsoft Research on 3CX; the company reports it cut the need for live call takers by up to 60%. That is the foundation under Phase 1 of the agency roadmap, the phone liaison: we have done telephony at scale, under load, for real operators, and we are bringing that to every business we build for.
+**Telephony at scale.** Our roots are in the phone. Delta Suite is our enterprise telephony platform for taxi dispatch, handling thousands of simultaneous calls. Delta Suite 2.0 added voice automation in 2022, forged in coordination with Microsoft Research, on 3CX; the company reports it cut the need for live call takers by up to 60%. That is the foundation under Phase 1 of the agency roadmap, the phone liaison: we have done telephony at scale, under load, for real operators, and we are bringing that to every business we build for.
 
-**Published, in public, on the record.** Obsidian Delta is the first sponsor of the DAX Foundation. MetaDAX publishes open learning recipes with five live showcases. [formaddie.com](https://formaddie.com) released on 21 September 2026. Cloudflare granted us startup credits in December 2026. Our site and our work are published in the open and versioned on GitHub, so what we say and what we ship are the same thing, line by line.
+**Published, in public, on the record.** Obsidian Delta is the first sponsor of the DAX Foundation. Meta DAX publishes open learning recipes with five live showcases. *(Updated 27 December 2026: the library now holds more than five, and the name, once written MetaDAX, is written Meta DAX. [The library](https://daxfoundation.org/metadax/showcases/).)* [formaddie.com](https://formaddie.com) released on 21 September 2026. Cloudflare granted us startup credits in December 2026. Our site and our work are published in the open and versioned on GitHub, so what we say and what we ship are the same thing, line by line.
 
 **Who leads it.** Jason Jeyanandan leads Obsidian Delta — [LinkedIn](https://linkedin.com/in/jasonjeyanandan), [jeyanandan.com](https://jeyanandan.com). His line, and ours: *If you're not failing at something, you are not succeeding.*
 
