@@ -1,0 +1,118 @@
+---
+// /site-index/ -- every page that is up, on one page (2026-12-27, Jason: "I just want to
+// get an overview of what's coming back up... you could do this on your site index").
+// A page that lib-functions/released.js still holds back is left off by itself, and the
+// publications come from src/posts, so this list cannot drift from what is really there.
+import Base from '../../layouts/Base.astro';
+import { posts, SERIES, seriesOf } from '../_posts.js';
+import { isReleased } from '../../../lib-functions/released.js';
+
+const groups = [
+  {
+    title: 'Start here',
+    pages: [
+      ['/', 'The front page', ''],
+      ['/gift/', 'What does love sound like?', 'The sound studio, and a note on where things stand'],
+      ['/definitions/', 'Definitions', 'What we mean by each word, with every change dated'],
+      ['/definitions/#cognitive-companion', 'The cognitive companion', 'Its place on the definitions page'],
+      ['/partners/', 'Research with us', 'An open call to every place of learning, and Gesture Lab registration'],
+      ['/about/', 'About the Foundation', 'Who we are, and how this is built and paid for'],
+      ['/what-this-is/', 'What this is', 'A short statement from the founder, in English and French'],
+    ],
+  },
+  {
+    title: 'The map, one question at a time',
+    pages: [
+      ['/explain/', 'What is the DAX Foundation?', 'The map, and the way into each walk'],
+      ['/explain/metadax/', 'Meta DAX', 'A guided walk'],
+      ['/explain/nova-dax/', 'Nova DAX', 'A guided walk'],
+      ['/explain/skippy-dax/', 'Skippy DAX', 'A guided walk. It comes after Nova DAX, a piece at a time'],
+      ['/explain/constraint-protocol/', 'The Constraint Protocol', 'A guided walk'],
+    ],
+  },
+  {
+    title: 'Meta DAX',
+    pages: [
+      ['/metadax/', 'Pick your chair', 'The way in for everyone'],
+      ['/metadax/homeschool/', 'For homeschooling', ''],
+      ['/metadax/teacher/', 'For teachers', ''],
+      ['/metadax/tutor/', 'For tutors', ''],
+      ['/metadax/trainer/', 'For trainers', ''],
+      ['/metadax/guide/', 'How to use it', 'Make a first lesson, step by step'],
+      ['/metadax/guide/faq/', 'Questions and answers', ''],
+      ['/metadax/samples/', 'Samples', 'Single lessons to open and try'],
+      ['/metadax/showcase/', 'Six samples', 'Six people, six complete lessons'],
+      ['/metadax/showcases/', 'The library', 'The larger pieces'],
+      ['/metadax/research/', 'The research and its results', 'What worked, and what didn’t'],
+      ['/metadax/epic/', 'Version 0.0.0.1', 'The long view, and every experiment with its verdict'],
+    ],
+  },
+  {
+    title: 'The Constraint Protocol',
+    pages: [
+      ['/constraint-protocol/', 'The Constraint Protocol, honestly', 'What it is, what one run showed, and what it does not prove'],
+    ],
+  },
+  {
+    title: 'Contact and policies',
+    pages: [
+      ['/contact/', 'Contact', ''],
+      ['/press/', 'Press', ''],
+      ['/films/', 'Films', ''],
+      ['/privacy/', 'Privacy', ''],
+      ['/security/', 'Security', ''],
+    ],
+  },
+]
+  .map((g) => ({ ...g, pages: g.pages.filter(([path]) => isReleased(path.split('#')[0])) }))
+  .filter((g) => g.pages.length > 0);
+
+const series = Object.keys(SERIES)
+  .map((k) => ({ title: SERIES[k].title, posts: seriesOf(k) }))
+  .concat({ title: 'Other writing', posts: posts.filter((p) => !p.series) })
+  .filter((s) => s.posts.length > 0);
+---
+<Base title="Site index · DAX Foundation" description="Every page on daxfoundation.org, in one list.">
+  <header class="lede">
+    <h1>Site index</h1>
+    <p>Every page that is up, in one list. We are opening the site a piece at a time, so it will grow.</p>
+  </header>
+
+  {groups.map((g) => (
+    <section class="block">
+      <h2>{g.title}</h2>
+      <ul>
+        {g.pages.map(([path, name, note]) => (
+          <li><a href={path}>{name}</a>{note && <span>{note}</span>}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="block">
+    <h2><a href="/writing/">Publications</a></h2>
+    {series.map((s) => (
+      <div>
+        <h3>{s.title}</h3>
+        <ul>{s.posts.map((p) => <li><a href={`/writing/${p.slug}/`}>{p.title}</a></li>)}</ul>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .lede { padding-block: 3.5rem 2rem; }
+  h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); font-weight: 400; line-height: 1.22; }
+  .lede p { margin: 0; max-width: 36em; color: #cfcfcf; }
+  .block { padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 0.5rem; font-size: 1.25rem; font-weight: 500; }
+  h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; font-weight: 500; color: #cfcfcf; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; gap: 0 2rem; }
+  li a { padding-block: 0.6rem; }
+  li span { padding-bottom: 0.6rem; margin-top: -0.35rem; color: #cfcfcf; font-size: 0.9375rem; }
+  @media (min-width: 44rem) {
+    li:has(span) { grid-template-columns: 1fr 1fr; align-items: baseline; }
+    li span { margin-top: 0; }
+  }
+</style>

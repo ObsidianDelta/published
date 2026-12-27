@@ -95,6 +95,19 @@ test('signup: a plain form post gets an HTML page back', async () => {
   assert.match(await r.text(), /on the preview list/);
 });
 
+test('gesture lab: names the place, keeps its own consent, and joins an existing entry', async () => {
+  const env = { PREVIEW_DB: fakeD1() };
+  await onRequestPost({ request: post(good), env });
+  const reg = { ...good, role: 'school', list: 'gesture-lab', institution: 'Test High School', kind: 'high-school', message: 'gaze' };
+  const r = await onRequestPost({ request: post(reg, { type: 'application/x-www-form-urlencoded' }), env });
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /You&#39;re registered/);
+  const [row] = env.PREVIEW_DB._db.prepare('SELECT * FROM preview_signups').all();
+  assert.equal(row.message, 'Gesture Lab: Test High School (high-school)\ngaze');
+  assert.equal(row.consent_version, 'preview-v1+gesture-lab-v1');
+  assert.deepEqual(validate({ ...reg, institution: '' }).errors, ['institution']);
+});
+
 test('signup: rate limit per IP per hour', async () => {
   const env = { PREVIEW_DB: fakeD1() };
   let last;

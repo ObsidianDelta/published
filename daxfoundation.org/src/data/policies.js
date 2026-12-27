@@ -16,10 +16,10 @@
 // AI model vendors, personal names, or capture capabilities beyond the Re·UI sentence.
 
 export const POLICY = {
-  version: '1.0',
-  date: '2026-11-05',
-  dateEn: '5 November 2026',
-  dateFr: '5 novembre 2026',
+  version: '1.1',
+  date: '2026-12-27',
+  dateEn: '27 December 2026',
+  dateFr: '27 décembre 2026',
   nextReview: '2027-02-05',
   nextReviewEn: '5 February 2027',
   nextReviewFr: '5 février 2027',
@@ -65,6 +65,7 @@ const privacyEn = {
 <h3 id="collect-preview">3.2 The preview list (daxfoundation.org/preview/)</h3>
 <p>If you join, we keep: your name, email, role (learner, parent, teacher, school, other), country, your message if you write one, your language, when you joined or updated your entry, and which consent text you agreed to.</p>
 <p>We do <strong>not</strong> keep your IP address with your entry. To stop spam, a salted, scrambled (hashed) form of your IP address is counted per hour and deleted after two hours. We send no email automatically; when we write, it is only about the preview.</p>
+<p><strong>Registering for the Gesture Lab</strong> (daxfoundation.org/partners/) uses the same list. If you register, we also keep the name of your place of learning and what kind of place it is, and we write only about research with the Foundation. Registration is for people 18 or older.</p>
 
 <h3 id="collect-reui">3.3 Re·UI and its relay (re.ui.research.daxfoundation.org)</h3>
 <p><strong>On your phone.</strong> Your phone reads your hand as 21 points per hand, on the phone. The hand-reading software is downloaded to your phone from servers run by Google and by jsDelivr, which receive your IP address and browser type when it downloads. No image is ever sent to us.</p>
@@ -195,6 +196,7 @@ const privacyFr = {
 <h3 id="fr-collect-preview">3.2 La liste d’aperçu (daxfoundation.org/preview/)</h3>
 <p>Si vous vous inscrivez, nous gardons : votre nom, votre courriel, votre rôle (apprenant, parent, enseignant, école, autre), votre pays, votre message si vous en écrivez un, votre langue, la date d’inscription ou de mise à jour, et le texte de consentement accepté.</p>
 <p>Nous ne gardons <strong>pas</strong> votre adresse IP avec votre inscription. Pour bloquer le pourriel, une forme salée et brouillée (hachée) de votre adresse IP est comptée par heure, puis effacée après deux heures. Aucun courriel n’est envoyé automatiquement ; quand nous écrivons, c’est seulement au sujet de l’aperçu.</p>
+<p><strong>L’inscription au Gesture Lab</strong> (daxfoundation.org/partners/) utilise la même liste. Si vous vous inscrivez, nous gardons aussi le nom de votre lieu d’apprentissage et le genre de lieu, et nous écrivons seulement au sujet de la recherche avec la Fondation. L’inscription est réservée aux personnes de 18 ans ou plus.</p>
 
 <h3 id="fr-collect-reui">3.3 Re·UI et son relais (re.ui.research.daxfoundation.org)</h3>
 <p><strong>Sur votre téléphone.</strong> Votre téléphone lit votre main en 21 points par main, sur le téléphone. Le logiciel de lecture de la main est téléchargé sur votre téléphone depuis des serveurs exploités par Google et par jsDelivr, qui reçoivent votre adresse IP et le type de navigateur lors du téléchargement. Aucune image ne nous est jamais envoyée.</p>
@@ -424,6 +426,12 @@ const securityFr = {
 // ------------------------------------------------------------------ CHANGELOG
 // Newest first. Each entry: version, date, what changed (both languages).
 export const CHANGELOG = [
+  {
+    version: '1.1',
+    date: '2026-12-27',
+    en: 'Registration for the Gesture Lab opens at daxfoundation.org/partners/, for people 18 or older. It uses the preview list, and adds the name and kind of your place of learning.',
+    fr: 'L’inscription au Gesture Lab ouvre à daxfoundation.org/partners/, pour les personnes de 18 ans ou plus. Elle utilise la liste d’aperçu et ajoute le nom et le genre de votre lieu d’apprentissage.',
+  },
   {
     version: '1.0',
     date: '2026-11-05',

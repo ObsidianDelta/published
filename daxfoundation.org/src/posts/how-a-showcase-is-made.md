@@ -2,6 +2,7 @@
 title: "How a showcase is made"
 description: "Brief, package, scenes, reader: the method behind the curry, the Stade and Words into Algebra, and what the honesty costs."
 date: 2026-10-18
+updated: 2026-12-27
 draft: false
 series: results
 part: 4
@@ -47,7 +48,7 @@ Add `?review=1` to the address and the seams show: on the first station, in Engl
 
 The [samples page](https://daxfoundation.org/metadax/samples/) says of every showcase "Model-generated; reviewed for safety, not certified." We give up the weight of a credential and show open edges: five questions still put to the cook, a Tamil layer marked unsigned, a French page without a named reader. A reader's attention is the one step we cannot speed up.
 
-In return the brief is on the page, so you can compare ask and result. A reader catches what a model cannot know: the curry card's family half comes from a call with Jason's mother and says "The one thing we do that no recipe says: no water", and the method drafted before the call did not, as [Thirty to One](https://jeyanandan.com/blog/thirty-to-one/) tells it. And what a stranger finds can be fixed in public, as [the stranger test](https://daxfoundation.org/writing/the-stranger-test/) shows.
+In return the brief is on the page, so you can compare ask and result. A reader catches what a model cannot know: the curry card's family half comes from a family phone call and says "The one thing we do that no recipe says: no water", and the method drafted before the call did not, as [Thirty to One](https://jeyanandan.com/blog/thirty-to-one/) tells it. And what a stranger finds can be fixed in public, as [the stranger test](https://daxfoundation.org/writing/the-stranger-test/) shows.
 
 ## What it means for you
 

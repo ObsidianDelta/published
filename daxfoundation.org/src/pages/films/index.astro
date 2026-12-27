@@ -8,7 +8,7 @@
 import Explain from '../../layouts/Explain.astro';
 import { byNewest, CREDIT } from '../../data/films.js';
 
-const films = byNewest();
+const films = byNewest().filter((f) => !f.held);
 const fmtDate = (iso) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-CA', {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
@@ -24,7 +24,7 @@ const fmtDate = (iso) =>
       <span>Films&nbsp;<span class="fp-dot">·</span>&nbsp;resonant publishing</span>
     </p>
     <h1 class="fp-h" id="films-page-h">Made in the open, as it happens.</h1>
-    <p class="fp-lede">A collective digest of everyone who shares the constraint. Each one is published as it is made &mdash; dark, then a light comes in. Newest first.</p>
+    <p class="fp-lede">A collective digest of everyone who shares the constraint. Each one is published as it is made &mdash; dark, then a light comes in.</p>
 
     <ol class="fp-list">
       {films.map((f) => (
@@ -57,7 +57,7 @@ const fmtDate = (iso) =>
     <div class="fp-start">
       <p class="fp-start-h">What now?</p>
       <ul class="fp-steps">
-        <li><a href="/home/#experience">Pick your experience &mdash; the home page opens for you &rarr;</a></li>
+        <li><a href="/partners/">Work with people who learn? Research with us &rarr;</a></li>
         <li><a href="/contact/">Teach already? Join as a guide &rarr;</a> <span class="fp-note">(18+ while we validate; guides first)</span></li>
       </ul>
     </div>

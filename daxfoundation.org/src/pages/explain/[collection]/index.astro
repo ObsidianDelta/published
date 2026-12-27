@@ -7,6 +7,7 @@
 import Explain from "../../../layouts/Explain.astro";
 import Chapter from "../../../components/explain/Chapter.astro";
 import RunHeader from "../../../components/explain/RunHeader.astro";
+import SkippyPromise from "../../../components/explain/SkippyPromise.astro";
 import { getCollectionChapters } from "../../../lib/explain/chapters.js";
 
 const META: Record<string, { title: string; description: string }> = {
@@ -38,5 +39,6 @@ const m = META[collection as string];
 ---
 <Explain title={m.title} description={m.description}>
   <RunHeader run={collection as any} chapters={chapters} />
+  {collection === "skippy-dax" && <SkippyPromise />}
   {chapters.map((c) => <Chapter chapter={c} total={chapters.length} />)}
 </Explain>

@@ -10,7 +10,8 @@ const visit = (path) => onRequest({
 });
 
 test('released pages and the files they load are served, still noindex', async () => {
-  for (const p of ['/', '/?v=1', '/gift/', '/figures/front/card.jpg', '/metadax', '/metadax/', '/metadax/guide/', '/metadax/play/', '/privacy/', '/security/', '/_astro/a.css', '/robots.txt', '/version.json', '/.well-known/security.txt']) {
+  for (const p of ['/', '/?v=1', '/gift/', '/figures/front/card.jpg', '/metadax', '/metadax/', '/metadax/guide/', '/metadax/play/', '/privacy/', '/security/', '/_astro/a.css', '/robots.txt', '/version.json', '/.well-known/security.txt',
+    '/definitions', '/definitions/', '/constraint-protocol/', '/explain/', '/explain/skippy-dax/01-what/', '/writing/', '/writing/run-it-with-us/', '/writing/feed.xml', '/metadax/epic/', '/about/', '/contact/', '/films/', '/films/39.4-from-the-dark.mp4', '/partners/', '/api/preview-signup', '/writing/a-gift-and-an-open-call/', '/press/', '/site-index/', '/what-this-is/']) {
     const res = await visit(p);
     assert.equal(res.status, 200, p);
     assert.match(res.headers.get('X-Robots-Tag'), /noindex/);
@@ -18,7 +19,7 @@ test('released pages and the files they load are served, still noindex', async (
 });
 
 test('everything else still goes to the gift', async () => {
-  for (const p of ['/home/', '/writing/', '/explain/skippy-dax/', '/about/', '/preview/', '/metadaxother/', '/metadax/epic', '/metadax/epic/', '/metadax/%65pic/', '/metadax//epic/', '/metadax/Epic/', '/sitemap.xml']) {
+  for (const p of ['/preview/', '/films/hey-skippy-01-family-hub.mp4', '/films/Hey-skippy-01-family-hub.mp4', '/metadaxother/', '/homework/', '/sitemap.xml', '/admin/preview/', '/api/other']) {
     const res = await visit(p);
     assert.equal(res.status, 302, p);
     assert.equal(res.headers.get('Location'), '/gift/');
@@ -26,10 +27,18 @@ test('everything else still goes to the gift', async () => {
   assert.equal(isReleased('/%E0%A4%A'), false);
 });
 
+test('the old home page goes to the front page', async () => {
+  for (const p of ['/home', '/home/']) {
+    const res = await visit(p);
+    assert.equal(res.status, 302, p);
+    assert.equal(res.headers.get('Location'), '/');
+  }
+});
+
 test('links to preview pages become text; the rest are untouched', () => {
   const keep = '<a href="/">Home</a><a class="x" href="/metadax/guide/">Guide</a><a href="https://github.com/x">Git</a><a href="#top">Top</a><a href="../">Up</a>';
   assert.deepEqual(unlinkHidden(keep, '/metadax/tutor/'), { html: keep, n: 0 });
-  const { html, n } = unlinkHidden('<a class="b" href="/writing/run-it-with-us/"><b>Run it</b></a>', '/metadax/research/');
+  const { html, n } = unlinkHidden('<a class="b" href="/preview/"><b>Preview</b></a>', '/metadax/research/');
   assert.equal(n, 1);
-  assert.equal(html, '<span data-in-preview><b>Run it</b></span>');
+  assert.equal(html, '<span data-in-preview><b>Preview</b></span>');
 });

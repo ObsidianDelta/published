@@ -2,6 +2,7 @@
 title: "The Teacher: the man who taught machines to learn"
 description: "The opening of a tribute series on Geoffrey Hinton. One researcher spent fifty years on an idea almost everyone had given up on — that a machine could learn the way a brain does — and in doing so handed the world the tools our free-learning mission is built on. Our commentary, not his word."
 date: 2026-11-06
+updated: 2026-12-27
 draft: false
 series: the-teacher
 part: 1
@@ -35,7 +36,7 @@ He is also disarmingly honest about how credit works. Describing the 2012 breakt
 
 ## Why we are writing this
 
-Because our mission is learning, and he is the person who taught machines to learn. Meta DAX is an attempt to invert the oldest ratio in education — to put far more teaching within reach of far more people, free, forever, built on paid compute — and it is only possible because the underlying machines can now be taught rather than hand-programmed. That capability is his legacy more than any single other person's. The cognition behind our own tools is provided by Obsidian Delta; the lineage of the science that makes any of it work runs straight through his lab.
+Because our mission is learning, and he is the person who taught machines to learn. Meta DAX is an attempt to invert the oldest ratio in teaching — to put far more teaching within reach of far more people, free, forever, built on paid compute — and it is only possible because the underlying machines can now be taught rather than hand-programmed. That capability is his legacy more than any single other person's. The cognition behind our own tools is provided by Obsidian Delta; the lineage of the science that makes any of it work runs straight through his lab.
 
 There is a second reason, and it is the one that makes this series more than a thank-you note. Having spent his life building these machines, Hinton spent the last few years of it warning the world about them — loudly, specifically, and at real personal cost. A teacher who tells you the truth about the thing he taught you, including the dangerous parts, is the only kind worth having. We take that seriously, because we are handing powerful tools to strangers and telling them to have fun. We had better mean the safety part too.
 

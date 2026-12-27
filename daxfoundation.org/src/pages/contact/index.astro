@@ -5,6 +5,7 @@
 // `noindex, follow` (findable by link, not by SEO) and is excluded from
 // src/pages/sitemap.xml.js. No street address, no phone -- Jason's call.
 import Base from '../../layouts/Base.astro';
+import { isReleased } from '../../../lib-functions/released.js';
 ---
 <Base
   title="Contact the DAX Foundation"
@@ -30,7 +31,7 @@ import Base from '../../layouts/Base.astro';
 
     <section>
       <h2>More</h2>
-      <p class="body"><a href="/what-this-is/">What this is</a> &middot; <a href="/press/">Press</a> &middot; <a href="/partners/">Partners</a></p>
+      <p class="body"><a href="/what-this-is/">What this is</a> &middot; <a href="/press/">Press</a>{isReleased('/partners/') && <> &middot; <a href="/partners/">Research with us</a></>}</p>
     </section>
   </article>
 </Base>

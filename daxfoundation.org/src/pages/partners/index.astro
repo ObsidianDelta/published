@@ -1,50 +1,125 @@
 ---
-// /partners/ -- the partner call, "Get people moving" (2026-11-06). Grounded in
-// claude/PR-BRANCH-20261106.md (initiative #1: technology giver, not gatekeeper)
-// and the tone of state/launch/levers/traction/03-help-join.md (honest, early,
-// "tell us what you're good at"). The offer: give the tools away free, teach
-// institutions to implement them, invite them to be validators. Humble, never
-// thirsty -- no money ask. Quiet front-door page: `noindex, follow`, kept out
-// of sitemap.xml.js. No AI vendor named; no private individuals.
+// /partners/ -- the open call (2026-12-27, Jason: "open up the research for ... any entity
+// that has been engaged in learning, universities, colleges, high schools, anything",
+// "we're taking registration for Gesture Lab again", "we're looking for partners to do the
+// research"). It replaces the November text, which offered free technology and teaching.
+//
+// The form posts to functions/api/preview-signup.js with list=gesture-lab (same origin, D1).
+// The November form asked for an emailed code from a service that was never switched on.
+// Adults only: nobody under 18 takes part yet. Kept out of search and sitemap.xml.js.
 import Base from '../../layouts/Base.astro';
+import { isReleased } from '../../../lib-functions/released.js';
+
+const kinds = [
+  ['university', 'University', 'Université'],
+  ['college', 'College', 'Collège'],
+  ['high-school', 'High school', 'École secondaire'],
+  ['trade-school', 'Trade or vocational school', 'École de métiers'],
+  ['school', 'Another school', 'Autre école'],
+  ['library', 'Library or community program', 'Bibliothèque ou programme communautaire'],
+  ['workplace', 'Workplace training', 'Formation en milieu de travail'],
+  ['other', 'Somewhere else people learn', 'Un autre lieu où l’on apprend'],
+];
 ---
 <Base
-  title="Partners — the DAX Foundation"
-  description="We're looking for partners to get people moving. We give the tools away free and teach you to run them. In English and French."
+  title="Research with us: an open call to every place of learning · DAX Foundation"
+  description="Universities, colleges, high schools, trade schools, libraries, workplaces: if people learn there, we would like to do research with you. Gesture Lab registration is open."
   wide
 >
-  <meta slot="head" name="robots" content="noindex, follow" />
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, follow" />
+    {/* a consent page: the analytics beacon stays off (tools/cf-beacon.mjs honours this) */}
+    <meta name="od-no-beacon" content="1" />
+  </Fragment>
   <article class="front">
     <header class="lede">
-      <h1>Get people moving</h1>
-      <p class="body">We&rsquo;re looking for partners &mdash; anyone who can help people move and learn. We&rsquo;ll give you the technology, and we&rsquo;ll teach you how to run it. It&rsquo;s free, and it stays free.</p>
-      <p class="body fr" lang="fr">Nous cherchons des partenaires &mdash; toute personne qui peut aider les gens &agrave; bouger et &agrave; apprendre. Nous vous donnons la technologie et nous vous apprenons &agrave; vous en servir. C&rsquo;est gratuit, et &ccedil;a le reste.</p>
+      <h1>An open call to every place of learning</h1>
+      <p class="body">We&rsquo;re looking for partners to do research with. If people learn where you are, this is for you, whatever the sign on the door says.</p>
+      <p class="body fr" lang="fr">Nous cherchons des partenaires pour faire de la recherche avec nous. Si des gens apprennent chez vous, cet appel s&rsquo;adresse &agrave; vous, peu importe ce qui est &eacute;crit sur la porte.</p>
+      <ul class="places">
+        <li>Universities</li><li>Colleges</li><li>High schools</li><li>Trade schools</li><li>Libraries</li><li>Community programs</li><li>Workplaces that train people</li>
+      </ul>
+      <a class="go" href="#register">Register for the Gesture Lab</a>
     </header>
 
     <section>
-      <h2>What we&rsquo;re offering</h2>
-      <p class="body">If you run a clinic, a gym, a school, a library, or a community program &mdash; a health institution or any institution that brings people together &mdash; we&rsquo;d like to hand you the tools and show you how to use them well. Keep them. Have fun with them. Do good with them.</p>
-      <p class="body fr" lang="fr">Si vous dirigez une clinique, un gymnase, une &eacute;cole, une biblioth&egrave;que ou un programme communautaire &mdash; un &eacute;tablissement de sant&eacute; ou tout milieu qui rassemble les gens &mdash; nous aimerions vous remettre les outils et vous montrer &agrave; bien les utiliser. Gardez-les. Amusez-vous avec. Faites du bien avec.</p>
+      <h2>What we&rsquo;re researching</h2>
+      <h3>The Gesture Lab: what passes between people without words</h3>
+      <p class="body">Learning has never been only words. It&rsquo;s a hand that points, eyes that follow it, a voice that rises when something matters. The lab studies gesture, gaze, posture, voice, and how a group thinks together around a shared screen.</p>
+      <p class="body fr" lang="fr">Apprendre n&rsquo;a jamais &eacute;t&eacute; qu&rsquo;une affaire de mots. C&rsquo;est une main qui pointe, des yeux qui la suivent, une voix qui monte quand quelque chose compte. Le labo &eacute;tudie le geste, le regard, la posture, la voix, et la fa&ccedil;on dont un groupe r&eacute;fl&eacute;chit devant un &eacute;cran partag&eacute;.</p>
+      <h3>Meta DAX: does it work with real people?</h3>
+      <p class="body">We&rsquo;ve run small experiments on how a lesson gets built for one person. So far models or scripts have played the people, and some of the experiments failed. The next step needs real teachers and real learners. <a href="/metadax/research/">Read what we found</a>, failures included.</p>
+      <p class="body fr" lang="fr">Nous avons men&eacute; de petites exp&eacute;riences sur la fa&ccedil;on de b&acirc;tir une le&ccedil;on pour une seule personne. Jusqu&rsquo;ici, des mod&egrave;les ou des scripts ont jou&eacute; le r&ocirc;le des gens, et certaines exp&eacute;riences ont &eacute;chou&eacute;. La prochaine &eacute;tape demande de vrais enseignants et de vrais apprenants. <a href="/metadax/research/">Lisez ce que nous avons trouv&eacute;</a>, &eacute;checs compris.</p>
+      <h3>The Sound Lab: what does love sound like?</h3>
+      <p class="body">You can <a href="/gift/">try the studio now</a>. We&rsquo;d like to study what people hear in love across languages and cultures.</p>
+      <p class="body fr" lang="fr">Vous pouvez <a href="/gift/">essayer le studio</a> d&egrave;s maintenant. Nous aimerions &eacute;tudier ce que les gens entendent dans l&rsquo;amour, d&rsquo;une langue et d&rsquo;une culture &agrave; l&rsquo;autre.</p>
     </section>
 
     <section>
-      <h2>Be a validator</h2>
-      <p class="body">We&rsquo;re early, and we&rsquo;d rather say so than pretend otherwise. The most useful thing a partner can do is run this for real and help us check that it works &mdash; tell us what holds up and what doesn&rsquo;t. That&rsquo;s what we mean by a validator.</p>
-      <p class="body fr" lang="fr">Nous en sommes au d&eacute;but, et nous pr&eacute;f&eacute;rons le dire plut&ocirc;t que de faire semblant. La chose la plus utile qu&rsquo;un partenaire puisse faire, c&rsquo;est de l&rsquo;utiliser pour de vrai et de nous aider &agrave; v&eacute;rifier que &ccedil;a fonctionne &mdash; nous dire ce qui tient et ce qui ne tient pas. C&rsquo;est ce que nous appelons un validateur.</p>
+      <h2>What doing it together means</h2>
+      <p class="body">You bring a question, a room, or people who know how learning happens. We bring the tools and the experiments so far. What we learn is published in the open, with your name on your part of it.</p>
+      <p class="body fr" lang="fr">Vous apportez une question, une salle, ou des gens qui savent comment on apprend. Nous apportons les outils et les exp&eacute;riences d&eacute;j&agrave; men&eacute;es. Ce que nous apprenons est publi&eacute; au grand jour, et votre part porte votre nom.</p>
+      <p class="body">We&rsquo;re early. For now everyone who takes part is 18 or older, so at a high school we start with the staff. Any study with people goes through your own ethics review first.</p>
+      <p class="body fr" lang="fr">Nous en sommes au d&eacute;but. Pour l&rsquo;instant, toutes les personnes qui participent ont 18 ans ou plus&nbsp;: dans une &eacute;cole secondaire, nous commen&ccedil;ons donc par le personnel. Toute &eacute;tude avec des personnes passe d&rsquo;abord par votre propre comit&eacute; d&rsquo;&eacute;thique.</p>
+    </section>
+
+    <section id="register">
+      <h2>Register for the Gesture Lab</h2>
+      <p class="body">Registration is open. A person reads every one and writes back.</p>
+      <p class="body fr" lang="fr">Les inscriptions sont ouvertes. Une personne lit chacune d&rsquo;elles et vous r&eacute;pond.</p>
+      <form class="reg" method="post" action="/api/preview-signup" data-register>
+        <label>Your name <span class="fr" lang="fr">Votre nom</span><input type="text" name="name" required maxlength="100" autocomplete="name" /></label>
+        <label>Your email there <span class="fr" lang="fr">Votre courriel &agrave; cet endroit</span><input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+        <label>Where people learn with you <span class="fr" lang="fr">Votre &eacute;tablissement ou programme</span><input type="text" name="institution" required maxlength="200" autocomplete="organization" /></label>
+        <label>What kind of place is it? <span class="fr" lang="fr">Quel genre d&rsquo;endroit&nbsp;?</span>
+          <select name="kind" required><option value="">Choose one &middot; Choisissez</option>{kinds.map(([v, en, fr]) => <option value={v}>{en} · {fr}</option>)}</select>
+        </label>
+        <label>Country <span class="fr" lang="fr">Pays</span><input type="text" name="country" required maxlength="60" autocomplete="country-name" /></label>
+        <label>What would you like to find out? (optional) <span class="fr" lang="fr">Que voudriez-vous d&eacute;couvrir&nbsp;? (facultatif)</span><textarea name="message" rows="4" maxlength="700"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="list" value="gesture-lab" />
+        <input type="hidden" name="role" value="school" />
+        <input type="hidden" name="t" value="" />
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required /><span>I&rsquo;m 18 or older. Keep these details and write to me about research with the Foundation, and nothing else. <span class="fr" lang="fr">J&rsquo;ai 18 ans ou plus. Gardez ces renseignements et &eacute;crivez-moi au sujet de la recherche avec la Fondation, et de rien d&rsquo;autre.</span></span></label>
+        <button type="submit">Register &middot; <span lang="fr">S&rsquo;inscrire</span></button>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </form>
+      <p class="body">Your registration is private. <a href="/privacy/#collect-preview">What we keep</a>. To have it deleted, write to <a href="mailto:dax@daxfoundation.org">dax@daxfoundation.org</a>.</p>
+      <p class="body fr" lang="fr">Votre inscription est priv&eacute;e. <a href="/privacy/#fr-collect-preview">Ce que nous gardons</a>. Pour la faire effacer, &eacute;crivez &agrave; <a href="mailto:dax@daxfoundation.org">dax@daxfoundation.org</a>.</p>
     </section>
 
     <section>
-      <h2>Take a look first</h2>
-      <p class="body">The recipe is open for anyone to read: <a href="https://github.com/daxfoundation/metadax">github.com/daxfoundation/metadax</a>. You can see what Meta&nbsp;DAX does at the <a href="/metadax/">hub</a>, with <a href="/metadax/samples/">samples</a> you can open (everyone in them is made up).</p>
-      <p class="body fr" lang="fr">La recette est ouverte &agrave; qui veut la lire : <a href="https://github.com/daxfoundation/metadax">github.com/daxfoundation/metadax</a>. Vous pouvez voir ce que fait Meta&nbsp;DAX au <a href="/metadax/">centre</a>, avec des <a href="/metadax/samples/">&eacute;chantillons</a> &agrave; ouvrir (tous les personnages sont invent&eacute;s).</p>
-    </section>
-
-    <section>
-      <h2>Team up with us</h2>
-      <p class="body">Tell us what you do and what you&rsquo;d like to try. Write to <a href="mailto:dax@daxfoundation.org">dax@daxfoundation.org</a> &mdash; see <a href="/contact/">Contact</a>.</p>
-      <p class="body fr" lang="fr">Dites-nous ce que vous faites et ce que vous aimeriez essayer. &Eacute;crivez &agrave; <a href="mailto:dax@daxfoundation.org">dax@daxfoundation.org</a> &mdash; voir <a href="/contact/">Contact</a>.</p>
+      <h2>Something other than the Gesture Lab?</h2>
+      <p class="body">Write to <a href="mailto:dax@daxfoundation.org">dax@daxfoundation.org</a> and tell us what you&rsquo;d like to study.{isReleased('/writing/run-it-with-us/') && <> The open questions on Meta DAX are in <a href="/writing/run-it-with-us/">Run it with us</a>.</>}</p>
+      <p class="body fr" lang="fr">&Eacute;crivez &agrave; <a href="mailto:dax@daxfoundation.org">dax@daxfoundation.org</a> et dites-nous ce que vous aimeriez &eacute;tudier.</p>
     </section>
   </article>
+
+  <script is:inline>
+    (function () {
+      var form = document.querySelector('[data-register]');
+      if (!form || !window.fetch) return;
+      var status = form.querySelector('[data-status]');
+      var button = form.querySelector('button');
+      form.elements.t.value = String(Date.now());
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var body = {};
+        new FormData(form).forEach(function (v, k) { body[k] = v; });
+        button.disabled = true;
+        status.textContent = 'Sending\u2026';
+        fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) {
+            button.disabled = false;
+            if (r.ok) { form.reset(); form.elements.t.value = String(Date.now()); status.textContent = 'You\u2019re registered. Thank you. A person will write back. \u00b7 Vous \u00eates inscrit. Merci. Une personne vous r\u00e9pondra.'; return; }
+            status.textContent = r.status === 429 ? 'Too many tries from here. Please try again in an hour.'
+              : r.status === 400 ? 'Something is missing or not quite right. Please check the form.'
+              : 'That did not go through. Please write to dax@daxfoundation.org instead.';
+          })
+          .catch(function () { button.disabled = false; status.textContent = 'That did not go through. Please write to dax@daxfoundation.org instead.'; });
+      });
+    })();
+  </script>
 </Base>
 
 <style>
@@ -59,8 +134,8 @@ import Base from '../../layouts/Base.astro';
   .body { margin: 0; max-width: 40em; color: #cfcfcf; }
   .body + .body { margin-top: 1rem; }
   .body.fr { font-size: 0.9375em; color: var(--muted); }
-  section { padding-block: 1.25rem 0; border-top: 1px solid var(--line); }
-  section:first-of-type { margin-top: 1.25rem; }
+  section { padding-block: 1.25rem 2.5rem; border-top: 1px solid var(--line); }
+
   h2 {
     margin: 0 0 1.25rem;
     font-size: 0.8125rem;
@@ -74,4 +149,21 @@ import Base from '../../layouts/Base.astro';
   @media (max-width: 34rem) {
     .lede { padding-block: 2.5rem 2rem; }
   }
+
+  .places { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .places li { padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9375rem; color: #cfcfcf; }
+  .go { display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.25rem; border: 1px solid var(--fg); color: var(--fg); text-decoration: none; }
+  .go:hover, .go:focus-visible, .reg button:hover, .reg button:focus-visible { background: var(--fg); color: #0a0a0a; }
+  h3 { margin: 1.5rem 0 0.35rem; font-size: 1.0625rem; font-weight: 500; color: var(--fg); }
+  .reg { max-width: 40em; margin-top: 1.5rem; display: grid; gap: 1.1rem; }
+  .reg label { display: block; color: #cfcfcf; }
+  .reg input:not([type="checkbox"]), .reg select, .reg textarea { box-sizing: border-box; display: block; width: 100%; margin-top: 0.35rem; padding: 0.65rem 0.75rem; border: 1px solid #6a6a6a; border-radius: 0; background: #0a0a0a; color: var(--fg); font: inherit; font-size: 1rem; }
+  .reg .consent { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .reg .consent input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; }
+  .reg button { justify-self: start; padding: 0.75rem 1.25rem; border: 1px solid var(--fg); background: none; color: var(--fg); font: inherit; cursor: pointer; }
+  .reg button[disabled] { opacity: 0.5; cursor: default; }
+  .reg .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .reg .fr { color: var(--muted); font-size: 0.9375em; }
+  .status { margin: 0; color: var(--fg); }
+  .status:empty { display: none; }
 </style>

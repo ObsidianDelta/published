@@ -2,7 +2,7 @@
 title: How this is paid for, and what we will measure
 description: Compute, coffee and sponsors; no Foundation money; and the measurement that has not happened yet.
 date: 2026-10-18
-updated: 2026-10-20
+updated: 2026-12-27
 draft: false
 series: results
 part: 5
@@ -32,7 +32,7 @@ There are two doors. [Ko-fi](https://ko-fi.com/jeyanandan) takes a one-off coffe
 
 ## What a fiscal sponsor would change
 
-The Foundation is not incorporated, and that matters to anyone who funds through a grant programme. The Saskatoon Community Foundation's grant FAQ says that "most Saskatoon Community Foundation grants programs are open only to 'qualified donees' as defined by the Income Tax Act of Canada." A programme drawn that way, as things stand, leaves out the Foundation. The same page names the usual route round: "In some cases, it may be possible to partner with a qualified donee which can act as a fiscal sponsor for the program to receive the funds" ([Saskatoon Community Foundation, Grant FAQs](https://saskatooncommunityfoundation.ca/grants-partners/partner-hub/grant-faqs/)).
+The Foundation was incorporated in November 2026, but it is not a qualified donee, and that matters to anyone who funds through a grant programme. The Saskatoon Community Foundation's grant FAQ says that "most Saskatoon Community Foundation grants programs are open only to 'qualified donees' as defined by the Income Tax Act of Canada." A programme drawn that way, as things stand, leaves out the Foundation. The same page names the usual route round: "In some cases, it may be possible to partner with a qualified donee which can act as a fiscal sponsor for the program to receive the funds" ([Saskatoon Community Foundation, Grant FAQs](https://saskatooncommunityfoundation.ca/grants-partners/partner-hub/grant-faqs/)).
 
 So a fiscal sponsor changes who receives the money: a qualified donee does, on behalf of the work. It also adds a duty. The Canada Revenue Agency's guidance on [using an intermediary](https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/policies-guidance/using-intermediary-carry-a-charitys-activities-within-canada.html) says that when resources are transferred to one, the party transferring them must "direct and control the use of those resources". That is general guidance, not a description of any arrangement of ours, but it is why "fiscal sponsor" reads as a partnership with duties on both sides, not a mailbox. This describes how the arrangement works. It is not a plan, and nothing here says a sponsor exists.
 

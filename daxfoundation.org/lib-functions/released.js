@@ -5,16 +5,24 @@
 //
 // 2026-12-22 (Jason: "let's release Metadax"): /metadax/ and the policies are out.
 // 2026-12-25 (Jason: a front page like obsidiandelta.com's): / is a page of its own again.
+// 2026-12-27 (Jason: "I need everything that we had up for metadax before up and running,
+// especially like the definition sections"): what was public before 15 November is back,
+// except /home/ (the front page took its place; the middleware sends it to /) and
+// /preview/, the sign-up list, which waits for his word.
 const FRONT = '/';
-export const RELEASED = ['/gift/', '/metadax/', '/privacy/', '/security/'];
+export const RELEASED = [
+  '/gift/', '/metadax/', '/privacy/', '/security/',
+  '/about/', '/constraint-protocol/', '/contact/', '/definitions/', '/explain/', '/films/', '/partners/', '/press/', '/site-index/', '/what-this-is/', '/writing/',
+];
 
-// Inside a released section, but still in preview. /metadax/epic/ describes
-// Skippy DAX, which is not public yet.
-export const HELD = ['/metadax/epic/'];
+// Inside a released section, but still in preview. The second film waits for a new credit.
+export const HELD = ['/films/hey-skippy-01-family-hub.mp4'];
 
 // Shared files that released pages load.
 const ASSET_DIRS = ['/_astro/', '/figures/', '/og/', '/.well-known/'];
 const ASSET_FILES = ['/favicon.svg', '/robots.txt', '/logo.png', '/og.png', '/version.json'];
+// The Gesture Lab registration form on /partners/ posts here.
+const ENDPOINTS = ['/api/preview-signup'];
 
 const under = (path, dir) => path === dir.slice(0, -1) || path.startsWith(dir);
 
@@ -24,7 +32,7 @@ export function isReleased(pathname) {
   try { p = decodeURIComponent(pathname); } catch { return false; }
   p = p.replace(/\/{2,}/g, '/');
   if (p === FRONT) return true;
-  if (ASSET_FILES.includes(p) || ASSET_DIRS.some((d) => p.startsWith(d))) return true;
+  if (ASSET_FILES.includes(p) || ENDPOINTS.includes(p) || ASSET_DIRS.some((d) => p.startsWith(d))) return true;
   if (HELD.some((d) => under(p.toLowerCase(), d))) return false;
   return RELEASED.some((d) => under(p, d));
 }

@@ -2,6 +2,7 @@
 title: "The Teacher, Part 5: what a teacher is for"
 description: "The close of our tribute to Geoffrey Hinton. He once said that if we really understood how learning works we ought to be able to make education better — and that he thinks we will. That sentence is, almost word for word, the mission this whole series sits beside. Our commentary, not his word."
 date: 2026-11-06
+updated: 2026-12-27
 draft: false
 series: the-teacher
 part: 5
@@ -29,7 +30,7 @@ That is a teacher's deepest gift, and it is not information. It is permission. P
 
 A teacher is a multiplier, as we said in Part 3 — but multiplying *what*? Not facts; facts are cheap now and getting cheaper. A teacher is for getting the best out of the particular being in front of them. The thing only this person can do, the intuition only this person has, the direction only this person wants to go — and then handing them what they need to go there. That is the part no system invented, the part worth protecting, and the part most of human history has rationed cruelly: real teaching has almost always been reserved for whoever could afford proximity to it.
 
-Meta DAX is our attempt to stop rationing it. Learning handed to every human being — any subject, any domain, free, forever, built on paid compute rather than on anyone's inability to pay. The oldest ratio in education, too few teachers for too many learners, deliberately inverted, so that the multiplication that once happened inside one Toronto lab can happen for anyone with something to learn or something to teach. The cognition behind the tools is provided by Obsidian Delta. The purpose of pointing it at learning is the sentence Hinton said at a conference in 2019 and the one we would add to it: not only to make education better, but to get the best out of every single being it reaches — and to let that best pass on, the way his passed to his students, and theirs to the world.
+Meta DAX is our attempt to stop rationing it. Learning handed to every human being — any subject, any domain, free, forever, built on paid compute rather than on anyone's inability to pay. The oldest ratio in teaching, too few teachers for too many learners, deliberately inverted, so that the multiplication that once happened inside one Toronto lab can happen for anyone with something to learn or something to teach. The cognition behind the tools is provided by Obsidian Delta. The purpose of pointing it at learning is the sentence Hinton said at a conference in 2019 and the one we would add to it: not only to make education better, but to get the best out of every single being it reaches — and to let that best pass on, the way his passed to his students, and theirs to the world.
 
 ## The ask, which is not a metaphor
 

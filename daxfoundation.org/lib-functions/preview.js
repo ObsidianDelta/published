@@ -16,7 +16,10 @@
 
 export const ROLES = ['learner', 'parent', 'teacher', 'school', 'other'];
 export const CONSENT_VERSION = 'preview-v1';
-export const LIMITS = { name: 100, email: 254, country: 60, message: 1000, body: 8192 };
+// 2026-12-27: /partners/ registers places of learning for the Gesture Lab in the same table.
+// The place and its kind go in front of the message; the consent version says which list.
+export const GESTURE_CONSENT_VERSION = 'gesture-lab-v1';
+export const LIMITS = { name: 100, email: 254, country: 60, message: 1000, institution: 200, body: 8192 };
 export const RATE_PER_HOUR = 5;
 export const MIN_FILL_MS = 2500;
 
@@ -63,6 +66,14 @@ export function validate(body, now = Date.now()) {
   if (!ROLES.includes(entry.role)) errors.push('role');
   if (entry.country.length < 2) errors.push('country');
   if (!consent) errors.push('consent');
+  if (b.list === 'gesture-lab') {
+    const institution = clean(b.institution, LIMITS.institution);
+    const kind = clean(b.kind, 40);
+    if (!institution) errors.push('institution');
+    if (!kind) errors.push('kind');
+    entry.message = [`Gesture Lab: ${institution} (${kind})`, entry.message].filter(Boolean).join('\n');
+    entry.consentVersion = GESTURE_CONSENT_VERSION;
+  }
   if (errors.length) return { ok: false, errors };
   return { ok: true, entry };
 }
@@ -127,8 +138,9 @@ export async function store(db, entry, now = new Date()) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(email) DO UPDATE SET updated_at = excluded.updated_at, name = excluded.name, role = excluded.role,
         country = excluded.country, message = CASE WHEN excluded.message <> '' THEN excluded.message ELSE preview_signups.message END,
-        lang = excluded.lang, consent_version = excluded.consent_version`)
-    .bind(id, ts, ts, entry.name, entry.email, entry.role, entry.country, entry.message, entry.lang, CONSENT_VERSION)
+        lang = excluded.lang, consent_version = CASE WHEN instr(preview_signups.consent_version, excluded.consent_version) > 0
+          THEN preview_signups.consent_version ELSE preview_signups.consent_version || '+' || excluded.consent_version END`)
+    .bind(id, ts, ts, entry.name, entry.email, entry.role, entry.country, entry.message, entry.lang, entry.consentVersion || CONSENT_VERSION)
     .run();
 }
 

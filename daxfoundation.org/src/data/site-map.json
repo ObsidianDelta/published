@@ -20,7 +20,7 @@
     {
       "path": "/preview/",
       "chapter": "foundation/00-map",
-      "list": true,
+      "list": false,
       "label": "Coming soon · Preview"
     },
     {
@@ -28,6 +28,12 @@
       "chapter": "foundation/00-map",
       "list": true,
       "label": "Definitions"
+    },
+    {
+      "path": "/site-index/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "Site index"
     },
     {
       "path": "/writing/",

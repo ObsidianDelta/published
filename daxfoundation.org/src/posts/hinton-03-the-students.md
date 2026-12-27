@@ -2,6 +2,7 @@
 title: "The Teacher, Part 3: 2012, and the students who changed the world"
 description: "A mentor's deepest work is rarely his own paper. In 2012 two of Geoffrey Hinton's graduate students built a neural network that won a competition by a margin nobody had seen, and the modern era began. The story of AlexNet, and why 'he got the Nobel Prize' is the least interesting part of it."
 date: 2026-11-06
+updated: 2026-12-27
 draft: false
 series: the-teacher
 part: 3
@@ -37,7 +38,7 @@ And look at where the students went. One of them, Ilya Sutskever, went on to co-
 
 We run a learning mission, so of all the parts of Hinton's story this is the one we cannot look away from. His largest contribution to humanity may be transitive. He taught people, and the people changed the world. The science mattered enormously, but the multiplication happened through students.
 
-That is, almost exactly, the premise of Meta DAX. The oldest constraint in education is the ratio — too few teachers, too many learners, and the best teaching rationed to whoever can pay for proximity to it. Our whole bet is that this ratio can be inverted: that teaching can be made abundant rather than scarce, handed to every human being free and forever, so that the thing that multiplied through one Toronto lab can multiply through anyone, anywhere, who has something to learn or something to teach. The cognition behind our tools is provided by Obsidian Delta; the shape of what we are trying to do with it — get the best out of every single person, and let their best pass on to the next — is written right here, in a story about two students and a professor who said they deserved the credit.
+That is, almost exactly, the premise of Meta DAX. The oldest constraint in teaching is the ratio — too few teachers, too many learners, and the best teaching rationed to whoever can pay for proximity to it. Our whole bet is that this ratio can be inverted: that teaching can be made abundant rather than scarce, handed to every human being free and forever, so that the thing that multiplied through one Toronto lab can multiply through anyone, anywhere, who has something to learn or something to teach. The cognition behind our tools is provided by Obsidian Delta; the shape of what we are trying to do with it — get the best out of every single person, and let their best pass on to the next — is written right here, in a story about two students and a professor who said they deserved the credit.
 
 A teacher is a multiplier. 2012 is the proof. Everything we are building is an attempt to make that multiplier available to people who will never have a Toronto lab of their own.
 

@@ -7,7 +7,9 @@
 //     (the gift is a self-contained SPA under /gift/**; its only out-of-tree
 //     dependency is /favicon.svg, and crawlers need /robots.txt);
 //   - serves whatever lib-functions/released.js lists (2026-12-22: /metadax/ and the policies;
-//     2026-12-25: / itself, the front page);
+//     2026-12-25: / itself, the front page;
+//     2026-12-27: the definitions, the guided runs, the publications and the pages about us);
+//   - sends the old home page, /home/, to / (2026-12-27);
 //   - redirects every other path with 302 -> /gift/;
 //   - stamps X-Robots-Tag: noindex, nofollow on every response (redirects AND
 //     the gift's own pages/assets), so nothing on the host is indexable.
@@ -43,7 +45,7 @@ export async function onRequest(context) {
     // 302 (temporary) so the veil can be lifted without a cached permanent redirect.
     return new Response(null, {
       status: 302,
-      headers: { Location: '/gift/', 'X-Robots-Tag': NOINDEX },
+      headers: { Location: /^\/home\/?$/.test(pathname) ? '/' : '/gift/', 'X-Robots-Tag': NOINDEX },
     });
   }
 

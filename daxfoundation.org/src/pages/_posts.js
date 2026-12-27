@@ -31,6 +31,8 @@
 // series_total (int), and related (list of URLs). SERIES names each series;
 // seriesOf(key) returns its published posts in part order.
 
+import { isReleased } from '../../lib-functions/released.js';
+
 const modules = import.meta.glob('../posts/*.md', { eager: true });
 
 const newestFirst = (a, b) => new Date(b.date) - new Date(a.date);
@@ -52,7 +54,8 @@ export const posts = Object.entries(modules)
       related: fm.related ?? [],
     };
   })
-  .filter((p) => !p.draft && !isUnlisted(p))
+  // 2026-12-27: a piece still in preview (lib-functions/released.js) is on no index either
+  .filter((p) => !p.draft && !isUnlisted(p) && isReleased(`/writing/${p.slug}/`))
   .sort(newestFirst);
 
 export const formatDate = (value) =>

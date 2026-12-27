@@ -4,6 +4,7 @@
 // URLs. Generic over the three EXP-12 collections; Meta DAX keeps its own pages.
 import Explain from "../../../layouts/Explain.astro";
 import Chapter from "../../../components/explain/Chapter.astro";
+import SkippyPromise from "../../../components/explain/SkippyPromise.astro";
 import { getCollectionChapters } from "../../../lib/explain/chapters.js";
 import { chapterDescription } from "../../../lib/seo.js";
 
@@ -52,6 +53,7 @@ const RUN_LABEL = TITLE[collection];
   {/* 2026-10-23: a one-chapter page (reached from a shared link) says which run it
       belongs to and opens the whole run at this chapter, so the reader keeps context. */}
   <p class="run-context"><a href={RUN_HREF}>&larr; {RUN_LABEL}: all {total} questions</a></p>
+  {collection === "skippy-dax" && <SkippyPromise />}
   <Chapter chapter={chapter} total={total} />
 </Explain>
 
