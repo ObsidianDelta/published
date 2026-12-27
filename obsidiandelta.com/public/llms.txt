@@ -13,7 +13,7 @@ How the site is laid out:
 - The home page carries its facts as JSON in a script element with the id "od-home", and schema.org Organization data.
 - The site aims to meet WCAG 2.2 level AA.
 
-Contact: call +1 506 503 7590 (answered by our AI liaison, which can take a message for the team) or write to info@obsidiandelta.com.
+Contact: call +1 506 503 7590 (answered by our AI concierge, which can hand you to a liaison of your own or take a message for the team) or write to info@obsidiandelta.com.
 
 ## Main pages
 
