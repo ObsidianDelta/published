@@ -1,52 +1,57 @@
 ---
-title: "Everybody Moves: fitness is for everybody"
-description: "Part two of a tribute series. 'Fitness is for everybody' is a claim about access, and access is a claim about price. What free has to mean to earn the word."
+title: "Everybody Moves, part 2: what \"for everybody\" costs"
+description: "It's easy to say something is for everyone. Arnold Schwarzenegger put a price on it, and so should we."
 date: 2026-11-06
+updated: 2026-12-27
 draft: false
+unlisted: true
 series: everybody-moves
 part: 2
 series_total: 5
 related:
-  - url: https://arnoldspumpclub.com/blogs/newsletter/welcome-pump-app
-    label: "Arnold's Pump Club — welcome"
+  - url: https://www.aol.com/lifestyle/arnold-schwarzenegger-launches-fantastic-initiative-024643259.html
+    label: "The free app for people out of work (Parade, January 2026)"
   - url: https://www.inc.com/victoria-salves/arnold-schwarzenegger-fitness-company-no-private-equity-back-that-is-the-point/91385919
-    label: "No private-equity backing (Inc., 17 Aug 2026)"
-  - url: https://www.obsidiandelta.com/opportunities/
-    label: "Come team up with us"
+    label: "No private equity behind the Pump Club (Inc., August 2026)"
+  - url: https://arnoldspumpclub.com/blogs/newsletter/welcome-pump-app
+    label: "Arnold's Pump Club: what is free and what is paid"
 ---
 
-The slogan is four words and it is easy to nod at. "Fitness is for everybody." What makes it worth a whole piece is that Arnold's Pump Club spells out what it would have to mean to be true, and the spelled-out version is a harder promise than the slogan.
+Almost everybody who sells something says it's for everybody. Then you get to the page with the price.
 
-From the Pump Club's own material: "Fitness is for everybody, everyone has the right to be healthy and fit and to train." Not everyone *should* be fit — everyone has the *right* to be. A right you cannot afford is not a right. So the next line is the one that actually binds: "Progress, not profit, is our primary business principle." And the structure matches the words — the daily newsletter and the Monday workout go out free whether or not you ever pay for the app, and he has said plainly, to Inc. in August 2026, that the company "is backed by me," that there is no private equity behind it, "this is a crusade, not just a business."
+Arnold Schwarzenegger has a fitness app, and it costs money. In January 2026 he said that anyone out of work could have it for free. He put it like this:
 
-We are not in that business and we are not pretending to be. But we had to answer the same question he answered, because our mission is the same shape — get people moving, all of them — and the question is: what does "for everybody" cost the person it is for?
+> "I don't believe you should lose your fitness because you lose your job."
 
-## "Everybody" is a price before it is anything else
+That's a real answer to a hard question: who gets left out, and what will you do about it?
 
-You can mean "fitness is for everybody" as a vibe, or you can mean it as a budget line. The difference shows up at the checkout page. A tool that is free to try and then $9.99 a month is not for everybody; it is for everybody who has $9.99 a month to spare on it, which is a much smaller and much richer set of people. The Pump Club handles this by keeping the daily, the thing that builds the habit, outside the paywall entirely.
+## Somebody always pays
 
-We went further, because we could, and because giving software away costs differently than giving coaching away. Our half of this series' grand opening is a stack we are handing over, not renting:
+Free things cost money to make. What matters is who pays, and what they want for it.
 
-- The **gift** — the whole thing, given, not licensed.
-- **Own your own stream**, one click — you run it, so no one can meter it or take it back.
-- **Re·UI** and the **gesture lab** — an interface and a set of written-down techniques you move in front of, free to take and free to teach.
+He has been open about that too. The Pump Club, he wrote, isn't backed by a private equity fund or a hedge fund. "It's backed by me." He sells the app, and he promises that the workout of the week stays free.
 
-It is free, and it is built on compute we pay for. That is the honest version and we say it in both directions: the person using it pays nothing, and that only works because the bill is carried somewhere the person never sees. "For everybody" has a cost; we just decided it should not be the mover's cost.
+You don't have to like the app to like how clear that is. You know what's free, what isn't, and whose money is behind it.
 
-## The beginner is the whole test
+## So here's ours
 
-Here is the tell that separates a real "for everybody" from a marketing one: look at what the thing offers the person who has never done it. The Pump Club's answer, in its own beginner material, is chair squats and incline pushups — movements scaled so that a person with no base and no equipment can start today, in a living room, and the record notes that beginner workouts include exactly those. The out, in his framing reported on his own feed, is that you do not have to be young or equipped or experienced — you just have to show up.
+It's only fair that we answer the same questions.
 
-That is the bar, and it is the bar we hold our own tools to. The gesture lab is not a highlight reel of what a fit person can do; it is a set of techniques written so that the first move is reachable from a chair. Re·UI does not assume a trained body in a clear room with good light. If "for everybody" is real, the easiest possible version of the first step has to be in the box — not sold as an add-on, not unlocked at tier two, not gated behind a form. In the box, free, on day one.
+- **What's free?** Meta DAX, for any learner and anyone helping them.
+- **What does it cost to run?** Computing time, and that isn't cheap.
+- **Who pays?** Obsidian Delta provides the computing. It's the company of Jason Jeyanandan, who also set the Foundation up. People can chip in, but none of that money goes to the Foundation. [Here's where it goes](/writing/how-this-is-paid-for-and-what-we-will-measure/).
+- **Who's still left out?** Anyone without a phone or a computer. Anyone who doesn't read English, because most of our pages are only in English. And making a lesson with your own AI may mean paying for that AI, so there's [a way to do it without one](/metadax/guide/).
 
-## Why we hold the line on this
+That last list is too long. We'd rather write it down than pretend it's empty.
 
-Because the failure mode is so ordinary. Almost every tool that starts "for everybody" narrows, quietly, to "for everybody who pays," and no one decides it on purpose — it just happens one pricing meeting at a time. The defense is structural, not a slogan: give the core away so completely that there is nothing left to narrow. The Pump Club defends the daily by funding it personally. We defend the stack by giving it, cognition provided by Obsidian Delta, with no meter to reach for later.
+## Who gets left out where you are?
 
-So when the phrase shows up in our launch — and it will — this is what we mean by it, and this is the standard we want to be held to. Fitness, and the tools for it, for everybody, meaning: the mover pays nothing, the beginner is served first, and the thing cannot be taken back once it is given.
+If you run a gym, a clinic, a school or a library, you already know who doesn't come through the door. We'd like to hear about them. [Register for the Gesture Lab](/partners/#register), or write to [dax@daxfoundation.org](mailto:dax@daxfoundation.org).
 
-This is Part 2 of five. Next: age is not an excuse — and what the research actually says, because that line is easy to turn into a platitude and the evidence behind it is better than a platitude.
+This is the second piece in a short series. The next one is about age.
 
 ---
 
-*This is a tribute and our own commentary. The DAX Foundation and Obsidian Delta are not affiliated with, endorsed by, or in partnership with Arnold Schwarzenegger, Zimmer Biomet, Arnold's Pump Club, or After-School All-Stars. Every quote here is attributed to its public source; nothing is put in anyone's mouth.*
+*This is a tribute and our own commentary. The DAX Foundation is not affiliated with, endorsed by, or in partnership with Arnold Schwarzenegger, Arnold's Pump Club or anyone else named here. Every quote is from its public source.*
+
+*Rewritten on 27 December 2026. The first version promised to give away a whole set of our tools, and we've taken that back. The first version is in the page's history.*
