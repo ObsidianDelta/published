@@ -8,21 +8,25 @@
 // 2026-12-27 (Jason: "I need everything that we had up for metadax before up and running,
 // especially like the definition sections"): what was public before 15 November is back,
 // except /home/ (the front page took its place; the middleware sends it to /) and
-// /preview/, the sign-up list, which waits for his word.
+// /preview/, the sign-up list, which waits for his word, and /films/ (same day: "We'll redo
+// the films for the DAX Foundation").
 const FRONT = '/';
 export const RELEASED = [
   '/gift/', '/metadax/', '/privacy/', '/security/',
-  '/about/', '/constraint-protocol/', '/contact/', '/definitions/', '/explain/', '/films/', '/partners/', '/press/', '/site-index/', '/what-this-is/', '/writing/',
+  '/about/', '/constraint-protocol/', '/contact/', '/definitions/', '/explain/', '/partners/', '/press/', '/site-index/', '/what-this-is/', '/writing/',
 ];
 
-// Inside a released section, but still in preview. The second film waits for a new credit.
-export const HELD = ['/films/hey-skippy-01-family-hub.mp4'];
+// Inside a released section, but still in preview. Nothing today.
+export const HELD = [];
 
 // Shared files that released pages load.
 const ASSET_DIRS = ['/_astro/', '/figures/', '/og/', '/.well-known/'];
 const ASSET_FILES = ['/favicon.svg', '/robots.txt', '/logo.png', '/og.png', '/version.json', '/assistant.js', '/assistant.json'];
 // The Gesture Lab registration form on /partners/ posts here.
 const ENDPOINTS = ['/api/preview-signup'];
+// Jason's private list of those registrations: behind its own Cloudflare Access login, and
+// functions/admin/preview checks that login again itself.
+const ADMIN = '/admin/preview/';
 
 const under = (path, dir) => path === dir.slice(0, -1) || path.startsWith(dir);
 
@@ -34,5 +38,5 @@ export function isReleased(pathname) {
   if (p === FRONT) return true;
   if (ASSET_FILES.includes(p) || ENDPOINTS.includes(p) || ASSET_DIRS.some((d) => p.startsWith(d))) return true;
   if (HELD.some((d) => under(p.toLowerCase(), d))) return false;
-  return RELEASED.some((d) => under(p, d));
+  return under(p, ADMIN) || RELEASED.some((d) => under(p, d));
 }
