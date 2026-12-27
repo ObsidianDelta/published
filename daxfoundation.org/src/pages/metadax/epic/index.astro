@@ -134,6 +134,12 @@ const zx = (i: number) => 40 + (720 * (i + 0.5)) / zoomItems.length;
         }
       })();
     </script>
+    <!-- 2026-12-27 (Jason): every page of this site is black and white until the research
+         finds the colours of love (the front page says so). One rule turns the page grey; the
+         colour system underneath is kept, so shades still tell lanes and runs apart. Lesson
+         packages under /metadax/showcases/ and the players are learners' content and keep
+         their colours. Take this line out to bring the colours back. -->
+    <style is:global>html { filter: grayscale(1); }</style>
   </head>
   <body>
     <canvas id="epic-gl" aria-hidden="true"></canvas>

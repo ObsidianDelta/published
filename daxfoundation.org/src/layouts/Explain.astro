@@ -70,6 +70,12 @@ const ogImage = image ? new URL(`/og/${image}.png`, Astro.site) : new URL("/og.p
     <ClientRouter />
     <slot name="head" />
     <script is:inline src="/assistant.js" defer></script>
+    <!-- 2026-12-27 (Jason): every page of this site is black and white until the research
+         finds the colours of love (the front page says so). One rule turns the page grey; the
+         colour system underneath is kept, so shades still tell lanes and runs apart. Lesson
+         packages under /metadax/showcases/ and the players are learners' content and keep
+         their colours. Take this line out to bring the colours back. -->
+    <style is:global>html { filter: grayscale(1); }</style>
   </head>
   <body>
     <!-- Reading hairline: a 2px bar, width = scroll fraction (EXP-8a item 5). -->
