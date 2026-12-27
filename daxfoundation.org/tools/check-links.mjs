@@ -9,7 +9,8 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const args = process.argv.slice(2);
-const allowMissing = new Set();
+// Answered by the metadax Worker on this same host, not by a built page.
+const allowMissing = new Set(['/metadax/courses/']);
 const positional = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--allow-missing') allowMissing.add(args[++i]);

@@ -35,6 +35,7 @@ export const groups = [
       ['/metadax/trainer/', 'For trainers', ''],
       ['/metadax/guide/', 'How to use it', 'Make a first lesson, step by step'],
       ['/metadax/guide/faq/', 'Questions and answers', ''],
+      ['/metadax/courses/', 'Courses', 'Made by people who wanted to teach something. Follow one, or make your own'],
       ['/metadax/samples/', 'Samples', 'Single lessons to open and try'],
       ['/metadax/showcase/', 'Six samples', 'Six people, six complete lessons'],
       ['/metadax/showcases/', 'The library', 'The larger pieces'],
