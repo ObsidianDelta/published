@@ -36,10 +36,10 @@ A **beat** is one spoken line and what is on screen while it is spoken:
 - `then:[{on:'phrase', show:[...], cam:{...}, bg}]` a second (third...) picture inside the same beat; it arrives when
   `phrase` (a piece of `say`, exact spelling) is spoken. Use this in any beat longer than about 7 seconds.
 - `cam:{d, x, y, yaw, pit, rol, orbit, push}` d = distance (1050 is normal: one unit is about one pixel of a 1920 frame;
-  smaller = closer), x/y = where it looks, yaw/pit/rol in radians (keep under .4), orbit = radians a second of slow
+  smaller = closer), x/y = where it looks, yaw/pit/rol in radians (keep under .4; a negative pit looks down from above), orbit = radians a second of slow
   turning (try .02 to .05 on anything with depth), push = how much it creeps in over the beat (default .06).
 - `bg` the sky colour behind: 'navy', 'maroon', 'army', 'purple' (Jason's colours). Change it from beat to beat.
-- `words:[{t:'big words', on:'phrase', x, y, z:size, c:'colour', i:true (italic), keep:n, tall:{...}}]` words set in the
+- `words:[{t:'big words', on:'phrase', x, y, z:size, c:'colour', i:true (italic), keep:n, until:'phrase', tall:{...}}]` words set in the
   site's serif, appearing when `phrase` is spoken, staying to the end of the beat (keep:1 = one beat longer). x,y are
   in the same units as the picture (0,0 = centre; y down; wide frame shows about x ±900, y ±420). z 60 to 260.
   '\n' breaks a line. Use them for the handful of words that carry the piece; not a transcript (subtitles do that).
@@ -64,11 +64,11 @@ values in the upright shape, where only about x ±600 is visible but y ±560: st
 Shapes (`s`):
 ball{r} shell{r} dot{r} ring{r,w} hoop{r} (a ring lying flat) disc{r} delta{r} (Obsidian Delta's triangle)
 galaxy{r,arms} vortex{r} helix{r,l,turns} tunnel{r,l} (set flow:[0,0,300], wrap = l, cam d 900) globe{r}
-grid{cols,rows,dx,dy,dot} dots{pts:[[x,y,z,r,weight]]} poly{lines:[[[x,y],[x,y],...],...],w} line{a,b}
+grid{cols,rows,dx,dy,dot} dots{pts:[[x,y,z,r,weight]]} poly{lines:[[[x,y],[x,y],...],...],w} line{from,to}
 text{t,size,i} (a word made of points; keep it short, size 200+, a .5) icon{draw(x),size} being{h,pose:0|1}
-crowd{cols,rows,dx,dz,h} flake{r,depth} tree{h,depth} spiral{r,turns} wave{w,d,amp,rows} stairs{n,step}
-wall{cols,rows,bw,bh} heart{r,fill} bars{v:[0..1,...],bw,gap,h} rays{n,r,r0} box{w,h,d} field{w,h,d}
-arc{r,a0,a1} cone{r,h} rings{n,r,flat} net{n,r}
+crowd{cols,rows,dx,dz,h} flake{r,depth} tree{h,depth} spiral{r,turns} wave{w,d,amp,rows} stairs{count,step}
+wall{cols,rows,bw,bh} heart{r,fill} bars{v:[0..1,...],bw,gap,h} rays{count,r,r0} box{w,h,d} field{w,h,d}
+arc{r,a0,a1} cone{r,h} rings{count,r,flat} net{count,r}
 
 `icon` is how you draw anything else: `draw` gets a canvas context for a 512x512 square, white stroke and fill
 already set, round caps; draw with lineWidth 6 to 10 and it becomes points. Keep drawings simple and bold: a few
