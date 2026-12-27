@@ -29,13 +29,13 @@ test('everything else still goes to the gift', async () => {
 });
 
 test('a publication that is held back goes to the list of publications', async () => {
-  for (const p of ['/writing/hinton-03-the-students/', '/writing/everybody-moves-05-team-up-with-anyone']) {
+  for (const p of ['/writing/hinton-04-the-turning/', '/writing/everybody-moves-05-team-up-with-anyone']) {
     const res = await visit(p);
     assert.equal(res.status, 302, p);
     assert.equal(res.headers.get('Location'), '/writing/');
   }
   assert.equal(isReleased('/writing/hinton-01-the-teacher/'), true);
-  assert.equal(isReleased('/writing/hinton-02-two-ideas/'), true);
+  assert.equal(isReleased('/writing/hinton-03-the-students/'), true);
 });
 
 test('the old home page goes to the front page', async () => {

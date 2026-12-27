@@ -19,11 +19,11 @@ export const RELEASED = [
 // Inside a released section, but still in preview.
 // 2026-12-27 (Jason: "put one up for Hinton, one up for Arnold ... we're reworking all of those
 // series"): the later parts wait here until each one is rewritten. The middleware sends their
-// addresses to /writing/. To release one, take its line out. Parts 2 are out (same day), `unlisted`:
+// addresses to /writing/. To release one, take its line out. Parts 2 and 3 are out (same day), `unlisted`:
 // the list keeps one piece per series, and part 1 links to them.
 export const HELD = [
-  '/writing/hinton-03-the-students/', '/writing/hinton-04-the-turning/', '/writing/hinton-05-what-a-teacher-is-for/',
-  '/writing/everybody-moves-03-age-is-not-an-excuse/', '/writing/everybody-moves-04-progress-not-profit/', '/writing/everybody-moves-05-team-up-with-anyone/',
+  '/writing/hinton-04-the-turning/', '/writing/hinton-05-what-a-teacher-is-for/',
+  '/writing/everybody-moves-04-progress-not-profit/', '/writing/everybody-moves-05-team-up-with-anyone/',
 ];
 
 // Shared files that released pages load.
