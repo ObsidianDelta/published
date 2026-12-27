@@ -146,14 +146,16 @@ function plan(d){D=d;let t=T0;BEATS=[];STATES=[];CAPS=[];const TM=window.TIMES&&
   STATES.sort((a,b)=>a.t-b.t)}
 const camOf=(s,i)=>{const c=s.cam||{};return{x:c.x||0,y:c.y||0,yaw:c.yaw||0,pit:c.pit||0,rol:c.rol||0,d:(c.d||1050)*TK,orbit:c.orbit||0,push:c.push==null?.06:c.push}};
 function stateAt(t){let i=0;while(i<STATES.length-1&&t>=STATES[i+1].t-.9)i++;return i}
+// how long the flow into picture i may take: never longer than the time until the next one starts
+const flowIn=(i,full)=>{const n=STATES[i+1];return n?Math.max(.6,Math.min(full,n.t-STATES[i].t)):full};
 function camOne(i,t){const s=STATES[i],b=camOf(s),nx=STATES[i+1],u=cl((t-s.t)/Math.max(1,(nx?nx.t:TEND)-s.t)),dt=Math.max(0,t-s.t);
   return{x:b.x,y:b.y,yaw:b.yaw+.09*Math.sin(t*.23+i)+b.orbit*dt,pit:b.pit+.035*Math.sin(t*.17+i*2),rol:b.rol,d:b.d*(1-b.push*u)}}
-function camera(t){const i=stateAt(t),s=STATES[i],a=camOne(Math.max(0,i-1),t),b=camOne(i,t),k=i?S(t,s.t-.9,s.t+1.5):1,m=j=>mix(a[j],b[j],k);
+function camera(t){const i=stateAt(t),s=STATES[i],a=camOne(Math.max(0,i-1),t),b=camOne(i,t),k=i?S(t,s.t-.9,s.t-.9+flowIn(i,2.4)):1,m=j=>mix(a[j],b[j],k);
   CAM={p:[m('x'),m('y'),0],yaw:m('yaw'),pit:m('pit'),rol:m('rol'),d:m('d')}}
 function gpu(t){gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);const i=stateAt(t),s=STATES[i],fade=S(t,1.2,3.4)*(1-S(t,TEND-2.2,TEND-.6));
-  if(i==0)cloud(ST[0],ST[0],1,t,{g:fade*S(t,T0-1.6,T0+.4),br:2});else{const k=cl((t-(s.t-.9))/2.3);cloud(ST[i-1],ST[i],k,t,{g:fade,sw:s.sw==null?150:s.sw,d:.85,br:1.6})}return gc}
+  if(i==0)cloud(ST[0],ST[0],1,t,{g:fade*S(t,T0-1.6,T0+.4),br:2});else{const k=cl((t-(s.t-.9))/flowIn(i,2.3));cloud(ST[i-1],ST[i],k,t,{g:fade,sw:s.sw==null?150:s.sw,d:.85,br:1.6})}return gc}
 function FILM(d){plan(d);
- window.draw=t=>{camera(t);over();g.globalAlpha=1;g.fillStyle='#03040b';g.fillRect(0,0,W,H);const i=stateAt(t),s=STATES[i],k=i?S(t,s.t-.9,s.t+1.2):1,pv=STATES[Math.max(0,i-1)];
+ window.draw=t=>{camera(t);over();g.globalAlpha=1;g.fillStyle='#03040b';g.fillRect(0,0,W,H);const i=stateAt(t),s=STATES[i],k=i?S(t,s.t-.9,s.t-.9+flowIn(i,2.1)):1,pv=STATES[Math.max(0,i-1)];
   // the sky: one soft colour behind each picture
   add();const life=S(t,.4,2.6)*(1-S(t,TEND-2,TEND-.5));const sky=(c,a)=>{if(a>0)glow(CX,CY,Math.max(W,H)*.78,mixc(colr(c||'navy'),[0,0,0],.72),a)};sky(pv.bg,.75*(1-k)*life);sky(s.bg,.75*k*life);
   for(let j=0;j<3;j++)glow(CX+Math.sin(t*.07+j*2.1)*W*.36,CY+Math.cos(t*.05+j*1.7)*H*.27,Math.max(W,H)*.42,mixc(colr(['navy','maroon','purple'][j]),[0,0,0],.8),.5*life);
