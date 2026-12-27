@@ -3,6 +3,8 @@ title: "What twenty-nine runs say about the design"
 description: "The field note said what failed on 18 and 19 October. This is what the whole set says about the design: what passed and by how much, the eight findings that hold across experiments, what has to change before a person sits down, and what is blocked."
 date: 2026-10-21
 draft: false
+unlisted: true
+short: what-we-tested
 related:
   - url: https://daxfoundation.org/writing/field-note-twenty-nine-runs/
     label: "Twenty-nine runs in two days, and what failed"

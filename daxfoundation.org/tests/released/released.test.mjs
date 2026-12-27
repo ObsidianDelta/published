@@ -28,6 +28,15 @@ test('everything else still goes to the gift', async () => {
   assert.equal(isReleased('/%E0%A4%A'), false);
 });
 
+test('a publication that is held back goes to the list of publications', async () => {
+  for (const p of ['/writing/hinton-02-two-ideas/', '/writing/everybody-moves-05-team-up-with-anyone']) {
+    const res = await visit(p);
+    assert.equal(res.status, 302, p);
+    assert.equal(res.headers.get('Location'), '/writing/');
+  }
+  assert.equal(isReleased('/writing/hinton-01-the-teacher/'), true);
+});
+
 test('the old home page goes to the front page', async () => {
   for (const p of ['/home', '/home/']) {
     const res = await visit(p);

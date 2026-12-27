@@ -1,51 +1,51 @@
 ---
-title: "Everybody Moves: the era of sitting still is over"
-description: "The opening of a tribute series. One public figure has spent years making the case that movement belongs to everyone — and we read it as the brief for everything we are giving away."
+title: "Everybody Moves: Arnold Schwarzenegger"
+description: "He has spent years saying movement belongs to every body, at every age. We think learning needs to hear it."
 date: 2026-11-06
+updated: 2026-12-27
 draft: false
+shelf: tributes
+order: 2
 series: everybody-moves
 part: 1
 series_total: 5
 related:
-  - url: https://investor.zimmerbiomet.com/news-and-events/news/2024/11-13-2024-123051029
-    label: "Zimmer Biomet names Arnold Schwarzenegger Chief Movement Officer (13 Nov 2024)"
-  - url: https://arnoldspumpclub.com/blogs/newsletter/welcome-pump-app
-    label: "Arnold's Pump Club — welcome"
-  - url: https://www.obsidiandelta.com/opportunities/
-    label: "Come team up with us"
+  - url: https://prnewswire.com/news-releases/zimmer-biomet-welcomes-arnold-schwarzenegger-as-chief-movement-officer-302303801.html
+    label: "Zimmer Biomet names Arnold Schwarzenegger Chief Movement Officer (November 2024)"
+  - url: https://cris.maastrichtuniversity.nl/en/publications/muscle-mass-and-strength-gains-following-resistance-exercise-trai/
+    label: "The strength training study"
 ---
 
-This is the start of a short series, and it is a tribute. We did not build our tools with anyone's blessing, and we have none to claim. What we have is a reading. For years one public figure has said, in plain words and in paid campaigns and in a free newsletter that goes out every single day, that movement is not a privilege of the young or the fit or the rich — it belongs to every body, at every age. We read that as the clearest statement anyone has made of what our own tools are for. So we are writing down what we heard, and tying it to what we are handing out.
+In November 2024, a company that makes replacement joints gave Arnold Schwarzenegger a new job title: Chief Movement Officer. He said this:
 
-The figure is Arnold Schwarzenegger. In November 2024 a Fortune 500 orthopedics company, Zimmer Biomet, created a seat that had never existed and gave him the title "Chief Movement Officer," stated purpose: "to inspire people everywhere to keep moving, no matter their challenges or stage in life." He has his own thing too, Arnold's Pump Club, a free daily newsletter and podcast he describes as "backed by me." The reach is large — by his own January 2025 count, "almost a million" subscribers — and none of it is behind a paywall on the day the workout goes out.
+> "I want every single person in the world to discover the joy of fitness and movement."
 
-We are not affiliated with any of it. Read the last line of every piece in this series. But when he says, as he did at that November 2024 announcement, "I want every single person in the world to discover the joy of fitness and movement," we hear our own mission said better than we have said it.
+He didn't say athletes, and he didn't say young people. He said every single person.
 
-## The one line we keep coming back to
+## Age isn't the excuse we think it is
 
-"Keep moving, no matter their challenges or stage in life." Strip out the medtech context and that is a design spec. It does not say *get fit*. It does not say *compete*. It says *keep moving*, and it addresses itself to the person with the challenge and the person at the wrong stage — the one most products quietly write off. That is the person we built for too.
+It would be easy to call that a slogan, so we looked at a study.
 
-Because here is the thing we actually believe, and it is the reason this series exists. The years in which a screen was the default place to put a human being are ending. Not because screens are evil, but because the tools to get a person up, moving, and doing something real with their hands and their body — and to do it cheaply, safely, and without a subscription — now exist. We have some of them. We are not going to sit on them.
+Researchers had two groups of healthy adults do strength training for 12 weeks. One group was 65 to 75. The other was over 85. Both groups built muscle and got stronger, and the researchers found no significant difference between them.
 
-## What we are giving away
+It was a small study, with 29 people, and none of this is medical advice. But the oldest group did not get left behind.
 
-Our side of this is simple, and it is the whole point of the grand opening this series opens:
+## Why a learning project cares
 
-- A **one-click way to own your own stream** — bring your own, run it yourself, no middleman.
-- **Re·UI** — an interface you move in front of, not one you sit and tap at.
-- A **gesture lab** — the techniques, written down and open, so a person learns to move by moving.
-- The **gift** — the whole stack, given, free, because getting people off the couch is just plainly good for people.
+Most of what we call learning now happens sitting down, looking at a screen. We'd like to know what gets lost.
 
-We are not a gatekeeper for any of this. The posture is the opposite: we are looking for partners, and we will give them the technology, and we will show them how to use it safely. If you can get people moving — a gym, a clinic, a school, a parent at a kitchen table, a town — then this was built for you to take. The cognition behind it is provided by Obsidian Delta; the tools themselves are yours to have.
+People point. They lean in, stand up, walk over and show you with their hands. Anyone who has learned to cook, dance or fix an engine from another person knows how much of it never went through words.
 
-## Why a tribute, and why him
+That's the question behind [the Gesture Lab](/writing/the-gesture-lab/): what do bodies add when people learn together? If the answer is "a lot", then a tool that keeps you in a chair is leaving something out.
 
-Because the argument is already made, and it is made better out loud, by someone who has said it ten thousand times, than it would be made by us saying it once in a launch post. "Fitness is for everybody." "Progress, not profit." "Age is not an excuse." Those are his lines, from his own publications, and over the next four parts we are going to take each one seriously — check it against the record, keep only what is sourced, and show exactly where it lands on the thing we are handing out.
+## Come and find out with us
 
-This is Part 1 of five. The rest: fitness is for everybody and what "free" has to mean to earn that word; age is not an excuse and what the research actually says; progress, not profit, and why we built this to be given rather than sold; and the one that matters most to us — team up with anyone who can get people moving. That last one is not a metaphor. It is the ask.
+Do you run a gym, a clinic, a school, a library or a community program? If people move or learn where you are, we'd like to do this research with you. [Register for the Gesture Lab](/partners/#register), or write to [dax@daxfoundation.org](mailto:dax@daxfoundation.org).
 
-The era of sitting still is over. We think he has been saying so for years. We are just the ones showing up with the tools.
+This is the first piece in a short series. The next one is about what "for everybody" really costs.
 
 ---
 
-*This is a tribute and our own commentary. The DAX Foundation and Obsidian Delta are not affiliated with, endorsed by, or in partnership with Arnold Schwarzenegger, Zimmer Biomet, Arnold's Pump Club, or After-School All-Stars. Every quote here is attributed to its public source; nothing is put in anyone's mouth.*
+*This is a tribute and our own commentary. The DAX Foundation is not affiliated with, endorsed by, or in partnership with Arnold Schwarzenegger, Zimmer Biomet or anyone else named here. Every quote is from its public source.*
+
+*Rewritten on 27 December 2026. The first version promised to give away a whole set of our tools. That was too much to promise, so we took it back. What has been given away is Meta DAX. The first version is in the page's history.*

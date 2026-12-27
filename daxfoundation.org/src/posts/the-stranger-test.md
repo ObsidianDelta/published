@@ -3,6 +3,8 @@ title: The stranger test
 description: Before anyone else tried the public page, we had it followed by stand-ins with no context at all. Here is what broke, what was fixed by when, and what has still not been tested by a person.
 date: 2026-10-18
 draft: false
+unlisted: true
+short: what-we-tested
 series: results
 part: 3
 series_total: 5

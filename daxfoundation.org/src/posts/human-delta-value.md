@@ -4,6 +4,8 @@ date: 2026-10-01
 updated: 2026-10-20
 description: "We intend to measure what a person brings; this version says how, and what has changed since 1 October."
 draft: false
+unlisted: true
+short: what-a-person-brings
 ---
 
 Human delta value is the measure under every experiment in [Meta DAX](/metadax/). The [definition](/definitions/#human-delta-value) is normative; this piece is the reasoning around it. The personal account is on [jeyanandan.com](https://jeyanandan.com/blog/human-delta-value/). This is the second version, at the same address; see [Changes](#changes).

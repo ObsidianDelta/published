@@ -85,6 +85,20 @@ const latest = newest(3);
       gets out of the way. One recipe, five chairs. Pick yours.
     </p>
   </section>
+
+  {/* 2026-12-27 (Jason: "leave that the way it is. But maybe we add just give it to me straight"):
+      the whole idea in four lines, above the chairs. The chairs and the rest are unchanged. */}
+  <section class="straight" aria-labelledby="h-straight">
+    <h2 id="h-straight">Give it to me straight</h2>
+    <ol>
+      <li>Somebody you know is stuck on something.</li>
+      <li>You tell us the exact spot, and what they love.</li>
+      <li>You get a lesson with two sides: a page for you, and one for them.</li>
+      <li>You sit down and do it together.</li>
+    </ol>
+    <p class="body">It&rsquo;s free. It&rsquo;s early, and it hasn&rsquo;t been tested with real learners yet.</p>
+    <p class="go-row"><a class="go" href="/metadax/guide/">Make your first lesson</a> <a href="/metadax/showcase/01-megan-liam/">See one first</a> <a href="/writing/meta-dax-straight/">Read the two-minute version</a></p>
+  </section>
   <NotFinal />
 
   <section class="block" aria-labelledby="h-doors">
@@ -192,6 +206,14 @@ const latest = newest(3);
   .eyebrow { margin: 0 0 1rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   h1 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); font-weight: 400; line-height: 1.22; letter-spacing: -0.012em; max-width: 22em; text-wrap: balance; }
   .lede-text { margin: 0; max-width: 40em; color: #cfcfcf; }
+
+  .straight { padding-block: 0 2.25rem; }
+  .straight ol { margin: 0 0 1.25rem; padding-left: 1.4rem; font-size: 1.1875rem; line-height: 1.45; color: var(--fg); max-width: 32em; }
+  .straight li + li { margin-top: 0.5rem; }
+  .go-row { margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .go-row a { color: inherit; padding-block: 0.5rem; text-underline-offset: 0.2em; }
+  .go-row .go { padding: 0.75rem 1.25rem; border: 1px solid var(--fg); text-decoration: none; }
+  .go-row .go:hover, .go-row .go:focus-visible { background: var(--fg); color: #0a0a0a; }
 
   .block { padding-block: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
   h2 { margin: 0 0 1.25rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }

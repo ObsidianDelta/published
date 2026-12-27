@@ -4,6 +4,8 @@ description: "What E01 to E14 each test, which have run, and the bottlenecks fou
 date: 2026-10-18
 updated: 2026-10-21
 draft: false
+unlisted: true
+short: what-we-tested
 series: results
 part: 2
 series_total: 5

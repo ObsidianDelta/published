@@ -4,6 +4,8 @@ description: "What the recipe built on 27 September, who played the learner, and
 date: 2026-10-18
 updated: 2026-10-20
 draft: false
+unlisted: true
+short: what-we-tested
 series: results
 part: 1
 series_total: 5

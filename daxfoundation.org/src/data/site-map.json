@@ -42,6 +42,42 @@
       "label": "Writing"
     },
     {
+      "path": "/writing/the-gesture-lab/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "The Gesture Lab: what we say without words"
+    },
+    {
+      "path": "/writing/the-sound-lab/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "The Sound Lab: what does love sound like?"
+    },
+    {
+      "path": "/writing/meta-dax-straight/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "Meta DAX: start where they're stuck"
+    },
+    {
+      "path": "/writing/what-we-tested/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "What we tested, and what failed"
+    },
+    {
+      "path": "/writing/why-we-keep-a-record/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "The Constraint Protocol: a record, not a wall"
+    },
+    {
+      "path": "/writing/what-a-person-brings/",
+      "chapter": "foundation/00-map",
+      "list": false,
+      "label": "What a person brings"
+    },
+    {
       "path": "/writing/how-this-is-paid-for-and-what-we-will-measure/",
       "chapter": "foundation/00-map",
       "list": true,

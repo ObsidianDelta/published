@@ -3,6 +3,8 @@ title: "Read your page before your child reads theirs"
 description: "What the guide's page holds, section by section, and why the one line of \"why\" under each step matters."
 date: 2026-10-18
 draft: false
+unlisted: true
+short: meta-dax-straight
 series: for-parents
 part: 2
 series_total: 5

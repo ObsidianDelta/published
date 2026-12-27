@@ -4,6 +4,8 @@ description: "A charge nurse in Enugu has forty minutes, and the first thing the
 date: 2026-10-18
 updated: 2026-10-20
 draft: false
+unlisted: true
+short: meta-dax-straight
 ---
 
 *A charge nurse in Enugu has forty minutes, and the first thing the walkthrough does is ask what she brings.*

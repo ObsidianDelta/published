@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { posts, formatDate, historyUrl, SERIES, seriesOf, isUnlisted } from '../_posts.js';
+import { allPosts, formatDate, historyUrl, SERIES, seriesOf, isUnlisted } from '../_posts.js';
 import { orgRef } from '../../data/organization.js';
 
 // One piece under /writing/. Same shape as views/jeyanandan/src/pages/blog/
@@ -38,7 +38,7 @@ const thisPartNum = frontmatter.part || null;
 const totalParts = frontmatter.series_total || 5;
 
 // All part slots 1..totalParts, each with its published post (or null).
-const partsList = seriesKey
+const partsList = seriesParts.length > 1
   ? Array.from({ length: totalParts }, (_, i) => {
       const n = i + 1;
       return { n, post: seriesParts.find((p) => p.part === n) || null };
@@ -68,13 +68,16 @@ const relatedLinks = (frontmatter.related || [])
     }
     if (u.hostname === 'daxfoundation.org' && /^\/writing\/[^/]+\/?$/.test(u.pathname)) {
       const relSlug = u.pathname.replace(/^\/writing\//, '').replace(/\/$/, '');
-      const found = posts.find((p) => p.slug === relSlug);
+      const found = allPosts.find((p) => p.slug === relSlug);
       if (!found) return null;
       return { href: '/writing/' + relSlug + '/' + (u.hash || ''), text: found.title };
     }
     return { href: url, text: label || u.hostname + u.pathname + (u.hash || '') };
   })
   .filter(Boolean);
+
+// A longer piece that left the list names the short one that took its place.
+const shortPost = frontmatter.short ? allPosts.find((p) => p.slug === frontmatter.short) : null;
 
 // JSON-LD Article
 const canonical = new URL('/writing/' + slug + '/', Astro.site).href;
@@ -119,7 +122,12 @@ const jsonLd = {
       <h1>{frontmatter.title}</h1>
     </header>
 
-    {seriesMeta && (
+    {shortPost && (
+      <p class="short">This is one of our longer, earlier pieces. Short on time? Read <a href={`/writing/${shortPost.slug}/`}>{shortPost.title}</a>.</p>
+    )}
+
+    {/* one part out: the piece says so itself, and there is nothing to list yet */}
+    {seriesMeta && partsList.length > 0 && (
       <div class="series-strip">
         <p class="series-label">Part {thisPartNum} of {totalParts} &middot; {seriesMeta.title}</p>
         <ol class="series-nav">
@@ -157,7 +165,7 @@ const jsonLd = {
       </section>
     )}
 
-    <p class="back"><a href="/writing/">&larr; All writing</a></p>
+    <p class="back"><a href="/writing/">&larr; All publications</a></p>
   </article>
 </Base>
 
@@ -181,6 +189,8 @@ const jsonLd = {
     letter-spacing: -0.012em;
     text-wrap: balance;
   }
+  .short { max-width: 40em; margin: 0 0 1.5rem; padding: 0.85rem 1rem; border: 1px solid var(--line); color: #d6d6d6; }
+  .short a { color: var(--fg); }
   .series-strip {
     margin: 0 0 2rem;
     padding: 1rem 1.25rem;

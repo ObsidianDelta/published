@@ -5,6 +5,8 @@ image: opening/doors-open
 date: 2026-11-04
 updated: 2026-12-27
 draft: false
+unlisted: true
+short: the-gesture-lab
 related:
   - url: /gift/
     label: "What does love sound like? (the gift, in the Sound Lab)"

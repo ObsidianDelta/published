@@ -3,6 +3,8 @@ title: The game has no AI in it
 description: What the learner's side is, what it never does, and why the answers wait until the child has tried.
 date: 2026-10-18
 draft: false
+unlisted: true
+short: meta-dax-straight
 series: for-parents
 part: 3
 series_total: 5

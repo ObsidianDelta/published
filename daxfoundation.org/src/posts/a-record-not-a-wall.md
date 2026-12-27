@@ -4,6 +4,8 @@ description: How aviation and nuclear power built their safety practice around k
 date: 2026-10-18
 updated: 2026-10-20
 draft: false
+unlisted: true
+short: why-we-keep-a-record
 series: accountability
 part: 1
 series_total: 5

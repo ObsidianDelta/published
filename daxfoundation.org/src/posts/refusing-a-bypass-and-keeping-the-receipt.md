@@ -4,6 +4,8 @@ description: What the one run of the Constraint Protocol recorded on 4 May 2026,
 date: 2026-10-18
 updated: 2026-10-20
 draft: false
+unlisted: true
+short: why-we-keep-a-record
 series: accountability
 part: 3
 series_total: 5

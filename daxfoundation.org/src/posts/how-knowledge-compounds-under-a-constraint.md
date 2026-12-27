@@ -4,6 +4,8 @@ description: "Technique reuse, a federated registry, and fetching the spot inste
 date: 2026-10-18
 updated: 2026-10-20
 draft: false
+unlisted: true
+short: why-we-keep-a-record
 series: accountability
 part: 4
 series_total: 5

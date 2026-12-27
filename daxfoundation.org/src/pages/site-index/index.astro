@@ -4,13 +4,8 @@
 // A page that lib-functions/released.js still holds back is left off by itself, and the
 // publications come from src/posts, so this list cannot drift from what is really there.
 import Base from '../../layouts/Base.astro';
-import { posts, SERIES, seriesOf } from '../_posts.js';
+import { SHELVES } from '../_posts.js';
 import { groups } from '../../data/pages.js';
-
-const series = Object.keys(SERIES)
-  .map((k) => ({ title: SERIES[k].title, posts: seriesOf(k) }))
-  .concat({ title: 'Other writing', posts: posts.filter((p) => !p.series) })
-  .filter((s) => s.posts.length > 0);
 ---
 <Base title="Site index · DAX Foundation" description="Every page on daxfoundation.org, in one list.">
   <header class="lede">
@@ -31,7 +26,7 @@ const series = Object.keys(SERIES)
 
   <section class="block">
     <h2><a href="/writing/">Publications</a></h2>
-    {series.map((s) => (
+    {SHELVES.map((s) => (
       <div>
         <h3>{s.title}</h3>
         <ul>{s.posts.map((p) => <li><a href={`/writing/${p.slug}/`}>{p.title}</a></li>)}</ul>

@@ -3,6 +3,8 @@ title: "Twenty-nine runs in two days, and what failed"
 description: "What 22 first runs and 7 follow-ups showed on 18 and 19 October 2026, with a model or a script in the people's chairs: an age wall that stopped none of eight explicit minors, a learner session that failed validation, and what is blocked."
 date: 2026-10-20
 draft: false
+unlisted: true
+short: what-we-tested
 related:
   - url: https://daxfoundation.org/writing/fourteen-small-experiments/
     label: "Fourteen small experiments, and why small first"

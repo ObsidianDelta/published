@@ -3,6 +3,8 @@ title: "The slower model was not the safer model"
 description: "Three Meta DAX experiments from 10 October 2026: fetching one piece instead of a whole course held quality, a small model matched a large one, and on the one acute safety case the large model was the one that got it wrong."
 date: 2026-10-18
 draft: false
+unlisted: true
+short: what-we-tested
 ---
 
 ## What was tested

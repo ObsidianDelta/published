@@ -3,6 +3,8 @@ title: "If you are the tutor in the group"
 description: "A kit for your hardest topic, an Edition for each learner, and the report a parent can read."
 date: 2026-10-18
 draft: false
+unlisted: true
+short: meta-dax-straight
 series: for-parents
 part: 5
 series_total: 5

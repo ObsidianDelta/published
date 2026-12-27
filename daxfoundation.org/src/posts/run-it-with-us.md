@@ -4,6 +4,8 @@ description: "What the first run did not test, what a second run needs, and how 
 date: 2026-10-18
 updated: 2026-10-20
 draft: false
+unlisted: true
+short: why-we-keep-a-record
 series: accountability
 part: 5
 series_total: 5

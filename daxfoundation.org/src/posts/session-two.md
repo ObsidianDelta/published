@@ -3,6 +3,8 @@ title: "Session two"
 description: "The next-time note, the learning record your family keeps, and why the second session is where it starts to compound."
 date: 2026-10-18
 draft: false
+unlisted: true
+short: meta-dax-straight
 series: for-parents
 part: 4
 series_total: 5

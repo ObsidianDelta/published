@@ -3,6 +3,8 @@ title: "Twelve scenes, 2: One body, one receipt"
 description: "A courier in Yogyakarta is stuck on Newton's third law, and the move that frees him is meant to travel to Guatemala as a technique."
 date: 2026-10-20
 draft: false
+unlisted: true
+short: meta-dax-straight
 related:
   - url: https://daxfoundation.org/writing/twelve-scenes-01-the-nurses-walkthrough/
     label: "Twelve scenes, 1: the nurse's walkthrough"

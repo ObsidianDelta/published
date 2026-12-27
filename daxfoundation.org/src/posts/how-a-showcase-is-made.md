@@ -4,6 +4,8 @@ description: "Brief, package, scenes, reader: the method behind the curry, the S
 date: 2026-10-18
 updated: 2026-12-27
 draft: false
+unlisted: true
+short: meta-dax-straight
 series: results
 part: 4
 series_total: 5

@@ -16,8 +16,14 @@ export const RELEASED = [
   '/about/', '/constraint-protocol/', '/contact/', '/definitions/', '/explain/', '/partners/', '/press/', '/site-index/', '/what-this-is/', '/writing/',
 ];
 
-// Inside a released section, but still in preview. Nothing today.
-export const HELD = [];
+// Inside a released section, but still in preview.
+// 2026-12-27 (Jason: "put one up for Hinton, one up for Arnold ... we're reworking all of those
+// series"): the later parts wait here until each one is rewritten. The middleware sends their
+// addresses to /writing/. To release one, take its line out.
+export const HELD = [
+  '/writing/hinton-02-two-ideas/', '/writing/hinton-03-the-students/', '/writing/hinton-04-the-turning/', '/writing/hinton-05-what-a-teacher-is-for/',
+  '/writing/everybody-moves-02-fitness-is-for-everybody/', '/writing/everybody-moves-03-age-is-not-an-excuse/', '/writing/everybody-moves-04-progress-not-profit/', '/writing/everybody-moves-05-team-up-with-anyone/',
+];
 
 // Shared files that released pages load.
 const ASSET_DIRS = ['/_astro/', '/figures/', '/og/', '/.well-known/'];

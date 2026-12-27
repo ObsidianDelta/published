@@ -3,6 +3,8 @@ title: Where your child is stuck is the whole brief
 description: Five lines, no names, and the recipe has everything it needs.
 date: 2026-10-18
 draft: false
+unlisted: true
+short: meta-dax-straight
 series: for-parents
 part: 1
 series_total: 5

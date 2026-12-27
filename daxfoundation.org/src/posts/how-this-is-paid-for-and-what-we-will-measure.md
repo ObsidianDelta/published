@@ -4,6 +4,8 @@ description: Compute, coffee and sponsors; no Foundation money; and the measurem
 date: 2026-10-18
 updated: 2026-12-27
 draft: false
+unlisted: true
+short: what-we-tested
 series: results
 part: 5
 series_total: 5

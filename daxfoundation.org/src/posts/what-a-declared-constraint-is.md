@@ -3,6 +3,8 @@ title: What a declared constraint is
 description: Declaring in advance, keeping author, witness and validator apart, and where this sits among the records that already work.
 date: 2026-10-18
 draft: false
+unlisted: true
+short: why-we-keep-a-record
 series: accountability
 part: 2
 series_total: 5

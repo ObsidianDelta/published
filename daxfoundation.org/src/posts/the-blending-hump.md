@@ -3,6 +3,8 @@ title: "The blending hump"
 description: "Parents keep naming the moment the sounds join into a word as their biggest win. What the hump is, and three moves from the free samples that help a child over it."
 date: 2026-10-20
 draft: false
+unlisted: true
+short: meta-dax-straight
 related:
   - url: https://daxfoundation.org/metadax/samples/#reading-blending-dinosaurs
     label: "Blending sounds with dinosaurs (sample)"
