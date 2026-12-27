@@ -69,6 +69,7 @@ const ogImage = image ? new URL(`/og/${image}.png`, Astro.site) : new URL("/og.p
     {/* 2026-10-23: no webfont; the guided pages use the site's own sans like every other page */}
     <ClientRouter />
     <slot name="head" />
+    <script is:inline src="/assistant.js" defer></script>
   </head>
   <body>
     <!-- Reading hairline: a 2px bar, width = scroll fraction (EXP-8a item 5). -->

@@ -20,7 +20,7 @@ export const HELD = ['/films/hey-skippy-01-family-hub.mp4'];
 
 // Shared files that released pages load.
 const ASSET_DIRS = ['/_astro/', '/figures/', '/og/', '/.well-known/'];
-const ASSET_FILES = ['/favicon.svg', '/robots.txt', '/logo.png', '/og.png', '/version.json'];
+const ASSET_FILES = ['/favicon.svg', '/robots.txt', '/logo.png', '/og.png', '/version.json', '/assistant.js', '/assistant.json'];
 // The Gesture Lab registration form on /partners/ posts here.
 const ENDPOINTS = ['/api/preview-signup'];
 

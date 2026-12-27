@@ -84,6 +84,7 @@ const show = (href: string) => !isReleased(Astro.url.pathname) || isReleased(hre
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <SeoJsonLd />
     <slot name="head" />
+    <script is:inline src="/assistant.js" defer></script>
   </head>
   <body>
     {/* 2026-10-23: one top menu for the whole site (runs, detail indexes, the
