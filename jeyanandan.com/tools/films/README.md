@@ -17,6 +17,7 @@ Lengths come from the voice clips, so a film file holds no times at all.
     python3 lines.py <slug> > voice/<slug>.json # the lines for the voice workflow (branch jey-films)
     python3 times.py                            # after clips arrive in v/: measures them, writes times.js
     python3 score.py <slug>                     # music + voices -> out/<slug>.wav
+    bash tail.sh <slug> wide <finished.mp4> <folder>   # moves the opener to the end, picture not encoded again
     ./render.sh <slug> wide                     # draws every frame, joins opener + film -> out/
 
 ## The film file
