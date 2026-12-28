@@ -11,6 +11,7 @@ import { ClientRouter } from "astro:transitions";
 import SiteHeader from "../components/SiteHeader.astro";
 import SeoJsonLd from "../components/SeoJsonLd.astro";
 import ShareBar from "../components/ShareBar.astro";
+import WatchFilm from "../components/WatchFilm.astro";
 // The reading scale, as data (EXP-11): the chooser draws its chips from here, in
 // order, least background first. No hard-coded chips. `level` rides along on each
 // chip for the map (EXP-10 reads it).
@@ -87,6 +88,7 @@ const ogImage = image ? new URL(`/og/${image}.png`, Astro.site) : new URL("/og.p
     <SiteHeader />
 
     <main>
+      <WatchFilm />
       <slot />
     </main>
     {/* 2026-11-04 (Jason): "let people share everything" -- plain share links, no scripts from anyone else */}

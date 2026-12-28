@@ -4,7 +4,7 @@
 import { films } from '../data/studio-films.js';
 ---
 <dialog class="film" id="film" aria-labelledby="film-name">
-  <video id="film-video" controls playsinline preload="none"></video>
+  <video id="film-screen" controls playsinline preload="none"></video>
   <div class="film-bar">
     <p id="film-name"></p>
     <a id="film-next" href="/films/"></a>
@@ -27,7 +27,7 @@ import { films } from '../data/studio-films.js';
     };
     const open = (slug: string) => {
       const list = JSON.parse(el('film-list').textContent || '[]') as { slug: string; title: string; next: [string, string] }[];
-      const f = list.find((x) => x.slug === slug), d = el<HTMLDialogElement>('film'), v = el<HTMLVideoElement>('film-video');
+      const f = list.find((x) => x.slug === slug), d = el<HTMLDialogElement>('film'), v = el<HTMLVideoElement>('film-screen');
       if (!f || !d.showModal) return false;
       const tall = matchMedia('(max-aspect-ratio: 3/4)').matches ? '-tall' : '';
       v.poster = `/figures/films/${slug}${tall}.jpg`;
@@ -46,7 +46,7 @@ import { films } from '../data/studio-films.js';
     // however it closes (the button, Escape, the back gesture): stop, and stop loading
     document.addEventListener('close', (e) => {
       if ((e.target as Element).id !== 'film') return;
-      const v = el<HTMLVideoElement>('film-video'); v.pause(); v.removeAttribute('src'); v.load(); still(false);
+      const v = el<HTMLVideoElement>('film-screen'); v.pause(); v.removeAttribute('src'); v.load(); still(false);
     }, true);
   }
 </script>
@@ -54,7 +54,7 @@ import { films } from '../data/studio-films.js';
   .film { box-sizing: border-box; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: #f4f4f4; }
   .film[open] { display: flex; flex-direction: column; }
   .film::backdrop { background: #000; }
-  .film video { flex: 1; min-height: 0; width: 100%; background: #000; object-fit: contain; }
+  .film #film-screen { flex: 1; min-height: 0; width: 100%; background: #000; object-fit: contain; }
   .film-bar { display: flex; align-items: center; gap: 8px 20px; padding: 8px max(16px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); font-size: .9375rem; }
   .film-bar p { margin: 0 auto 0 0; color: #c4c4c4; }
   .film-bar a { color: #fff; text-underline-offset: .25em; padding-block: 10px; }

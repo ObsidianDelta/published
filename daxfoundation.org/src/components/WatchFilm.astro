@@ -1,0 +1,20 @@
+---
+// A page that has a film says so at the top: one link, and the player. Which film belongs to which page
+// is the `pages` list of each film in src/data/studio-films.js. Placed once in each layout.
+import FilmPlayer from './FilmPlayer.astro';
+import { films } from '../data/studio-films.js';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const f = films.find((x) => (x.pages || []).includes(path));
+---
+{f && (
+  <p class="watch"><a href={`/films/#${f.slug}`} data-film={f.slug}><span aria-hidden="true">&#9654;&#xFE0E;</span> Watch the film instead: {f.title} <small>{f.length}</small></a></p>
+  <FilmPlayer />
+)}
+<style>
+  .watch { width: 100%; max-width: 72rem; margin: 0 auto; padding: .75rem clamp(1rem, 4vw, 1.5rem); }
+  :global(.wrap) > .watch { padding-inline: 0; }
+  .watch a { display: inline-block; padding: 10px 18px; border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; color: #fff; font-size: 1rem; line-height: 1.35; text-decoration: none; }
+  .watch a:hover, .watch a:focus-visible { background: #fff; color: #000; }
+  .watch span { margin-right: .4em; }
+  .watch small { margin-left: .5em; font-size: .875em; }
+</style>

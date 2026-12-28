@@ -27,3 +27,24 @@ Copy this folder somewhere else first; the work files are large.
 A new spoken line is a run of `narrate.yml` (voice cora), a line in `lines.json`, then `align.py`.
 
 Cloudflare Pages takes no file over 25 MiB; `encode.sh` aims below that.
+
+## The second batch, 28 December 2026
+
+One film for each big piece on the site. Same light and the same two shapes, with a shorter path from
+words to picture. `HOWTO.md` is the brief for drawing one.
+
+| Letter | Address |
+| --- | --- |
+| d | `/films/a-record-not-a-wall.mp4` |
+| e | `/films/what-we-tested.mp4` |
+| f | `/films/what-a-person-brings.mp4` |
+| g | `/films/turn-the-sound-off.mp4` |
+
+1. `lines2.json` holds the spoken lines. Record them with `narrate.yml` (voice cora), put the clips in `v/`.
+2. `python3 align2.py d` finds when each word is spoken. If it says BAD, listen: a word may be missing.
+3. `films2.json` holds the pauses and the music's landings. `python3 plan2.py d` writes `cap-d.js`.
+4. `film-d.js` holds the pictures and `kit.js` the things they are built from.
+5. `python3 score2.py d` makes the sound, `render.sh` draws, `SIZE=12000 bash encode2.sh d <slug> <poster second>` joins them.
+6. `python3 check.py <slug>` and `python3 flick.py out/<slug>.mp4` look for flashes, dark stretches and flicker.
+
+x264's weighted prediction makes dark pictures flicker, so `encode2.sh` turns it off.

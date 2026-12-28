@@ -6,10 +6,10 @@ import Explain from '../../layouts/Explain.astro';
 import FilmPlayer from '../../components/FilmPlayer.astro';
 import { films } from '../../data/studio-films.js';
 ---
-<Explain title="Films · DAX Foundation" description="Three short films by MetaDAX Studios: what the DAX Foundation is for, what we’re researching, and how Meta DAX works.">
+<Explain title="Films · DAX Foundation" description="Short films by MetaDAX Studios: what the DAX Foundation is for, what we’re researching, and what we’ve made so far.">
   <section class="films" aria-labelledby="films-h">
     <h1 id="films-h">Watch it instead</h1>
-    <p class="lede">Three short films. They say what this site says, so you don&rsquo;t have to read it.</p>
+    <p class="lede">Short films, about two minutes each. They say what this site says, so you don&rsquo;t have to read it.</p>
     <ol>
       {films.map((f, i) => (
         <li id={f.slug}>
@@ -38,6 +38,7 @@ import { films } from '../../data/studio-films.js';
   .play { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid rgb(255 255 255 / .18); border-radius: 10px; }
   .play img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .6s; }
   .play:hover img { scale: 1.02; }
+  @media (min-width: 52rem) { .films { max-width: 72rem; } ol { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; } }
   @media (prefers-reduced-motion: reduce) { .play img { transition: none; } .play:hover img { scale: none; } }
   .play::after { content: ''; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; translate: -50% -50%; border-radius: 50%; background: #fff; -webkit-mask: radial-gradient(circle, #000 70%, transparent 71%); }
   .play::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 50%; translate: -38% -50%; border: solid transparent; border-width: 14px 0 14px 23px; border-left-color: #000; }

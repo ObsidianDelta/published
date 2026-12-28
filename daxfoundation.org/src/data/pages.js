@@ -7,7 +7,7 @@ export const groups = [
     title: 'Start here',
     pages: [
       ['/', 'The front page', ''],
-      ['/films/', 'Films', 'Three short films, for people who would rather watch than read'],
+      ['/films/', 'Films', 'Short films, for people who would rather watch than read'],
       ['/gift/', 'What does love sound like?', 'The sound studio, and a note on where things stand'],
       ['/definitions/', 'Definitions', 'What we mean by each word, with every change dated'],
       ['/definitions/#cognitive-companion', 'The cognitive companion', 'Its place on the definitions page'],

@@ -1,4 +1,5 @@
 ---
+import WatchFilm from '../components/WatchFilm.astro';
 import SiteHeader from "../components/SiteHeader.astro";
 import SeoJsonLd from "../components/SeoJsonLd.astro";
 import WhereThisFits from "../components/WhereThisFits.astro";
@@ -98,6 +99,7 @@ const show = (href: string) => !isReleased(Astro.url.pathname) || isReleased(hre
     <SiteHeader />
     <WhereThisFits title={title} />
     <main class:list={['wrap', { wide }]}>
+      <WatchFilm />
       <slot />
     </main>
     {/* 2026-11-04 (Jason): "let people share everything" -- plain share links, no scripts from anyone else */}

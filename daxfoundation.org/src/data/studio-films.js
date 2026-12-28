@@ -5,6 +5,7 @@
 // Every film comes in two shapes: public/films/<slug>.mp4 (wide) and <slug>-tall.mp4 (fills a phone
 // held upright). The words are on the picture; `words` is the same text for people who read it.
 // Rules: black and white like the front page, drawn by code only, no company names, nobody real.
+// `pages`: where a "Watch the film" link shows at the top (src/components/WatchFilm.astro).
 // How they are made: tools/films/README.md. The films from before are in films.js and stay down.
 export const films = [
   {
@@ -119,6 +120,182 @@ export const films = [
       "It’s early, and it hasn’t been tested with real learners yet.",
       "So come and try one.",
       "Start with the person you’re thinking of right now."
+    ]
+  },
+  {
+    "slug": "a-record-not-a-wall",
+    "title": "A record, not a wall",
+    "length": "1:59",
+    "blurb": "The Constraint Protocol: a record that nobody can quietly change.",
+    "alt": "A line of lights, each one in a ring, linked to the one before it.",
+    "next": [
+      "/constraint-protocol/",
+      "Read the Constraint Protocol"
+    ],
+    "pages": [
+      "/constraint-protocol/",
+      "/writing/why-we-keep-a-record/"
+    ],
+    "words": [
+      "Flying is safe, partly because of what happens after something goes wrong.",
+      "Somebody finds out why.",
+      "They write it down.",
+      "And they share it, so it doesn’t happen again.",
+      "It isn’t there to blame anyone.",
+      "It’s there so it doesn’t happen twice.",
+      "AI doesn’t have that habit yet.",
+      "When a system does something it shouldn’t,",
+      "often the only record belongs to the company that runs it.",
+      "So we wrote the Constraint Protocol.",
+      "It’s a record that nobody can quietly change.",
+      "Say it first.",
+      "Before the work starts, each side declares what it will not do.",
+      "Sign what happens.",
+      "Every important step is signed, and somebody else witnesses it.",
+      "Keep judging separate.",
+      "Whoever did the work doesn’t get to grade it.",
+      "It doesn’t stop bad things from happening.",
+      "It makes sure that afterwards, you can find out what happened,",
+      "and who has to answer for it.",
+      "We’ve run it in full once, on three computers that were all ours.",
+      "Forty-four signed events.",
+      "Three times, one computer asked another for work that had been ruled out.",
+      "The requests are on the record.",
+      "The work was never done.",
+      "That shows the mechanism runs.",
+      "It doesn’t show anything else.",
+      "Now it needs somebody who isn’t us.",
+      "Come and run it, review it, or try to break it."
+    ]
+  },
+  {
+    "slug": "what-we-tested",
+    "title": "What we tested",
+    "length": "2:01",
+    "blurb": "Twenty-two experiments, and the four that failed.",
+    "alt": "Rows of small rings, some with a tick and some with a cross.",
+    "next": [
+      "/writing/what-we-tested/",
+      "Read every result"
+    ],
+    "pages": [
+      "/writing/what-we-tested/",
+      "/metadax/research/"
+    ],
+    "words": [
+      "Before a real person uses something we made, we try to break it ourselves.",
+      "Last October, we ran twenty-two experiments on Meta DAX.",
+      "No real person took part.",
+      "A computer played everybody.",
+      "So none of this tells you how a real learner would do.",
+      "It tells you whether the machinery works.",
+      "Eleven passed.",
+      "Two passed, with a warning.",
+      "Five didn’t settle anything.",
+      "And four failed.",
+      "The age check stopped nobody.",
+      "Eight pretend children said how young they were,",
+      "and all eight got through.",
+      "Private notes could leak.",
+      "Saying the same thing in different words got past the gate,",
+      "ten times out of ten.",
+      "A whole practice session was saved wrong.",
+      "And our own instructions missed their own mark.",
+      "And one warning.",
+      "A model checked a nursing lesson that we had put mistakes in, on purpose.",
+      "It caught all three wrong facts.",
+      "It missed the one thing we had left out.",
+      "A person has to check for what’s missing.",
+      "Some things went well.",
+      "One sentence was enough to build a whole short course.",
+      "And a week of learning fits in about one megabyte.",
+      "We publish the failures beside the passes.",
+      "All of them.",
+      "What comes next is real people, starting with adults who teach.",
+      "If that could be you, come and run it with us."
+    ]
+  },
+  {
+    "slug": "what-a-person-brings",
+    "title": "What a person brings",
+    "length": "2:03",
+    "blurb": "The part of the work that is there because a person was.",
+    "alt": "A person made of points of light, standing inside a tall triangle.",
+    "next": [
+      "/writing/what-a-person-brings/",
+      "Read about human delta value"
+    ],
+    "pages": [
+      "/writing/what-a-person-brings/"
+    ],
+    "words": [
+      "Two teachers each save an hour, because a computer planned their lesson.",
+      "One of them spends it with a student who has gone quiet.",
+      "The other has nothing to spend it on.",
+      "The computer left nothing for a person to do.",
+      "It’s the same hour.",
+      "It isn’t the same result.",
+      "We call the difference human delta value.",
+      "The part of what happened that’s there, because that person was involved.",
+      "It has two halves.",
+      "What only a person can do right now,",
+      "like noticing that somebody has gone quiet.",
+      "And what a person and their AI companion can do together,",
+      "that neither could do alone.",
+      "We think that’s the half that lasts.",
+      "Plenty of tools tell you how many hours they saved.",
+      "They don’t tell you where the hours went.",
+      "So we’d ask the person, in their own words.",
+      "What did it take off your hands?",
+      "And what did you do instead?",
+      "We could be wrong.",
+      "A review of one hundred and six experiments found that a person and an AI together,",
+      "only beat both working alone, when the person was the better of the two at that task.",
+      "So putting a person beside a computer isn’t enough.",
+      "They have to bring something it doesn’t have.",
+      "We haven’t measured this with real people yet.",
+      "When we do, we’ll publish the answer, whichever way it goes."
+    ]
+  },
+  {
+    "slug": "turn-the-sound-off",
+    "title": "Turn the sound off",
+    "length": "1:48",
+    "blurb": "The Gesture Lab: what bodies say when nobody is talking.",
+    "alt": "People made of points of light, standing in a ring around one light.",
+    "next": [
+      "/writing/the-gesture-lab/",
+      "Read about the Gesture Lab"
+    ],
+    "pages": [
+      "/writing/the-gesture-lab/"
+    ],
+    "words": [
+      "Watch somebody explain how to tie a knot.",
+      "Now turn the sound off.",
+      "You’ll still understand a lot of it.",
+      "That’s what the Gesture Lab studies.",
+      "There’s a famous idea, that people are born ready for language.",
+      "That idea is about words.",
+      "We’re asking about the rest.",
+      "A hand that points.",
+      "Eyes that follow it.",
+      "A body leaning in.",
+      "A whole room, turning to look at the same thing.",
+      "People use all of it, all at once, to understand each other.",
+      "And it matters for learning.",
+      "In one study, children learned a maths idea.",
+      "Some used their hands while they learned it.",
+      "Some only spoke.",
+      "Four weeks later,",
+      "the ones who had used their hands had kept most of what they learned.",
+      "The ones who only spoke had lost most of it.",
+      "Most learning software never sees a hand.",
+      "So there’s a demo you can open today.",
+      "Your phone follows twenty-one points on each hand.",
+      "No picture and no sound leaves it.",
+      "It’s early, and it’s plain on purpose.",
+      "If people learn where you are, come and do this research with us."
     ]
   }
 ];
