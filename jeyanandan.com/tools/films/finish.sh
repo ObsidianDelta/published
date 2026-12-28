@@ -1,6 +1,6 @@
 # finish.sh <film> <wide|tall> <picture.mp4 from the farm> : opener + picture + sound -> out/site/<film>[-tall].mp4 (720p,
 # under 25 MiB) and its still. One decode, two encoding passes, no 1080p copy in between (the farm's release keeps that).
-set -e; cd /home/user/jf; f=$1; s=$2; pic=$3; fps=30; o=out/site/$f$([ $s = tall ] && echo -tall).mp4; p=out/pass-$f-$s; mkdir -p out/site
+set -e; cd /home/user/jf; f=$1; s=$2; pic=$3; fps=30; o=out/site/$f$(if [ $s = tall ]; then echo -tall; fi).mp4; p=out/pass-$f-$s; mkdir -p out/site
 if [ $s = tall ]; then A="scale=720:-2,pad=720:1280:0:(oh-ih)/2-93:black"; B=720:1280; else A="scale=1280:720"; B=1280:720; fi
 d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $pic); tot=$(python3 -c "print($d+10.6)")
 vb=$(python3 -c "print(int(min(2600,(24.0*8*1024/$tot)-128)))")
