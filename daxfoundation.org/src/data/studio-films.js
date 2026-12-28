@@ -4,7 +4,8 @@
 //
 // Every film comes in two shapes: public/films/<slug>.mp4 (wide) and <slug>-tall.mp4 (fills a phone
 // held upright). The words are on the picture; `words` is the same text for people who read it.
-// Rules: black and white like the front page, drawn by code only, no company names, nobody real.
+// Rules: black and white like the front page, drawn by code only, nobody drawn to look like a
+// real person. The two tributes (The Teacher, Everybody Moves) name real people; Jason approved both, 2026-12-28.
 // `pages`: where a "Watch the film" link shows at the top (src/components/WatchFilm.astro).
 // How they are made: tools/films/README.md. The films from before are in films.js and stay down.
 export const films = [
@@ -607,6 +608,97 @@ export const films = [
       "It’s a long line.",
       "We’re at the dot.",
       "And we’re building in the open."
+    ]
+  },
+  {
+    "slug": "the-teacher",
+    "title": "The Teacher",
+    "length": "2:10",
+    "blurb": "A tribute to Geoffrey Hinton, and to the two students who made it work.",
+    "alt": "A ring of light with rays around it, and a small network of bright points inside.",
+    "next": [
+      "/writing/hinton-01-the-teacher/",
+      "Read The Teacher"
+    ],
+    "pages": [
+      "/writing/hinton-01-the-teacher/"
+    ],
+    "words": [
+      "For most of his working life,",
+      "Geoffrey Hinton believed something that most of his field thought was a waste of time.",
+      "The usual way to make a computer do something, was to write it rules.",
+      "He wanted to build one that learns from examples, the way a child does.",
+      "You show it something.",
+      "It guesses.",
+      "You tell it how wrong it was, and it adjusts.",
+      "Then you do that again, many times over.",
+      "He was right.",
+      "In twenty twenty-four,",
+      "he shared the Nobel Prize in Physics, with John Hopfield.",
+      "The moment that changed everything came in twenty twelve,",
+      "and two of his students made it happen.",
+      "Alex Krizhevsky and Ilya Sutskever built a program that recognised pictures,",
+      "far better than anything before it.",
+      "It was trained on a computer in a bedroom.",
+      "Here is how Hinton tells it.",
+      "Ilya thought we should do it.",
+      "Alex made it work.",
+      "And I got the Nobel Prize.",
+      "It’s a joke.",
+      "It’s also a good description of a teacher.",
+      "He kept a stubborn idea alive,",
+      "long enough for two younger people to run with it.",
+      "Then, in twenty twenty-three, he left Google,",
+      "so that he could talk about the dangers of AI.",
+      "He had spent his life building this,",
+      "and he used the respect it earned him, to warn people about it.",
+      "This is a tribute, and our own commentary.",
+      "We are not affiliated with Geoffrey Hinton, or with anyone named here.",
+      "Every quote is from its public source."
+    ]
+  },
+  {
+    "slug": "everybody-moves",
+    "title": "Everybody Moves",
+    "length": "2:03",
+    "blurb": "A tribute to Arnold Schwarzenegger, and what a study found about people over eighty-five.",
+    "alt": "People made of points of light, all moving: standing, sitting and reaching up.",
+    "next": [
+      "/writing/everybody-moves-01-the-era-is-over/",
+      "Read Everybody Moves"
+    ],
+    "pages": [
+      "/writing/everybody-moves-01-the-era-is-over/"
+    ],
+    "words": [
+      "In November twenty twenty-four,",
+      "a company that makes replacement joints gave Arnold Schwarzenegger a new job title.",
+      "Chief Movement Officer.",
+      "He said this.",
+      "I want every single person in the world to discover the joy of fitness and movement.",
+      "He didn’t say athletes.",
+      "He didn’t say young people.",
+      "He said, every single person.",
+      "It would be easy to call that a slogan.",
+      "So we looked at a study.",
+      "Two groups of healthy adults did strength training for twelve weeks.",
+      "One group was sixty-five to seventy-five.",
+      "The other was over eighty-five.",
+      "Both groups built muscle, and got stronger.",
+      "The researchers found no significant difference between them.",
+      "It was a small study, with twenty-nine people.",
+      "And none of this is medical advice.",
+      "But the oldest group did not get left behind.",
+      "Why does a learning project care?",
+      "Because most of what we call learning now happens sitting down,",
+      "looking at a screen.",
+      "We’d like to know what gets lost.",
+      "That’s the question behind the Gesture Lab.",
+      "What do bodies add, when people learn together?",
+      "This is a tribute, and our own commentary.",
+      "We are not affiliated with Arnold Schwarzenegger,",
+      "or with anyone named here.",
+      "Every quote is from its public source."
     ]
   }
 ];

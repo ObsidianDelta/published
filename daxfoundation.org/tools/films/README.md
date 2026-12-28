@@ -47,6 +47,8 @@ words to picture. `HOWTO.md` is the brief for drawing one.
 | p | `/films/pick-your-chair.mp4` |
 | k | `/films/part-of-you.mp4` |
 | v | `/films/version-0-0-0-1.mp4` |
+| x | `/films/the-teacher.mp4` |
+| y | `/films/everybody-moves.mp4` |
 
 1. `lines2.json` holds the spoken lines. Record them with `narrate.yml` (voice cora), put the clips in `v/`.
 2. `python3 align2.py d` finds when each word is spoken. If it says BAD, listen: a word may be missing.
