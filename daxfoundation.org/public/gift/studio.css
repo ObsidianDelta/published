@@ -303,6 +303,5 @@ h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; }
 /* QR code canvas rendered in the share box */
 .qr-canvas { display: block; margin: 10px auto 0; image-rendering: pixelated; image-rendering: crisp-edges; border-radius: 6px; max-width: 100%; }
 
-/* 2026-12-27 (Jason): the whole site is black and white until the research finds the
-   colours of love. Take this rule out to bring the studio's colours back. */
-html { filter: grayscale(1); }
+/* 2026-12-28 (Jason): the gift is the one part of the site that stays in colour.
+   The rest of the site is black and white (see layouts/Base.astro). */
