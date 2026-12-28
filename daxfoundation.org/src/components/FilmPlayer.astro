@@ -38,11 +38,13 @@ import { films } from '../data/studio-films.js';
       v.play().catch(() => { /* the person presses play */ });
       return true;
     };
+    // Capture phase: on pages with the ClientRouter, its own click listener would otherwise come first and
+    // fetch the whole film as if it were a page.
     document.addEventListener('click', (e) => {
       const t = e.target as Element, a = t.closest<HTMLElement>('[data-film]');
       if (a && !e.defaultPrevented && !(e as MouseEvent).metaKey && !(e as MouseEvent).ctrlKey && open(a.dataset.film || '')) { e.preventDefault(); return; }
       if (t.closest('#film-close') || t.closest('#film-next')) el<HTMLDialogElement>('film').close();
-    });
+    }, true);
     // however it closes (the button, Escape, the back gesture): stop, and stop loading
     document.addEventListener('close', (e) => {
       if ((e.target as Element).id !== 'film') return;

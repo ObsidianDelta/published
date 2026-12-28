@@ -56,3 +56,6 @@ words to picture. `HOWTO.md` is the brief for drawing one.
 6. `python3 check.py <slug>` and `python3 flick.py out/<slug>.mp4` look for flashes, dark stretches and flicker.
 
 x264's weighted prediction makes dark pictures flicker, so `encode2.sh` turns it off.
+
+After a deploy, `node tap.cjs https://daxfoundation.org` taps every film on the live site, as a phone and as a mouse,
+and says which ones really play.

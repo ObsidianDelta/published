@@ -13,7 +13,7 @@ import { films } from '../../data/studio-films.js';
     <ol>
       {films.map((f, i) => (
         <li id={f.slug}>
-          <a class="play" href={`/films/${f.slug}.mp4`} data-film={f.slug} aria-label={`Watch ${f.title}, ${f.length}`}>
+          <a class="play" href={`/films/${f.slug}.mp4`} data-film={f.slug} data-astro-reload data-astro-prefetch="false" aria-label={`Watch ${f.title}, ${f.length}`}>
             <img src={`/figures/films/${f.slug}.jpg`} width="1280" height="720" alt={f.alt} loading={i ? 'lazy' : 'eager'} decoding="async" />
             <span aria-hidden="true">{f.length}</span>
           </a>
