@@ -5,6 +5,17 @@ description: "Obsidian Delta started by selling enterprise telephony to taxi fle
 date: 2026-11-09
 updated: 2026-12-27
 draft: false
+film:
+  src: /videos/from-the-suite-to-the-substrate.mp4
+  poster: /videos/from-the-suite-to-the-substrate-poster.jpg
+  seconds: 132
+  title: "From the Suite to the Substrate"
+  alt: "Gold particles on black draw a telephone over a line of taxis, a small guardian with wings, a graveyard of old projects and a town in New Brunswick."
+  words:
+    - "For most of its life, Obsidian Delta built telephones for taxi fleets. Delta Suite 1.0 shipped in 2015, for fleets across Canada and the United States. It took thousands of calls at once, in an industry that does not forgive downtime. If any of it failed, a backup was ready. In August 2021, we began work that had nothing to do with fleets. It was a personal AI agent, described that day as a guardian angel against malicious AI. DAX was built as equipment, not as a product to sell."
+    - "What followed was a graveyard of attempts, most of them abandoned. We are not hiding it. Dead ends are evidence that there was a practice. A few things survived. None are about taxis. Meta DAX is open infrastructure for learning. It was donated, and its code is public."
+    - "The Constraint Protocol is a public working draft. It has run in full once, on three machines. In November, Jason said all of it would be donated. In December, he changed that. Meta DAX stays given. The company keeps the rest, and the Foundation gets it under its own name. The code is to go into escrow."
+    - "That is not set up yet. It was all built one piece at a time, keeping what held. It was built in a small city, a long way from where this is supposed to happen. This is from the suite to the substrate, from Obsidian Delta."
 ---
 
 Here is a decision, in the plainest words we can give it:

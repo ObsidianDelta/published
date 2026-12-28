@@ -404,6 +404,14 @@
   .init.is-live .init__say[hidden] { display: none; }
   .init__say h3 { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--white); margin-bottom: 6px; }
   .init__say h3 .status { margin-left: 10px; }
+  .neo-film { margin: 28px 0 8px; }
+  .neo-film .item__inline-video { margin-top: 0; max-width: 800px; border-radius: 10px; aspect-ratio: 16 / 9; height: auto; }
+  .neo-film figcaption { margin-top: 12px; color: var(--ash); font-size: 15px; line-height: 1.55; }
+  .neo-film figcaption strong { color: var(--white); font-family: var(--font-display); font-weight: 500; font-size: 18px; }
+  .neo-film figcaption span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .16em; color: var(--gold); margin-left: 8px; }
+  .neo-film__words { margin-top: 12px; max-width: 800px; font-size: 15px; line-height: 1.6; color: var(--ash); }
+  .neo-film__words summary { cursor: pointer; color: var(--orange); }
+  .neo-film__words p { margin-top: 10px; max-width: 68ch; }
   .init__film video { width: 100%; height: auto; margin-top: 14px; border-radius: 6px; }
   .init__say p { color: var(--bone); font-size: 16px; line-height: 1.65; max-width: 46ch; }
   .init__say .init__call { margin-top: 10px; }
@@ -656,6 +664,21 @@
       <p>We are the official cognition provider of the <a href="https://daxfoundation.org/">DAX Foundation</a>. Behind that is <a href="#record">a decade of telephony</a> that had to stay up.</p>
     </div>
   </div>
+  <!-- BEING NEO film (2026-12-28, Jason's yes): never loads by itself; od-films first, the site's copy second. -->
+  <figure class="neo-film">
+    <video class="item__inline-video" controls playsinline preload="none" width="1280" height="720" poster="/videos/being-neo-poster.jpg" aria-label="Film: Being Neo. Large gold letters on black glass: the O of ONE moves to the end and makes NEO, then the letters circle and close into the Obsidian Delta ring." aria-describedby="neo-words">
+      <source src="https://od-films.jason-d22.workers.dev/being-neo.mp4" type="video/mp4" />
+      <source src="/videos/being-neo.mp4" type="video/mp4" />
+      <a href="/videos/being-neo.mp4">Download the film</a>
+    </video>
+    <figcaption><strong>Being Neo</strong> <span>1 MIN 21</span><br />Delta Studio, a division of Obsidian Delta.</figcaption>
+    <details class="neo-film__words" id="neo-words">
+      <summary>What the film says</summary>
+      <p>It starts with one. Now take the first letter, and carry it to the end. Neo. It’s a very old word, and it means new. A Neo being. A being that’s new.</p>
+      <p>It listens. It answers. And it’s there. Now, turn the words around. Being Neo. Being Neo is being new.</p>
+      <p>Say it in a circle. Neo being. Being Neo. It always comes back around. And it all began with one. This is Obsidian Delta.</p>
+    </details>
+  </figure>
   <p class="hero__links go go--left"><a href="#watch">Watch the work &darr;</a> <a href="#founding-partners">Become a partner &darr;</a> <a href="#agents" data-open-assistant>See it as an AI assistant &rarr;</a></p>
 </div></section>
 

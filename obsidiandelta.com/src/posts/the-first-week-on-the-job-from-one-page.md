@@ -6,6 +6,17 @@ draft: false
 series: opportunities
 part: 4
 series_total: 5
+film:
+  src: /videos/the-first-week-on-the-job-from-one-page.mp4
+  poster: /videos/the-first-week-on-the-job-from-one-page-poster.jpg
+  seconds: 140
+  title: "The first week on the job, from one page"
+  alt: "Particles draw a shop owner and a new hire, one lamp-lit page, five day cards and a staircase of people."
+  words:
+    - "The first week is the part of a job the owner explains while doing something else. It is where a small business can lose the person it just paid to find. The knowledge lives in one head, and the new hire arrives on Monday. We start from one page the owner can write in an evening: what the business is, how its day runs, the rules it will not bend, and who to tell. From that page comes a five-day module, in the owner’s own process. Our example is a made-up bakery with eight staff. Each day is a two-minute read, one activity, and a three-question check."
+    - "Tap a plan of the shop floor. Match allergens to products. Put the opening steps in order. Handle a complaint. Spot the hazard. Each day ends with a manager’s note and a sign-off line, and prints as a one-page job aid. Nothing in it is specific to baking."
+    - "A cab company would write the dispatch screen and the first airport run. A clinic’s front desk would write the morning opening, check-in, and the upset caller. What does losing a hire cost? One review of thirty case studies put the typical cost of replacing an employee at 21 percent of annual salary. That measures replacing someone, not a bad first week. We have no measurement of our own on early turnover yet. A module should not replace the person beside the new hire."
+    - "It puts on the page what they would say aloud every time. And the next hire starts a step ahead, because the last one has just done the week. So write the five days as five lines, in your own words. The module comes back from that page. This is the first week on the job, from Obsidian Delta."
 related:
   - url: https://daxfoundation.org/metadax/showcases/first-week-at-the-bakery/
     label: "First Week at the Bakery"

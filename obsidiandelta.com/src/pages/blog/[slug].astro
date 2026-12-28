@@ -93,6 +93,8 @@ const relatedLinks = (frontmatter.related || []).flatMap((entry) => {
 // --- Who wrote it, the film, and the way in for partners ---
 // `by: jason`      a byline with his photo; he is then the author in the JSON-LD too.
 // `film: {...}`    src, poster, seconds, title, alt, note: a Delta Studio film above the text.
+//                  Optional `words`: a list of paragraphs, shown as "What the film says" under it.
+//                  The film never loads by itself (preload="none"), as on /partners/.
 //                  Its poster is also the share picture. Films are 1280x720 and under 25 MiB (Pages' limit).
 // `partners: true` the partner box under the text.
 const byJason = frontmatter.by === 'jason';
@@ -200,12 +202,18 @@ const jsonLdStr = JSON.stringify(jsonLd);
 
   {film && (
     <figure class="film"><div class="shell">
-      <video controls playsinline preload="metadata" width="1280" height="720" poster={film.poster} aria-label={`Film: ${film.title}`}>
+      <video controls playsinline preload="none" width="1280" height="720" poster={film.poster} aria-label={`Film: ${film.title}`} aria-describedby={film.words?.length ? 'film-words' : undefined}>
         <source src={filmInPieces} type="video/mp4" />
         <source src={film.src} type="video/mp4" />
         <a href={film.src}>Download the film</a>
       </video>
       <figcaption><strong>{film.title}</strong> · {filmLength} · Delta Studio, a division of Obsidian Delta.{film.note && ` ${film.note}`}</figcaption>
+      {film.words?.length > 0 && (
+        <details class="film__words" id="film-words">
+          <summary>What the film says</summary>
+          {film.words.map((para) => <p>{para}</p>)}
+        </details>
+      )}
     </div></figure>
   )}
 
@@ -285,6 +293,9 @@ const jsonLdStr = JSON.stringify(jsonLd);
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--black);border:1px solid var(--steel);border-radius:12px}
 .film figcaption{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ash)}
 .film figcaption strong{color:var(--bone);font-weight:500}
+.film__words{margin-top:12px;font-size:15px;line-height:1.6;color:var(--ash)}
+.film__words summary{cursor:pointer;color:var(--orange)}
+.film__words p{margin-top:10px;max-width:68ch}
 @media(max-width:560px){.film .shell{padding:0}.film video{border-width:1px 0;border-radius:0}.film figcaption{padding:0 var(--gutter)}}
 .join{padding:0 0 clamp(32px,6vw,52px)}
 .join__box{border:1px solid var(--orange);border-radius:16px;background:var(--ink);padding:clamp(22px,4vw,32px)}

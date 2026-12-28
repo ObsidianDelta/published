@@ -4,6 +4,17 @@ subtitle: A practitioner's account of a public argument — generous about the n
 description: Long before ride-hailing, the taxi industry had been solving its own problems with technology — GPS dispatch, cashless payment, app-based hailing, live arrival times. This is the argument one taxi-industry technology advocate made in public, set out with dates.
 date: 2026-11-09
 draft: false
+film:
+  src: /videos/the-industry-had-already-innovated.mp4
+  poster: /videos/the-industry-had-already-innovated-poster.jpg
+  seconds: 139
+  title: "The industry had already innovated"
+  alt: "Gold taxis on black: a desert of light, New York cabs, a satellite over Singapore and a book of years from 1987 to 2010."
+  words:
+    - "When ride-hailing arrived, it came with a story: that taxis were a technological desert. In that story, a newcomer invented the modern ride. Parts of it are true. The newcomer built something polished, at scale, and fast. But “invented” was the wrong word for most of it, and our founder said so publicly. By the mid-2000s, New York required its yellow cabs to accept cards."
+    - "By June 2007, riders could pay with the wave of a card. In Singapore, a system documented in 2003 found the nearest taxi by GPS. If no driver accepted within ten seconds, it searched for the next nearest. In December 2008, a taxi app launched. It showed how far away your cab was, and the driver's name. A pioneer of GPS dispatch was founded in Ottawa in 1987."
+    - "The newcomer's beta opened in May 2010. Now the other side, honestly. Surge pricing was new. Instant ratings, both ways, were a genuine leap in speed and feedback. And one clean app, everywhere, was something the taxi vendors never pulled off. On masked phone numbers, we found no taxi system that came before the newcomer's."
+    - "Ours came in 2022, and we would rather say so. The people who had been inventing for decades deserved to have the record read straight. This is the industry had already innovated, from Obsidian Delta."
 ---
 
 When ride-hailing arrived, it arrived with a story attached: that the taxi industry was a technological desert, and that a newcomer had walked in and invented the things a modern passenger expects — a cashless ride, a car you can see coming on a map, a trip you book from a phone without talking to anyone. It is a good story, and parts of it are true. The newcomer did build something polished, at scale, and fast.

@@ -4,6 +4,17 @@ subtitle: "Delta Suite 1.0, and a decade of keeping a dispatch line up"
 description: "The first product shipped on 1 September 2015: an enterprise telephony platform for taxi dispatch. Its architecture let call takers and dispatchers work from anywhere, years before a pandemic made that ordinary. This is what that meant, and one fact about the cost of keeping a line up."
 date: 2026-11-09
 draft: false
+film:
+  src: /videos/the-phones-never-stopped.mp4
+  poster: /videos/the-phones-never-stopped-poster.jpg
+  seconds: 135
+  title: "The phones never stopped"
+  alt: "Gold and red particles on black draw a ringing telephone handset over a city at night, taxis, a map and a line of callers."
+  words:
+    - "When someone calls for a taxi, there is usually a person at the end of a cold street. The driver gets paid only when the call connects. So the phone does not get to ring out, not even at three in the morning. On the first of September, 2015, Obsidian Delta shipped its first product, Delta Suite 1.0. By its own record, it took thousands of taxi calls at once, across Canada and the United States. Delta Bot dispatched calls without a person."
+    - "Delta Cloud ran the call centre out of the cloud. Delta Local ran in the operator's own building, and Delta Rescue took over when equipment went down. But the part that mattered most was where the people sat. The dispatcher's phone was only software, running on whatever computer they sat at. It could be a call centre one day, a kitchen table the next, and the calls followed. The building stopped being the call centre."
+    - "The people were. The pandemic that sent office workers home was almost five years away. When it came, working from home was already ordinary here. One operator is named, with permission: Blue and White, in Mississauga, roughly 300 vehicles. The rest stay as shapes, because naming them is their call. New Year's Eve is the heaviest night in taxi dispatch."
+    - "Jason has not had one off in almost a decade. The first product shipped in 2015. The phones have not stopped since. This is the phones never stopped, from Obsidian Delta."
 ---
 
 A taxi dispatch line is a piece of infrastructure that is not allowed to fail. When someone calls for a car, there is usually a person at the other end of a cold street, and there is a driver who gets paid only when the call connects. The phone does not get to ring out. That is the constraint the whole thing is built around, and it does not relax on weekends, holidays, or at three in the morning.

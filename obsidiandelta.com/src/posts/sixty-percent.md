@@ -5,6 +5,17 @@ description: "In February 2022 we shipped voice automation for taxi dispatch tha
 date: 2026-11-09
 updated: 2026-12-26
 draft: false
+film:
+  src: /videos/sixty-percent.mp4
+  poster: /videos/sixty-percent-poster.jpg
+  seconds: 136
+  title: "Sixty Percent"
+  alt: "Gold particles on black draw a taxi, a telephone, a map pin and the figure sixty percent, ending on the Obsidian Delta mark."
+  words:
+    - "In February 2022, we shipped Delta Suite 2.0: voice automation for the taxi industry. By the product's own record, it cut the need for live call takers by up to 60 percent. Here is what that number took to build. It did not replace an operator's dispatch software. It sat in front of it. It spoke to the caller, and handed over a finished booking."
+    - "The call takers who remained could work from anywhere. The hard part was the address. People say it in pieces, with a plaza's name instead of a street number. Turning that into one point on a live map had to come right first. It worked out the fare from pickup to destination while the caller was still on the line. It knew returning callers by their number, so “take me to the airport” became a booking."
+    - "It connected rider and driver by phone, and neither saw the other's real number. It could say where the car was, and change or cancel a ride under way. We do not claim to have done all this first. Nearest-car dispatch was documented in 2003, and a smartphone could hail a cab in 2008. We put the full set into taxi dispatch, in front of whatever an operator already ran. It answered real phones at Blue and White, roughly three hundred vehicles in Mississauga."
+    - "The operator had already signed with another vendor. When they moved, our work there stopped. It did what it was built to do, and it did not keep the account. This is Sixty Percent, from Obsidian Delta."
 ---
 
 In February 2022 we shipped Delta Suite 2.0: voice automation for the taxi industry that sat in front of any dispatch backend and reduced the need for live call takers by up to 60%.

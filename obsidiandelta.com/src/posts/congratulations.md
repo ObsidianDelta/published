@@ -5,6 +5,17 @@ description: "Obsidian Delta has been granted Cloudflare credits, in part becaus
 date: 2026-12-02
 updated: 2026-12-27
 draft: false
+film:
+  src: /videos/congratulations.mp4
+  poster: /videos/congratulations-poster.jpg
+  seconds: 129
+  title: "Congratulations."
+  alt: "Particles draw a cloud raining light on a book, a night guard at a desk, a laptop and a door that opens onto a bright light."
+  words:
+    - "Obsidian Delta was granted Cloudflare credits, in part because of our learning work. Recognition arrives later than the work. This is a marker on the trail, not a victory lap. The distance between an idea and a working thing has always been measured in gatekeepers. With one-click deploy, a single click collapses that distance. We call it One Click, One Life."
+    - "One click should be enough to change one life. It is the smallest possible gesture, with the largest possible effect. At 21, our founder was a security guard, working nights in a quiet building. Those nights left one question: how to bring the right information to the right person at the right time. In another building, a giant company was working on the same question. What took a company that size now takes a laptop, a cloud account, and stubbornness."
+    - "Today a fleet of workers builds and tests, and nothing counts as done until it is proven. You can call M23 on an ordinary phone, and talk with the AI that answers. The credits are not the prize. They are fuel, and fuel is for giving. Delta Forward carries it on, to the guides who showed us the way. The night shift was knocking on a door."
+    - "Now it is finally open. And it opens with a single click. This film is Congratulations, from Obsidian Delta."
 ---
 Congratulations are in order to Obsidian Delta for being granted the Cloudflare credits, in part because of our learning work, which is now Meta DAX under the Foundation.
 

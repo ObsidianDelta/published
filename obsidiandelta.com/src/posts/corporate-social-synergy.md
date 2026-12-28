@@ -5,6 +5,17 @@ description: "When a telephony company starts putting its work behind a foundati
 date: 2026-11-09
 updated: 2026-12-27
 draft: false
+film:
+  src: /videos/corporate-social-synergy.mp4
+  poster: /videos/corporate-social-synergy-poster.jpg
+  seconds: 126
+  title: "Corporate Social Synergy"
+  alt: "Particles on black draw four paths up one mountain, a wave, a treasure map, a city of taxis and a pipe with its missing piece put back."
+  words:
+    - "One idea has been attempted four times in twenty-two years. Companies put their reach behind a cause, where everyone can see it. Someone in the middle holds each party to what it agreed to. In 2004, after the Indian Ocean tsunami, Jason built AllCharities.org. It had evidence of what charities were really doing, and no reach."
+    - "After the famine in Somalia came 1Click1Life, a hunt for real buried treasure. Each clue carried something true, and a way to act. It never got rolling. Then he tried it with his own taxi clients, fleets already woven into a city. The company that wired the phones was trying to wire the giving."
+    - "We do not think the idea was wrong. The plumbing was missing. Promises could be quietly changed, or quietly dropped, with no shared record. A decade of taxi dispatch taught us to record what each side was bound to. It led to the Constraint Protocol, a working draft with one full run behind it."
+    - "The fourth attempt: Obsidian Delta has given Meta DAX to the DAX Foundation. The party that makes a promise should not be the only one holding it. None of the first three attempts succeeded. Whether the fourth is enough, we are not yet entitled to say. This is corporate social synergy, from Obsidian Delta."
 ---
 
 When a company that built telephone systems for taxi fleets starts talking about donating its intellectual property to a foundation, the natural reading is that it found a warmer subject and pivoted into it. That is not what happened here. The clearest way to show it is to go back twenty-two years and lay out, in order, the same idea being attempted four times.

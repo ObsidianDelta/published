@@ -4,6 +4,17 @@ subtitle: "The agency, the partner program, and the record behind both."
 description: "Obsidian Delta opens its agency and a global partner program. Pricing is public, partners can register from any country, and the work that got us here is on the record."
 date: 2026-12-18
 draft: false
+film:
+  src: /videos/obsidian-delta-the-agency.mp4
+  poster: /videos/obsidian-delta-the-agency-poster.jpg
+  seconds: 124
+  title: "Obsidian Delta is open for business. Worldwide."
+  alt: "A globe of gold particles turns to Canada and the United States, then a platform, a phone with roots and a street of shops."
+  words:
+    - "Obsidian Delta is open for business. Worldwide. You can register as a partner from any country, and we open first in Canada and the United States. We design one platform, and it runs on a single backend. A fast bilingual site, direct ordering, in-store screens, and a phone liaison in many languages."
+    - "Today, the platform runs as working simulations. Our core team is at capacity right now, so new work goes to partners in their own markets. The price book is public, and each price fits the place where a business actually operates. We started in 2015, and our roots are in the phone. Our platform for taxi dispatch handles thousands of calls at once."
+    - "In 2022 it gained voice automation, and we report it cut the need for live call takers by up to 60 percent. Next comes the phone liaison. Every call is answered first, then sent to the right department, or to a person. After that, a store that knows you, if you opt in, and loyalty shared, with consent, across client stores. If a business needs something we don't do, we say so, and point to who does it well."
+    - "Here we are. This is what we're going with first. Come join the fun, from wherever you are. This is open for business, worldwide, from Obsidian Delta."
 ---
 Obsidian Delta is open for business. The pricing is public, the partner program takes registrations from any country, and the platform the work runs on is running today as working simulations. This post says plainly what we do, what we charge, and why we think we have earned the right to ask.
 

@@ -7,6 +7,17 @@ updated: 2026-12-27
 draft: false
 by: jason
 partners: true
+film:
+  src: /videos/left-hand-right-hand.mp4
+  poster: /videos/left-hand-right-hand-poster.jpg
+  seconds: 117
+  title: "Left hand, right hand"
+  alt: "Two hands made of particles, one gold and one white, meet at a mirror, hold a globe and tie a knot."
+  words:
+    - "Hold your hands up, palms facing you. Each has four fingers, a thumb, a palm. Turn both palms down, and lay one on top of the other. The thumbs point opposite ways. They only match in a mirror. Chemists have a word for molecules like that: enantiomers."
+    - "Louis Pasteur found the first pair in 1848, sorting tiny crystals by hand. That is how Jason sees Obsidian Delta and the DAX Foundation. Obsidian Delta is a company. It has to earn its keep. The Foundation is for the preservation and expansion of life, humanity, and consciousness. Obsidian Delta has partners."
+    - "The Foundation’s program is open to every place of learning. Obsidian Delta provides the cognition. The Foundation uses it under its own name. A company can move quickly, and risk its own money. A foundation can hold what ought to belong to everyone, and keep holding it if the company closes. Jason started both, so he is the weak point."
+    - "So Meta DAX was donated, and its code is public. The rest is to go into escrow, which isn’t set up yet. Both hands are building one network of people who can trust each other. It takes two hands to tie a knot. This is left hand, right hand, from Obsidian Delta."
 related:
   - /blog/the-second-one-to-get-up/
   - /blog/from-the-suite-to-the-substrate/

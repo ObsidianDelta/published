@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Film from '../../components/Film.astro';
+import FILMS from '../../components/films.js';
 import { formatDate } from '../_posts.js';
 
 // /opportunities/ -- three doors. The stack already exists and is free;
@@ -23,6 +25,8 @@ const UPDATED = '2026-12-27';
   </div></section>
 
   <div class="shell narrow">
+
+    <Film file="opportunities" {...FILMS.opportunities} heading={false} />
 
     <!-- What already exists -- the stack, as solved problems -->
     <section class="plain" id="already-built" aria-labelledby="already-built-h2">

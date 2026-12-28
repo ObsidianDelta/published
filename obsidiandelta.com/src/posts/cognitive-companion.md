@@ -5,6 +5,17 @@ description: "AI is becoming a substrate, like electricity, and most of what is 
 date: 2026-09-21
 updated: 2026-10-01
 draft: false
+film:
+  src: /videos/cognitive-companion.mp4
+  poster: /videos/cognitive-companion-poster.jpg
+  seconds: 136
+  title: "The Cognitive Companion"
+  alt: "Gold particles on black draw a lightning bolt, a row of appliances, then a person beside a glowing sphere named a cognitive companion."
+  words:
+    - "Electricity is not a product. It is drawn on everywhere, and nobody touches it bare-handed. The same shift is under way with what most people call AI. It is becoming a new kind of electricity. Most of what is sold on top of it is appliances. A chatbot. An assistant."
+    - "An agent that goes off and acts in your name. We think the useful question is not which appliance to buy. It is how a person works with the current itself, directly and safely. Our answer has a name. A cognitive companion. It is not an assistant, and it is not an agent. It is the part of you that is wired in."
+    - "Agents are going to do more and more of the work. Somebody has to tell them what to do, hold them to it, and check what they did. A companion is the part of you that does that. We did not find this on a whiteboard. In August of 2021, we started building a personal agent called DAX. For four years it was built, used, and rebuilt, and each tool made the next one cheaper to build. Along the way, the word agent stopped fitting."
+    - "So Obsidian Delta builds the engine: the companion, and the cognition it runs on. The companion belongs to its person. The cognition underneath is our job. And when two people meet, each with a companion, there has to be a record of what each side was bound by. That is the part we are most interested in, and the least finished. This is the cognitive companion, from Obsidian Delta."
 ---
 
 Electricity is not a product. It is drawn on everywhere, and it is dangerous to touch. Nobody who works with it does so bare-handed.

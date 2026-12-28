@@ -1,0 +1,40 @@
+---
+// A Delta Studio film on a page that isn't a post (posts use the film front matter in blog/[slug].astro).
+// It never plays or loads by itself (preload="none"). The od-films Worker sends it in byte ranges for
+// iPhones; the site's own copy under /videos/ is the fallback. Films must be 1280x720 and under 25 MiB.
+interface Props {
+  file: string;        // name under /videos/, without .mp4
+  title: string;
+  seconds: number;
+  alt: string;         // what the picture shows, for people who can't see it
+  words?: string[];    // what the film says, one paragraph each
+  note?: string;
+  heading?: boolean;   // show the title as an h2 above the film
+}
+const { file, title, seconds, alt, words = [], note, heading = true } = Astro.props;
+const length = `${Math.floor(seconds / 60)} min ${String(seconds % 60).padStart(2, '0')}`;
+const id = `film-${file}`;
+---
+<section class="pfilm" aria-labelledby={heading ? `${id}-h` : undefined} aria-label={heading ? undefined : `Film: ${title}`}>
+  {heading && <h2 id={`${id}-h`}>{title}</h2>}
+  <video controls playsinline preload="none" width="1280" height="720" poster={`/videos/${file}-poster.jpg`} aria-label={`Film: ${title}. ${alt}`} aria-describedby={words.length ? `${id}-words` : undefined}>
+    <source src={`https://od-films.jason-d22.workers.dev/${file}.mp4`} type="video/mp4" />
+    <source src={`/videos/${file}.mp4`} type="video/mp4" />
+    <a href={`/videos/${file}.mp4`}>Download the film</a>
+  </video>
+  <p class="pfilm__note">{title} · {length} · Delta Studio, a division of Obsidian Delta.{note && ` ${note}`}</p>
+  {words.length > 0 && (
+    <details class="pfilm__words" id={`${id}-words`}>
+      <summary>What the film says</summary>
+      {words.map((p) => <p>{p}</p>)}
+    </details>
+  )}
+</section>
+<style>
+  .pfilm { margin: 28px 0 36px; }
+  .pfilm video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; margin-top: 14px; background: var(--black); border: 1px solid var(--steel); border-radius: 12px; }
+  .pfilm__note { margin-top: 10px; font-size: 14px; color: var(--ash, var(--bone)); }
+  .pfilm__words { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ash, var(--bone)); }
+  .pfilm__words summary { cursor: pointer; color: var(--orange); }
+  .pfilm__words p { margin-top: 10px; max-width: 68ch; }
+</style>

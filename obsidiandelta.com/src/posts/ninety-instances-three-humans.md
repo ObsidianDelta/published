@@ -3,6 +3,17 @@ title: Ninety instances, three humans
 description: A worked example of a company with ninety machine instances and three people in it, the rule that keeps a department out of a caller's private memory, and an honest account of which parts are built.
 date: 2026-10-20
 draft: false
+film:
+  src: /videos/ninety-instances-three-humans.mp4
+  poster: /videos/ninety-instances-three-humans-poster.jpg
+  seconds: 135
+  title: "Ninety instances, three humans"
+  alt: "Gold particles on black draw ninety small spheres and three people, a front desk, five departments and a line no department may cross."
+  words:
+    - "Picture a company of ninety AI instances and three humans. It is a worked example. The question is what each may reach, and when it spends a person's attention. In the example, one call comes by phone, web or meeting, or from another company's instance. A concierge meets it first, and holds no memory of its own. Then the caller and their companion take it, as one unit."
+    - "They can ask any of five departments, which hold seventy-six of the ninety. A department escalates to an executive instance, and that one decides whether to spend a human. A line runs between the caller and every department. No department can read the caller's private memory. Checks in code enforce it, not an instruction to a model. The memory it guards is not yet durable."
+    - "Today the guarantee is about the rule. So what exists, as of October 20, 2026? The phone and web lanes are implemented. The lanes for meetings and other instances are placeholders. The hand-offs, and reaching a person, are not built. Four profiles exist today, and the container class is capped at ten."
+    - "So the ninety is a shape, not a load we have run. A new instance is a profile file, not hand-written code. What it may touch is decided at the moment of the call. So at what point should a machine be unable to go further without a person? This is ninety instances, three humans, from Obsidian Delta."
 ---
 
 Most of what gets said about a company run largely by machines is about how many of them there are. The question that decides whether you could trust one is different: when a call comes in, what is each instance allowed to reach, and when does it spend a person's attention? This piece follows one inbound call through a worked example, a company of ninety instances and three humans, and says plainly which parts of that path exist today. The ninety is an illustration, and we have not run anything near it. What we checked, against the source of the routing layer on 20 October 2026, is the path and the rule.

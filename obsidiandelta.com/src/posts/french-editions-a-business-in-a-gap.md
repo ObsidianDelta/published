@@ -6,6 +6,17 @@ draft: false
 series: opportunities
 part: 3
 series_total: 5
+film:
+  src: /videos/french-editions-a-business-in-a-gap.mp4
+  poster: /videos/french-editions-a-business-in-a-gap-poster.jpg
+  seconds: 151
+  title: "French editions: a business in a gap"
+  alt: "Gold particles draw a gap between an English worksheet and a French school, a map of Canada, rows of desks and a bridge across the gap."
+  words:
+    - "If you sell teaching material in English, there is a French market in Canada that your file cannot reach. And the teachers in it say, in their own surveys, that material is what they are short of. Start with the size of the classrooms. Outside Québec, in 2021 to 2022, about 450 thousand learners were in French immersion. Another 1.3 million were learning Core French, which is French taught as a subject. Then ask what their teachers lack."
+    - "In an Ontario survey of new French teachers, 65 percent named access to suitable teaching resources as their main challenge. In a Canada-wide consultation of immersion professionals, 71 percent named the lack of resources made for immersion. Both date from about 2018, and one covers a single province. They show the need. They do not measure how many editions would sell. A Canadian French edition starts from your editable file, never the PDF you export for sale."
+    - "French usually runs longer than English, so text stops fitting its boxes. A word search built from English words has to be remade. You check the content: the structure, the numbers, the answers. French-speaking teachers who use it check the French. Nothing of yours is used without your consent, and the copyright in the translation is yours. We have built a kit in French from a single conversation, with six interactive 3D scenes."
+    - "It was written in French, not translated. An interactive version of your product, in both languages, is the step after a first edition. So pick the one product teachers already ask you about, and find its editable file. This is French editions, a business in a gap, from Obsidian Delta."
 related:
   - url: https://www.obsidiandelta.com/blog/a-tutoring-practice-with-a-kit-for-every-hard-topic/
     label: "A tutoring practice with a kit for every hard topic"

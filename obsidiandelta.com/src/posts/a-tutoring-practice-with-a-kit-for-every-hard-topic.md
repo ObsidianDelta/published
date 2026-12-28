@@ -6,6 +6,17 @@ draft: false
 series: opportunities
 part: 2
 series_total: 5
+film:
+  src: /videos/a-tutoring-practice-with-a-kit-for-every-hard-topic.mp4
+  poster: /videos/a-tutoring-practice-with-a-kit-for-every-hard-topic-poster.jpg
+  seconds: 141
+  title: "A tutoring practice with a kit for every hard topic"
+  alt: "Particles draw a tutor, a learner and a clock, then an open box marked Kit with a page for each of them and small 3D shapes."
+  words:
+    - "A private tutor sells two things that cannot be made in bulk: the hour, and the relationship that makes the hour work. The preparing around them can be done once. A kit does that work, and the hour goes to the learner. One kit began as an interview with a maths tutor. We asked what learners find hardest. It was turning a sentence into an equation. Learners who can solve the sum freeze when it arrives as words."
+    - "Open the kit and there is a page for the tutor, a page for the learner, and five interactive 3D scenes. Three routes, Quick, Standard or Deep, are chosen before you start. Six slips are named in advance, with what to say for each. And its rule is this: if you are short of time, cut an example, not the pause. Then the same kit is made again for one learner, a fifteen-year-old who loves space. She is made up. The equations and the pause are kept."
+    - "The sentences change. One kit becomes an Edition for each learner. Here is what the evidence says. In one randomized trial of live tutoring, learners whose tutors had a coaching tool were four percentage points more likely to master topics. That tool is not ours. Ours is earlier. No Meta DAX kit has been measured with a tutor yet."
+    - "So start with your three hardest topics to teach. The first kit is the one you dread most. The recipe is free, and you can run it yourself. You read what comes back before a learner sees it. What the kit cannot do is the part you keep. It cannot read a face, or decide to end on something the learner got right. This is a kit for every hard topic, from Obsidian Delta."
 related:
   - url: https://daxfoundation.org/writing/if-you-are-the-tutor-in-the-group/
     label: "If you are the tutor in the group"

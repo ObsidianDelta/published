@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Film from '../../components/Film.astro';
+import FILMS from '../../components/films.js';
 
 // /partners/ -- the Obsidian Delta partner program and a global registration form.
 //
@@ -106,6 +108,9 @@ const TEAM_SIZES = ['Just me','2–5','6–20','21–50','51–200','200+'];
         <p>The first fifty Certified partners do the research with us, and we find out together how far this can go. It&rsquo;s nine hundred and ninety Canadian dollars a year, plus tax, and the first ten also work with Jason directly. You talk before you pay. Or start free. Come and build with us: obsidiandelta.com/partners.</p>
       </details>
     </section>
+
+    <!-- Second film (2026-12-28, Jason's yes to films 1 to 20): Delta Nexus, the builder. -->
+    <Film file="delta-nexus" {...FILMS['delta-nexus']} />
 
     <!-- Tiers -->
     <section class="block" aria-labelledby="tiers-h">

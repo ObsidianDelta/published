@@ -6,6 +6,17 @@ draft: false
 series: opportunities
 part: 5
 series_total: 5
+film:
+  src: /videos/run-an-initiative-on-the-desk.mp4
+  poster: /videos/run-an-initiative-on-the-desk-poster.jpg
+  seconds: 141
+  title: "Run an initiative on the desk"
+  alt: "Gold particles draw a pile of chat bubbles, a desk with trays, a ticket, a ladder of who may see a document and a five-line list."
+  words:
+    - "An initiative runs on requests. A co-op needs a course for its new members. A school has one learner who freezes at fractions. Most small initiatives hold all of that in a group chat and a shared folder, and the requests quietly drown. What they need is a desk: one place where requests come in, work gets done and recorded, and documents stay inside. Obsidian Delta runs its own work on one, and opens it to partners. Follow one request."
+    - "A member says it in their own words, by voice or by text. It lands as a ticket on the initiative’s desk, with everything they said kept. Someone on the team answers it, or hands it to Skippy, which does the building. What comes back is for a person to read before it reaches a learner. The second half of the desk is where things stay. A document starts private to its author. It moves up one rung at a time: to the initiative, to people you name, to the public."
+    - "Every move is made on purpose, and every move is logged. Here is what is built. The desk’s front door is on our site today, and the checks that keep one initiative’s documents from another’s are switched on. Skippy is the one automated responder today. Plugging in your own AI is designed, not built. There is no self-serve sign-up. A partner is added by hand, and so far the desk has carried only our own work."
+    - "So write your initiative in five lines. Who asks. What they ask for. Who does the work. Who checks it. And what must stay inside. This is run an initiative on the desk, from Obsidian Delta."
 related:
   - url: https://www.obsidiandelta.com/blog/the-first-week-on-the-job-from-one-page/
     label: "The first week on the job, from one page"

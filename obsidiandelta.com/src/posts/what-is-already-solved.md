@@ -6,6 +6,17 @@ draft: false
 series: opportunities
 part: 1
 series_total: 5
+film:
+  src: /videos/what-is-already-solved.mp4
+  poster: /videos/what-is-already-solved-poster.jpg
+  seconds: 123
+  title: "What is already solved"
+  alt: "White and gold particles draw a set of shelves filling up with tools, and a person standing on top like a lighthouse."
+  words:
+    - "Every business built on teaching does the same work before it reaches a learner. That work stands between what you know and something people can use. We treat the open Meta DAX tools as an incubator’s floor. The pieces exist, and they are free. The recipe is prompts and skills you run in the AI you already have."
+    - "The factory turns one brief into a tree of courses and lessons. The player runs a package in the browser, or puts it on paper. The scene library brings interactive 3D scenes. The checker looks for faults, so you need not read every line. The publishing system keeps a history anyone can read."
+    - "The library holds what they produced, like a Grade 6 science year from one brief. It holds French fractions in a 3D stadium, and a Jaffna curry in a 3D kitchen. You can copy and change the prompts, even for business, without asking permission. It is still early. The first two runs were automated, and none of it is a pilot with a person."
+    - "What is scarce is the thing you carry: the step in your trade nobody writes down, or the word your community uses for a dish. A business starts there: packages built for you, French editions, or building with us. What do you know that no recipe does? This is what is already solved, from Obsidian Delta."
 related:
   - url: https://daxfoundation.org/writing/fourteen-small-experiments/
     label: "Fourteen small experiments, and why small first"

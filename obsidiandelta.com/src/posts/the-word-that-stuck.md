@@ -4,6 +4,17 @@ description: "Multiculturalism, kept properly: a careful way to preserve a cultu
 date: 2026-11-20
 updated: 2026-12-27
 draft: false
+film:
+  src: /videos/the-word-that-stuck.mp4
+  poster: /videos/the-word-that-stuck-poster.jpg
+  seconds: 130
+  title: "The Word That Stuck"
+  alt: "Coloured particles draw a classroom, hourglasses, an elder with a cane and a long row of people holding hands."
+  words:
+    - "In 1989, a child who came to Canada heard a word in class, and it stuck. The word was multiculturalism: the promise of being fully yourself and fully here. Cultures are being lost faster than they are kept, not through malice, but time. An elder passes, and with them goes a language, a recipe, a song nobody wrote down. We are good at saving photographs and bad at saving the people in them. The usual answers are to let it slip, or collect it under someone else’s name."
+    - "Jason wanted a third way: keep a culture and share it, with the person never losing hold of it. The first piece is Maddie. It holds life-story conversations and does not rush. Your words stay your words. They are kept verbatim, and you decide what is shared. Off the record means off the record, by architecture, not by policy."
+    - "It is a cultural project using technology, with ethical standards as its specification. An 84-year-old man in New Brunswick gave this advice. Always be honest, and the community has to keep helping each other, multicultural, hand in hand. The hardest part is ahead: letting elders speak in their own language. The technology should disappear. The person should remain."
+    - "That word was a promise. This is an attempt to keep it. This is the word that stuck, from Obsidian Delta."
 ---
 
 I arrived in Canada as a child. One of my earliest memories of this country is sitting in a classroom in 1989 and hearing a word I did not yet understand: *multiculturalism*. I did not have the language to explain why it mattered. I only knew that it seemed to describe, in one word, a promise: that you could be fully yourself and fully here at the same time.
