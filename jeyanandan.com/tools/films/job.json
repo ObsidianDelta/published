@@ -1,58 +1,50 @@
 {
- "tag": "jey-films-003",
+ "tag": "jey-films-004",
  "source": "views/jeyanandan/tools/films",
  "machines": 10,
  "slots": 6,
  "chunk": 150,
  "max_minutes": 60,
  "scenes": {
-  "fuckarian.wide": [
+  "thirty-to-one.wide": [
    0,
-   4216
+   3999
   ],
-  "fuckarian.tall": [
+  "thirty-to-one.tall": [
    0,
-   4216
+   3999
   ],
-  "the-constraint.wide": [
+  "post-metadax-two-weeks.wide": [
    0,
-   4027
+   4285
   ],
-  "the-constraint.tall": [
+  "post-metadax-two-weeks.tall": [
    0,
-   4027
+   4285
   ],
-  "meta-dax.wide": [
+  "one-month-on.wide": [
    0,
-   4381
+   4247
   ],
-  "meta-dax.tall": [
+  "one-month-on.tall": [
    0,
-   4381
+   4247
   ],
-  "snowflake-fuckari-in-action.wide": [
+  "how-i-publish.wide": [
    0,
-   4365
+   4310
   ],
-  "snowflake-fuckari-in-action.tall": [
+  "how-i-publish.tall": [
    0,
-   4365
+   4310
   ],
-  "human-delta-value.wide": [
+  "human-delta-value-the-next-iteration.wide": [
    0,
-   4198
+   4285
   ],
-  "human-delta-value.tall": [
+  "human-delta-value-the-next-iteration.tall": [
    0,
-   4198
-  ],
-  "have-fun-saving-the-world.wide": [
-   0,
-   4218
-  ],
-  "have-fun-saving-the-world.tall": [
-   0,
-   4218
+   4285
   ]
  }
 }
