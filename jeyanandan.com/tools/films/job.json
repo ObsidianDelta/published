@@ -1,18 +1,50 @@
 {
- "tag": "jey-films-002",
+ "tag": "jey-films-004",
  "source": "views/jeyanandan/tools/films",
  "machines": 10,
  "slots": 6,
  "chunk": 150,
- "max_minutes": 45,
+ "max_minutes": 60,
  "scenes": {
-  "everybody-texts-but-nobody-reads.wide": [
+  "thirty-to-one.wide": [
    0,
-   4124
+   3999
   ],
-  "everybody-texts-but-nobody-reads.tall": [
+  "thirty-to-one.tall": [
    0,
-   4124
+   3999
+  ],
+  "post-metadax-two-weeks.wide": [
+   0,
+   4285
+  ],
+  "post-metadax-two-weeks.tall": [
+   0,
+   4285
+  ],
+  "one-month-on.wide": [
+   0,
+   4247
+  ],
+  "one-month-on.tall": [
+   0,
+   4247
+  ],
+  "how-i-publish.wide": [
+   0,
+   4310
+  ],
+  "how-i-publish.tall": [
+   0,
+   4310
+  ],
+  "human-delta-value-the-next-iteration.wide": [
+   0,
+   4285
+  ],
+  "human-delta-value-the-next-iteration.tall": [
+   0,
+   4285
   ]
  }
 }

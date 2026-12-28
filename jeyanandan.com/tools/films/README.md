@@ -95,3 +95,11 @@ Colours: rose, maroon, blue, navy, green, army, lilac, purple, bone, gold, hot, 
 5. Look at stills of EVERY beat, wide and tall, and fix what is unreadable, tiny, off-frame or overlapping
    (words over a bright shape are hard to read: move them above or below). Words must stay inside the frame:
    in wide, a z:110 word of 20 letters is about 900 units long.
+
+## From drawing to the site, as it was done on 28 December 2026
+
+1. Push `voice/*.json` (lines to speak), then `listen.txt`: a transcript lands in `heard.json` on `jey-films-voice`. Record a misread line again under its name plus a letter.
+2. `times.py`, `score.py <film>`, `sound.sh <film>`: the finished sound, kept as `s/<film>.m4a` on `jey-films-voice`.
+3. `mkjob.py <tag> <film> ...`, push `job.json`: the farm draws both shapes. Five or six films a run, about 35 minutes, about US$0.55 a film.
+4. Push `finish.json` with that run's id and the films: the finished files land in `f/` on `jey-films-done`.
+5. `look.sh <film>` for stills and loudness, copy to `public/films/`, list the film in `src/data/films.js`, build, `check.mjs`.

@@ -10,11 +10,11 @@ const films = posts
   .map((p) => ({ ...p, film: FILMS[p.slug] }))
   .sort((a, b) => (a.film.order || 99) - (b.film.order || 99));
 ---
-<Base title="Films — Jason Jeyanandan" description="The films of the writing on jeyanandan.com: each piece in about two minutes, drawn by code, with the piece's own sentences spoken and subtitled.">
+<Base title="Films — Jason Jeyanandan" description="The films of the writing on jeyanandan.com: each piece in about two and a half minutes, drawn by code, with the piece's own sentences spoken and subtitled.">
   <section class="hero"><div class="shell">
     <h1>Films</h1>
     <div class="rule"></div>
-    <p class="lede">Each piece of writing here, in about two minutes. The spoken words are sentences from the piece itself, read by Cora, a computer voice, with subtitles. Every picture is drawn by code. Made by I found my second Sasquatch, Delta Studio.</p>
+    <p class="lede">Each piece of writing here, in about two and a half minutes. The spoken words are sentences from the piece itself, read by Cora, a computer voice, with subtitles. Every picture is drawn by code. Made by I found my second Sasquatch, Delta Studio.</p>
   </div></section>
   <section><div class="shell">
     <ul class="films">
