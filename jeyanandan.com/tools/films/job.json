@@ -1,18 +1,58 @@
 {
- "tag": "jey-films-002",
+ "tag": "jey-films-003",
  "source": "views/jeyanandan/tools/films",
  "machines": 10,
  "slots": 6,
  "chunk": 150,
- "max_minutes": 45,
+ "max_minutes": 60,
  "scenes": {
-  "everybody-texts-but-nobody-reads.wide": [
+  "fuckarian.wide": [
    0,
-   4124
+   4216
   ],
-  "everybody-texts-but-nobody-reads.tall": [
+  "fuckarian.tall": [
    0,
-   4124
+   4216
+  ],
+  "the-constraint.wide": [
+   0,
+   4027
+  ],
+  "the-constraint.tall": [
+   0,
+   4027
+  ],
+  "meta-dax.wide": [
+   0,
+   4381
+  ],
+  "meta-dax.tall": [
+   0,
+   4381
+  ],
+  "snowflake-fuckari-in-action.wide": [
+   0,
+   4365
+  ],
+  "snowflake-fuckari-in-action.tall": [
+   0,
+   4365
+  ],
+  "human-delta-value.wide": [
+   0,
+   4198
+  ],
+  "human-delta-value.tall": [
+   0,
+   4198
+  ],
+  "have-fun-saving-the-world.wide": [
+   0,
+   4218
+  ],
+  "have-fun-saving-the-world.tall": [
+   0,
+   4218
   ]
  }
 }
