@@ -297,6 +297,317 @@ export const films = [
       "It’s early, and it’s plain on purpose.",
       "If people learn where you are, come and do this research with us."
     ]
+  },
+  {
+    "slug": "what-would-you-play",
+    "title": "What would you play?",
+    "length": "1:39",
+    "blurb": "The Sound Lab: what does love sound like, from one language to the next?",
+    "alt": "Strands of light woven into one wave, with bright points along it.",
+    "next": [
+      "/gift/#app",
+      "Make your own sound of love"
+    ],
+    "pages": [
+      "/writing/the-sound-lab/"
+    ],
+    "words": [
+      "If you had to play somebody the sound of love,",
+      "with no words, what would you play?",
+      "We built a small studio, so you can try.",
+      "It’s free, and it runs in your browser.",
+      "You see a heart, beating.",
+      "You tap the word for love, in your language.",
+      "There are seventeen to pick from.",
+      "You start with a piece of music.",
+      "The studio guesses what feelings are in it, and you decide if it’s right.",
+      "Those feelings become notes.",
+      "And the notes become your sound.",
+      "You can send it to somebody.",
+      "They can change it, and send it back.",
+      "Here’s why we’re asking.",
+      "Words for love are different in every language.",
+      "We’d like to know if the sound is.",
+      "Do people in different places hear the same feeling, in the same notes?",
+      "Nobody has to guess.",
+      "You can ask people, carefully, and write down what they say.",
+      "What you make stays in your browser.",
+      "One button erases everything.",
+      "So make your sound of love.",
+      "Then send it to the person you thought of."
+    ]
+  },
+  {
+    "slug": "the-record-that-stays-yours",
+    "title": "The record that stays yours",
+    "length": "1:25",
+    "blurb": "Nova DAX: a record of what you learned, for your whole life.",
+    "alt": "A tree made of points of light, with a person standing beside it.",
+    "next": [
+      "/explain/nova-dax/",
+      "Read about Nova DAX"
+    ],
+    "pages": [
+      "/explain/nova-dax/"
+    ],
+    "words": [
+      "Most learning disappears.",
+      "You finish a course, and the record of it vanishes.",
+      "The next place starts you from scratch.",
+      "Nova DAX is the design for a record that doesn’t disappear.",
+      "What you learned.",
+      "What you tried.",
+      "Who guided you.",
+      "And your memories.",
+      "From the time you can first communicate, to the end of your life.",
+      "And it’s yours.",
+      "Not the school’s.",
+      "Not the employer’s.",
+      "Not the platform’s.",
+      "You hold the key.",
+      "It stays private, unless you choose to share part of it.",
+      "And you can take that back.",
+      "Every entry is signed, so nobody can quietly change it.",
+      "It starts small.",
+      "The learning record in Meta DAX is the seed.",
+      "Nova DAX is the whole plant.",
+      "It isn’t built yet.",
+      "Meta DAX is the one we’re building now.",
+      "But nothing you reach there is wasted.",
+      "It becomes the beginning of your record."
+    ]
+  },
+  {
+    "slug": "a-companion-of-your-own",
+    "title": "A companion of your own",
+    "length": "1:34",
+    "blurb": "Skippy DAX: a companion that answers to one person. You.",
+    "alt": "A person made of light, joined by lines to a small ringed light and a globe of points.",
+    "next": [
+      "/explain/skippy-dax/",
+      "Read about Skippy DAX"
+    ],
+    "pages": [
+      "/explain/skippy-dax/"
+    ],
+    "words": [
+      "A chatbot forgets you when the chat ends.",
+      "A cognitive companion is different.",
+      "It keeps a record, and it answers to one person.",
+      "You.",
+      "It isn’t a service you use.",
+      "It’s an extension of you.",
+      "You set what it may do.",
+      "Nothing moves without your say.",
+      "And what it does is on you.",
+      "The companion doesn’t take over your thinking.",
+      "It extends it.",
+      "You and your companion are a team.",
+      "And the team is only as strong as the person in it.",
+      "The plan is for the Foundation to give one to every citizen,",
+      "so that nobody is left without one.",
+      "A companion of your own doesn’t exist yet.",
+      "The one that helped build this website is real, and in use.",
+      "Your record comes first.",
+      "That’s Nova DAX.",
+      "Once that’s worked out, the companion follows,",
+      "in the open, one step at a time.",
+      "We call it Skippy DAX.",
+      "It’s where this is headed."
+    ]
+  },
+  {
+    "slug": "three-things-and-one-rule",
+    "title": "Three things and one rule",
+    "length": "1:41",
+    "blurb": "What we’re working on, and how it fits together.",
+    "alt": "A page of light inside a ring, joined by a line to a person’s heart.",
+    "next": [
+      "/explain/",
+      "See how it fits together"
+    ],
+    "pages": [
+      "/explain/",
+      "/what-this-is/"
+    ],
+    "words": [
+      "The DAX Foundation is here for one big reason.",
+      "To protect life, people and minds, and to help them grow.",
+      "We’re working on three things, and one rule.",
+      "Meta DAX helps you learn.",
+      "It’s the one we’re building right now.",
+      "Nova DAX is your own record of what you’ve learned.",
+      "It’s still to come.",
+      "Skippy DAX is a companion of your own, that works for you.",
+      "That’s still to come, too.",
+      "And one simple rule sits under all of it.",
+      "Whatever happens gets written down.",
+      "Someone owns it.",
+      "And it’s signed.",
+      "That rule is called the Constraint Protocol.",
+      "Picture every person, every record and every companion as a circle.",
+      "The rule is what the lines between them are made of.",
+      "They build on each other.",
+      "Everyone who comes in,",
+      "starts a little further ahead than the person before.",
+      "One of them is running today, as an experiment.",
+      "We’re open about what’s built, and what isn’t."
+    ]
+  },
+  {
+    "slug": "if-people-learn-where-you-are",
+    "title": "If people learn where you are",
+    "length": "1:42",
+    "blurb": "An open call to every place of learning.",
+    "alt": "An open door made of light, with people standing in it.",
+    "next": [
+      "/partners/",
+      "Register for the research"
+    ],
+    "pages": [
+      "/partners/"
+    ],
+    "words": [
+      "This is an open call, to every place of learning.",
+      "Universities.",
+      "Colleges.",
+      "High schools.",
+      "Trade schools.",
+      "Libraries.",
+      "Community programs.",
+      "Workplaces that train people.",
+      "If people learn where you are, this is for you.",
+      "Whatever the sign on the door says.",
+      "We’re looking for partners, to do research with.",
+      "The Gesture Lab asks what passes between people, without words.",
+      "Meta DAX asks, does a lesson built for one person work with real people?",
+      "So far, only computers have played the people.",
+      "And the Sound Lab asks, what does love sound like,",
+      "from one language to the next?",
+      "You bring a question, a room, or people who know how learning happens.",
+      "We bring the tools, and the experiments so far.",
+      "What we learn is published in the open, with your name on your part of it.",
+      "We’re early.",
+      "For now, everyone who takes part is eighteen or older.",
+      "Registration is open, and a person reads every one."
+    ]
+  },
+  {
+    "slug": "pick-your-chair",
+    "title": "Pick your chair",
+    "length": "1:40",
+    "blurb": "Meta DAX: five ways in, for the person who’s one step ahead.",
+    "alt": "Five chairs made of points of light.",
+    "next": [
+      "/metadax/",
+      "Pick your chair and start"
+    ],
+    "pages": [
+      "/metadax/",
+      "/writing/meta-dax-straight/"
+    ],
+    "words": [
+      "Somebody you know is stuck on something.",
+      "You don’t have to be a teacher.",
+      "You only have to be one step ahead.",
+      "So pick your chair.",
+      "You homeschool.",
+      "You know your child.",
+      "You get the next session, built through what they love.",
+      "You tutor.",
+      "One learner, one stuck spot, one evening.",
+      "Rough notes go in, and a plan for next time comes out.",
+      "You teach a class.",
+      "The class nods, and then fails the task.",
+      "You get one good question, with every wrong answer planned for.",
+      "You train people at work.",
+      "A new hire, a first week, a process only you hold.",
+      "So the next hire starts a step ahead.",
+      "Or you want the evidence.",
+      "The experiments are published, with their results, failures included.",
+      "Five chairs, and one recipe.",
+      "A page for you, and a page for them.",
+      "Then you sit down, and do it together.",
+      "It’s free.",
+      "It’s early, and it hasn’t been tested with real learners yet.",
+      "So pull up a chair."
+    ]
+  },
+  {
+    "slug": "part-of-you",
+    "title": "Part of you",
+    "length": "1:33",
+    "blurb": "What we mean by a cognitive companion.",
+    "alt": "A person outlined in light, sending lines out to many small lights.",
+    "next": [
+      "/definitions/",
+      "Read the definition"
+    ],
+    "pages": [
+      "/definitions/"
+    ],
+    "words": [
+      "Here is a new word for a new thing.",
+      "A cognitive companion.",
+      "It’s a cognitive extension of a person.",
+      "It’s part of them.",
+      "It isn’t an assistant.",
+      "An assistant is somebody else, that you hand tasks to.",
+      "It isn’t an agent.",
+      "Agents do the work.",
+      "The companion is how a person directs them.",
+      "And it isn’t a friend.",
+      "It isn’t built to stand in for a relationship.",
+      "It gives its person reach.",
+      "Hands, eyes and ears, across the systems they work with.",
+      "A person and their companion are one unit.",
+      "And responsibility follows direction.",
+      "Everything it does, it does under its person’s direction.",
+      "And its person answers for it.",
+      "It has no interests of its own.",
+      "It answers to its person, and to no one else.",
+      "That’s the definition.",
+      "It’s published, so that nobody has to guess what we mean."
+    ]
+  },
+  {
+    "slug": "version-0-0-0-1",
+    "title": "Version 0.0.0.1",
+    "length": "1:35",
+    "blurb": "Where Meta DAX is today, and where it’s going.",
+    "alt": "One bright dot at the start of a very long line of light.",
+    "next": [
+      "/metadax/epic/",
+      "Walk down the line"
+    ],
+    "pages": [
+      "/metadax/epic/"
+    ],
+    "words": [
+      "Universal learning is an aspiration.",
+      "If this were version one point zero, today is version zero,",
+      "point zero, point zero, point one.",
+      "See that dot?",
+      "That dot is everything that exists today.",
+      "Open recipes for building a course.",
+      "A few dozen small tests.",
+      "Many of them simulated.",
+      "Some of them failed.",
+      "Every failure published.",
+      "The rest of the line is the work.",
+      "Here is where it’s going.",
+      "Every question becomes a point of light.",
+      "And every point gives the next learner a head start.",
+      "Today, thirty learners share one teacher’s attention.",
+      "Turn that around.",
+      "Thirty attentions, on one learner.",
+      "And the guide stays beside her, and decides what she needs.",
+      "Whoever is a step ahead is the guide.",
+      "Tomorrow, on something else, the two trade places.",
+      "It’s a long line.",
+      "We’re at the dot.",
+      "And we’re building in the open."
+    ]
   }
 ];
 export const film = (slug) => films.find((f) => f.slug === slug);
