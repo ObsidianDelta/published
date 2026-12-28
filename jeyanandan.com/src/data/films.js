@@ -7,7 +7,7 @@
 // too, for a phone held upright. Cloudflare Pages takes no file over 25 MiB, so each is kept under that.
 // `seconds` is the running time; `order` is the order on /films/.
 export const FILMS = {
-  'everybody-texts-but-nobody-reads': { seconds: 148, order: 1 },
+  'everybody-texts-but-nobody-reads': { seconds: 148, order: 1, tall: true },
 };
 
 export const filmFor = (slug) => (FILMS[slug] ? { slug, ...FILMS[slug] } : null);

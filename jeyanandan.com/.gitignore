@@ -1,5 +1,3 @@
 node_modules/
 dist/
 .astro/
-# The films are kept in a release, not in git; tools/films/fetch.mjs brings them in before a build.
-public/films/
