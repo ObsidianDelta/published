@@ -1076,7 +1076,7 @@
 <text x="3632.5" y="878" font-size="13" font-weight="700" fill="#E8E4DA">Agency economy</text>
 <text x="3632.5" y="900" font-size="9" fill="#6F6B62" letter-spacing="0.5" font-weight="500">AGENT ERA</text>
 <line x1="3632.5" y1="910" x2="3742.5" y2="910" stroke="#3A3A38" stroke-width="0.5" stroke-dasharray="2 2"/>
-<text x="3632.5" y="924" font-size="10" fill="#E8E4DA">AI agents act on your</text>
+<text x="3632.5" y="924" font-size="10" fill="#E8E4DA">“AI” agents act on your</text>
 <text x="3632.5" y="937" font-size="10" fill="#E8E4DA">behalf. Volition</text>
 <text x="3632.5" y="950" font-size="10" fill="#E8E4DA">outsourced. *</text>
 <text x="3632.5" y="963" font-size="10" fill="#E8E4DA">Existential ONLY if</text>
