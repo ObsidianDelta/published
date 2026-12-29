@@ -10,6 +10,7 @@ const dir = DIRS[lang] || 'ltr';
 const home = '/partners/gesture-library/';
 const href = (c: string) => (c === 'en' ? home : `${home}${c}/`);
 const parts = (s: string) => s.match(/^([\s\S]*?)\[([^\]]+)\]([\s\S]*)$/)!.slice(1);
+const [now0, nowLink, now1] = parts(t.now1);
 const [try0, tryLink, try1] = parts(t.try2);
 const [keep0, keepLink, keep1] = parts(t.keep);
 const MAIL = 'dax@daxfoundation.org';
@@ -43,7 +44,7 @@ const says = JSON.stringify({ sending: t.sending, ok: t.ok, many: t.many, bad: t
 
     <section>
       <h2>{t.nowH}</h2>
-      <p class="body">{t.now1}</p>
+      <p class="body">{now0}<a href="https://github.com/daxfoundation/open-gesture">{nowLink}</a>{now1}</p>
       <p class="body">{try0}<a href="https://re.ui.research.daxfoundation.org/reui-start">{tryLink}</a>{try1}</p>
     </section>
 
