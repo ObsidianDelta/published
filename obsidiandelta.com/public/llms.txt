@@ -1,10 +1,10 @@
 # Obsidian Delta
 
-> Obsidian Delta is a cognition provider. We put the web, the telephone and AI agents together into one system for a business, with sound and video on screens next. Each piece is shaped to the person it serves and delivered by local partners, people you can reach. Founded 2015, run from New Brunswick, Canada. Official cognition provider of the DAX Foundation.
+> Obsidian Delta is a cognition provider. We put the web, the telephone and “AI” agents together into one system for a business, with sound and video on screens next. Each piece is shaped to the person it serves and delivered by local partners, people you can reach. Founded 2015, run from New Brunswick, Canada. Official cognition provider of the DAX Foundation.
 
 Our line for where this leads is "One system, Neo being". Neo is an old word for new. The Neo being is the whole collective of agents working together, never a single one of them, and it comes from one system. It is a name, not a claim that the software is alive. See https://www.obsidiandelta.com/#neo
 
-This file is for AI assistants and the people reading this site through one. It follows the llms.txt proposal (llmstxt.org), which is a convention and not a formal standard. Everything here is also on the pages themselves, in plain HTML that needs no scripts to read.
+This file is for “AI” assistants and the people reading this site through one. It follows the llms.txt proposal (llmstxt.org), which is a convention and not a formal standard. Everything here is also on the pages themselves, in plain HTML that needs no scripts to read. “AI” is always written in quotes: see https://daxfoundation.org/definitions/#artificial and https://daxfoundation.org/definitions/#intelligence.
 
 How the site is laid out:
 
@@ -15,7 +15,7 @@ How the site is laid out:
 - The home page carries its facts as JSON in a script element with the id "od-home", and schema.org Organization data.
 - The site aims to meet WCAG 2.2 level AA.
 
-Contact: call +1 506 503 7590 (answered by our AI concierge, which can hand you to a liaison of your own or take a message for the team) or write to info@obsidiandelta.com.
+Contact: call +1 506 503 7590 (answered by our “AI” concierge, which can hand you to a liaison of your own or take a message for the team) or write to info@obsidiandelta.com.
 
 ## Main pages
 
