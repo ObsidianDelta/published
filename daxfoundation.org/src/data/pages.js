@@ -12,6 +12,7 @@ export const groups = [
       ['/definitions/', 'Definitions', 'What we mean by each word, with every change dated'],
       ['/definitions/#cognitive-companion', 'The cognitive companion', 'Its place on the definitions page'],
       ['/partners/', 'Research with us', 'An open call to every place of learning, and Gesture Lab registration'],
+      ['/partners/gesture-library/', 'The gesture library', 'Places of learning anywhere can sign up, in 17 languages'],
       ['/about/', 'About the Foundation', 'Who we are, and how this is built and paid for'],
       ['/what-this-is/', 'What this is', 'A short statement from the founder, in English and French'],
     ],

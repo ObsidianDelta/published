@@ -19,7 +19,15 @@ export const CONSENT_VERSION = 'preview-v1';
 // 2026-12-27: /partners/ registers places of learning for the Gesture Lab in the same table.
 // The place and its kind go in front of the message; the consent version says which list.
 export const GESTURE_CONSENT_VERSION = 'gesture-lab-v1';
-export const LIMITS = { name: 100, email: 254, country: 60, message: 1000, institution: 200, body: 8192 };
+// The two lists for places of learning: the Gesture Lab (/partners/) and, 2026-12-29, the
+// gesture library (/partners/gesture-library/, 17 languages).
+export const PLACE_LISTS = {
+  'gesture-lab': { label: 'Gesture Lab', consent: GESTURE_CONSENT_VERSION, back: '/partners/' },
+  'gesture-library': { label: 'Gesture library', consent: 'gesture-library-v1', back: '/partners/gesture-library/' },
+};
+export const placeList = (name) => (Object.prototype.hasOwnProperty.call(PLACE_LISTS, name) ? PLACE_LISTS[name] : null);
+export const LANG_CODES = ['en', 'fr', 'es', 'pt', 'ar', 'hi', 'bn', 'zh', 'ja', 'ko', 'sw', 'yo', 'ta', 'ru', 'de', 'id', 'tr'];
+export const LIMITS = { name: 100, email: 254, country: 60, message: 1000, institution: 200, body: 16384 };
 export const RATE_PER_HOUR = 5;
 export const MIN_FILL_MS = 2500;
 
@@ -57,7 +65,7 @@ export function validate(body, now = Date.now()) {
     role: clean(b.role, 20).toLowerCase(),
     country: clean(b.country, LIMITS.country),
     message: cleanMessage(b.message, LIMITS.message),
-    lang: clean(b.lang, 5).toLowerCase() === 'fr' ? 'fr' : 'en',
+    lang: LANG_CODES.includes(clean(b.lang, 5).toLowerCase()) ? clean(b.lang, 5).toLowerCase() : 'en',
   };
   const consent = ['yes', 'on', 'true', '1'].includes(String(b.consent || '').toLowerCase());
   const errors = [];
@@ -66,13 +74,14 @@ export function validate(body, now = Date.now()) {
   if (!ROLES.includes(entry.role)) errors.push('role');
   if (entry.country.length < 2) errors.push('country');
   if (!consent) errors.push('consent');
-  if (b.list === 'gesture-lab') {
+  const list = placeList(b.list);
+  if (list) {
     const institution = clean(b.institution, LIMITS.institution);
     const kind = clean(b.kind, 40);
     if (!institution) errors.push('institution');
     if (!kind) errors.push('kind');
-    entry.message = [`Gesture Lab: ${institution} (${kind})`, entry.message].filter(Boolean).join('\n');
-    entry.consentVersion = GESTURE_CONSENT_VERSION;
+    entry.message = [`${list.label}: ${institution} (${kind})`, entry.message].filter(Boolean).join('\n');
+    entry.consentVersion = list.consent;
   }
   if (errors.length) return { ok: false, errors };
   return { ok: true, entry };
@@ -129,7 +138,10 @@ export async function underRateLimit(db, ip, env = {}, now = new Date()) {
   return !row || row.n <= RATE_PER_HOUR;
 }
 
-/** Insert, or refresh the entry for an email already on the list (never says which). */
+/**
+ * Insert, or refresh the entry for an email already on the list (never says which).
+ * Signing the same list again replaces the message; signing a second list keeps both.
+ */
 export async function store(db, entry, now = new Date()) {
   const ts = now.toISOString();
   const id = crypto.randomUUID();
@@ -137,7 +149,11 @@ export async function store(db, entry, now = new Date()) {
     .prepare(`INSERT INTO preview_signups (id, created_at, updated_at, name, email, role, country, message, lang, consent_version)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(email) DO UPDATE SET updated_at = excluded.updated_at, name = excluded.name, role = excluded.role,
-        country = excluded.country, message = CASE WHEN excluded.message <> '' THEN excluded.message ELSE preview_signups.message END,
+        country = excluded.country, message = CASE
+          WHEN excluded.message = '' THEN preview_signups.message
+          WHEN preview_signups.message = '' OR preview_signups.consent_version = excluded.consent_version THEN excluded.message
+          WHEN instr(preview_signups.message, excluded.message) > 0 THEN preview_signups.message
+          ELSE substr(excluded.message || char(10, 10) || preview_signups.message, 1, 4000) END,
         lang = excluded.lang, consent_version = CASE WHEN instr(preview_signups.consent_version, excluded.consent_version) > 0
           THEN preview_signups.consent_version ELSE preview_signups.consent_version || '+' || excluded.consent_version END`)
     .bind(id, ts, ts, entry.name, entry.email, entry.role, entry.country, entry.message, entry.lang, entry.consentVersion || CONSENT_VERSION)

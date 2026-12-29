@@ -12,7 +12,7 @@ const visit = (path) => onRequest({
 
 test('released pages and the files they load are served, still noindex', async () => {
   for (const p of ['/', '/?v=1', '/gift/', '/figures/front/card.jpg', '/metadax', '/metadax/', '/metadax/guide/', '/metadax/play/', '/privacy/', '/security/', '/_astro/a.css', '/robots.txt', '/version.json', '/assistant.js', '/assistant.json', '/.well-known/security.txt',
-    '/definitions', '/definitions/', '/constraint-protocol/', '/explain/', '/explain/skippy-dax/01-what/', '/writing/', '/writing/run-it-with-us/', '/writing/feed.xml', '/metadax/epic/', '/about/', '/contact/', '/partners/', '/api/preview-signup', '/admin/preview/', '/admin/preview/export.csv', '/writing/a-gift-and-an-open-call/', '/press/', '/site-index/', '/what-this-is/', '/films/', '/films/before-words.mp4', '/films/before-words-tall.mp4']) {
+    '/definitions', '/definitions/', '/constraint-protocol/', '/explain/', '/explain/skippy-dax/01-what/', '/writing/', '/writing/run-it-with-us/', '/writing/feed.xml', '/metadax/epic/', '/about/', '/contact/', '/partners/', '/partners/gesture-library/', '/partners/gesture-library/ar/', '/api/preview-signup', '/admin/preview/', '/admin/preview/export.csv', '/writing/a-gift-and-an-open-call/', '/press/', '/site-index/', '/what-this-is/', '/films/', '/films/before-words.mp4', '/films/before-words-tall.mp4']) {
     const res = await visit(p);
     assert.equal(res.status, 200, p);
     assert.match(res.headers.get('X-Robots-Tag'), /noindex/);

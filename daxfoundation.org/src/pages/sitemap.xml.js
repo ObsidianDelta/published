@@ -28,7 +28,7 @@ const SITE = 'https://daxfoundation.org';
 // is findable by link, not promoted in search. Each of those pages carries a
 // `noindex, follow` robots meta, and they are kept out of this sitemap so they
 // are never submitted to search engines. Keep this set in step with those pages.
-const NOINDEX = new Set(['/contact/', '/what-this-is/', '/press/', '/partners/']);
+const NOINDEX = new Set(['/contact/', '/what-this-is/', '/press/', '/partners/', '/partners/gesture-library/']);
 
 const day = (value) => {
   if (!value) return null;

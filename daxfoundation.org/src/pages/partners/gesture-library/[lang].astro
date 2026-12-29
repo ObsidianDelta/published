@@ -1,0 +1,8 @@
+---
+// The same page in the other languages: /partners/gesture-library/fr/ and so on.
+import GestureLibrary from '../../../components/GestureLibrary.astro';
+import { LANGS } from '../../../data/gesture-library.mjs';
+export const getStaticPaths = () => LANGS.filter(([c]) => c !== 'en').map(([lang]) => ({ params: { lang } }));
+const { lang } = Astro.params;
+---
+<GestureLibrary lang={lang} />
