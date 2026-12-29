@@ -2,6 +2,7 @@
 title: "French editions: a business in a gap"
 description: "The shortage of French-language teaching material in Canada, and a way to meet it one product at a time."
 date: 2026-10-18
+updated: 2026-12-27
 draft: false
 series: opportunities
 part: 3
@@ -54,7 +55,7 @@ Read these for what they are. The two teacher surveys date from about 2018, and 
 
 ## What it means for you
 
-The move this week: pick the one product teachers already ask you about, and find its editable file. Then send it. The first French edition is free. You send the file only if you want to, and nothing of yours is used without your consent. What comes back is Canadian French, with the typography and the grade and curriculum labels a French-speaking teacher expects, and the translation's copyright is yours. You check the content: the structure, the numbers, the answers. French-speaking teachers who use it check the French. If you sell through a marketplace, read its rules on machine-assisted work before you list the edition. They differ, the decision to list is yours, and we will tell you exactly how an edition was made. [Send one product at the French editions door](https://www.obsidiandelta.com/opportunities/#french-editions).
+The move this week: pick the one product teachers already ask you about, and find its editable file. Then send it. The first French edition is free. You send the file only if you want to, and nothing of yours is used without your consent. What comes back is Canadian French, with the typography and the grade and curriculum labels a French-speaking teacher expects, and the translation's copyright is yours. You check the content: the structure, the numbers, the answers. French-speaking teachers who use it check the French. If you sell through a marketplace, read its rules on machine-assisted work before you list the edition. They differ, the decision to list is yours, and we will tell you exactly how an edition was made. [Send one product at the French editions door](https://www.obsidiandelta.com/opportunities/#french-editions). *(Updated 27 December 2026: the core team is at capacity and isn't taking new French editions right now, the free first one included, so new work goes to [our partner network](/partners/).)*
 
 This is the third of five articles on what can be built on open infrastructure. The [previous one](https://www.obsidiandelta.com/blog/a-tutoring-practice-with-a-kit-for-every-hard-topic/) is about a tutor who sells the hour and the relationship once the preparing is already done; the [next](https://www.obsidiandelta.com/blog/the-first-week-on-the-job-from-one-page/) builds a new hire's first week from a single page. How a showcase such as Systèmes de fichiers imbriqués is put together, from the interview to the checker, is in [how a showcase is made](https://daxfoundation.org/writing/how-a-showcase-is-made/). The [Editions section of Words into Algebra](https://daxfoundation.org/metadax/showcases/words-into-algebra/#editions) shows the same kit re-made for one learner, which is the shape of the interactive step.
 
