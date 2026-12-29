@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node ../../scripts/publish/ai-quotes.mjs dist --skip=mp",
     "preview": "astro preview"
   },
   "dependencies": {
