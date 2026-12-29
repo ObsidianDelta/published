@@ -49,14 +49,15 @@ export default {
     ],
     "path": "/partners/"
   },
-  "being-neo": {
-    "title": "Being Neo",
-    "seconds": 81,
-    "alt": "Large gold letters on black glass: the O of ONE moves to the end and makes NEO, then the letters circle and close into the Obsidian Delta ring.",
+  "delta-neo": {
+    "title": "Delta Neo",
+    "seconds": 151,
+    "alt": "Rings of light carry one caller’s idea through a liaison, departments and people; hundreds of conversations join into one glowing shape, and the letters DELTA NEO light up.",
     "words": [
-      "It starts with one. Now take the first letter, and carry it to the end. Neo. It’s a very old word, and it means new. A Neo being. A being that’s new.",
-      "It listens. It answers. And it’s there. Now, turn the words around. Being Neo. Being Neo is being new.",
-      "Say it in a circle. Neo being. Being Neo. It always comes back around. And it all began with one. This is Obsidian Delta."
+      "It starts with one. One system. And then, you say hello. A concierge answers. A new one, every time. It brings you to someone who’s yours alone. Your liaison. And your liaison remembers you.",
+      "Now you ask for something big. And your liaison doesn’t do it alone. It goes to the head of websites, the head of phones, the head of partners. And each one remembers what it’s told. It talks to other liaisons, too. And every one of those belongs to a person, inside the company. So your idea travels. From you, to your liaison, to theirs, to them. And all the way back to you.",
+      "Now step back, and look at the whole picture. Every conversation is one to one. But there are hundreds of them. And they all talk to each other. Introducing Delta Neo. You reach it through Delta Nexus. And all you have to say is one word. Abracadabra. You say what you see in your head. And it starts to take shape, right in front of you.",
+      "Obsidian Delta could never do this alone. There was always one piece missing. It was you. You, and Delta Neo, together. And what emerges is magnificent! Something neither one could ever have made alone. Delta Neo, from Obsidian Delta. Go on. Say the word."
     ],
     "path": "/"
   }
