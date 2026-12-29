@@ -2,6 +2,7 @@
 title: "The first week on the job, from one page"
 description: "A new hire's first week built from a one-page brief, for a bakery, a cab company, or a clinic."
 date: 2026-10-18
+updated: 2026-12-27
 draft: false
 series: opportunities
 part: 4
@@ -54,7 +55,7 @@ What a first week should do is better evidenced. A [meta-analysis of 70 unique s
 
 Write the five days as five lines. One line a day, in your words: what a new hire must be able to do by the end of that day, and the one thing every new hire gets wrong on it. Add the rest only if you have time: your hours, who to tell, the rules you will not bend, your real opening and closing steps. That is the brief. The module comes back from it.
 
-There are two ways to get it built. The recipe is free: on the [trainer door](https://daxfoundation.org/metadax/trainer/), the plain prompts MP-11 and MP-12 turn a one-page brief into a module in the AI chat subscription you already have, and you read it before a new hire does. Or Obsidian Delta does it for you, from the same page: that is the [packages door](https://www.obsidiandelta.com/opportunities/#packages). The generic version is published free, so the next owner in your trade starts a step ahead too. The version with your hours, rules and names stays yours.
+There are two ways to get it built. The recipe is free: on the [trainer door](https://daxfoundation.org/metadax/trainer/), the plain prompts MP-11 and MP-12 turn a one-page brief into a module in the AI chat subscription you already have, and you read it before a new hire does. Or Obsidian Delta does it for you, from the same page: that is the [packages door](https://www.obsidiandelta.com/opportunities/#packages). The generic version is published free, so the next owner in your trade starts a step ahead too. The version with your hours, rules and names stays yours. *(Updated 27 December 2026: the core team is at capacity and isn't taking new packages right now, so new work goes to [our partner network](/partners/). The free recipe still works.)*
 
 Part 3, [French editions, a business in a gap](https://www.obsidiandelta.com/blog/french-editions-a-business-in-a-gap/), looks at a gap in French-language teaching resources; part 5, [run an initiative on the desk](https://www.obsidiandelta.com/blog/run-an-initiative-on-the-desk/), moves from one hire to a whole team and its documents in one place. How a module like this is made, from the brief to the person who reads it before it goes out, is set out in [how a showcase is made](https://daxfoundation.org/writing/how-a-showcase-is-made/).
 

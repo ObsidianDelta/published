@@ -2,6 +2,7 @@
 title: A tutoring practice with a kit for every hard topic
 description: What a tutor sells when the preparing is already done, and how one kit becomes many Editions.
 date: 2026-10-18
+updated: 2026-12-27
 draft: false
 series: opportunities
 part: 2
@@ -56,7 +57,7 @@ Ours is earlier. No Meta DAX kit has been measured with a tutor. The Foundation'
 
 List your three hardest topics to teach: the ones where you re-explain the same step every time, or dread the session. The first kit is the one you dread most.
 
-Then pick a route; either is a way in. The free one: the [tutor door](https://daxfoundation.org/metadax/tutor/) sets out the tutor skill and the plain prompts, and the Words into Algebra page carries a short prompt that re-makes the kit around your own learner. It runs on the AI subscription you already have, and you read what comes back before a learner sees it. The done-for-you one: you bring the topic and the way you teach it, we build the kit and the Editions, and you read them before they go to a learner. That is [the packages door on our opportunities page](https://www.obsidiandelta.com/opportunities/#packages).
+Then pick a route; either is a way in. The free one: the [tutor door](https://daxfoundation.org/metadax/tutor/) sets out the tutor skill and the plain prompts, and the Words into Algebra page carries a short prompt that re-makes the kit around your own learner. It runs on the AI subscription you already have, and you read what comes back before a learner sees it. The done-for-you one: you bring the topic and the way you teach it, we build the kit and the Editions, and you read them before they go to a learner. That is [the packages door on our opportunities page](https://www.obsidiandelta.com/opportunities/#packages). *(Updated 27 December 2026: the core team is at capacity and isn't taking new packages right now, so new work goes to [our partner network](/partners/). The free route still works.)*
 
 What the kit cannot do is the part you keep. Its tutor's page says it cannot read a face or decide that today should end on something the learner got right, and it gives that work a card called "What only you can do." The preparing it takes off you is what we call reclaimed cognition; [human delta value](https://daxfoundation.org/definitions/#human-delta-value) is what you then bring that the kit could not.
 
