@@ -2,7 +2,9 @@
 
 > Obsidian Delta is a cognition provider. We put the web, the telephone and “AI” agents together into one system for a business, with sound and video on screens next. Each piece is shaped to the person it serves and delivered by local partners, people you can reach. Founded 2015, run from New Brunswick, Canada. Official cognition provider of the DAX Foundation.
 
-One system becomes Delta Neo. Delta Neo is the name for the whole: the web, the telephone and the agents working as one with the people they talk to. It is software that people answer for. Callers reach it by phone, and partners reach it through Delta Nexus, our builder. See https://www.obsidiandelta.com/#neo
+One system becomes Delta Neo. Delta Neo is the name for the whole: the web, the telephone and the agents working as one with the people they talk to. It is software that people answer for. Callers reach it by phone, and partners reach it through Delta Nexus. See https://www.obsidiandelta.com/#neo
+
+Delta Nexus is all Obsidian Delta services rolled into one, and the name of the connector people add to Claude. It is woken with the word "abracadabra" and then says what the person can do: Delta Neo makes a website, with the telephone and the agents that belong to it; Delta Studio, courtesy of I Found My Second Sasquatch Studios, makes a video. It is open to partners we invite. Websites and videos work now, the agents are being tested, and phone numbers for partners' websites come later. See https://www.obsidiandelta.com/#nexus
 
 This file is for “AI” assistants and the people reading this site through one. It follows the llms.txt proposal (llmstxt.org), which is a convention and not a formal standard. Everything here is also on the pages themselves, in plain HTML that needs no scripts to read. “AI” is always written in quotes: see https://daxfoundation.org/definitions/#artificial and https://daxfoundation.org/definitions/#intelligence.
 

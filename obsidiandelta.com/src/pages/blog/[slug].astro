@@ -207,7 +207,7 @@ const jsonLdStr = JSON.stringify(jsonLd);
         <source src={film.src} type="video/mp4" />
         <a href={film.src}>Download the film</a>
       </video>
-      <figcaption><strong>{film.title}</strong> · {filmLength} · Delta Studio, a division of Obsidian Delta.{film.note && ` ${film.note}`}</figcaption>
+      <figcaption><strong>{film.title}</strong> · {filmLength} · Delta Studio, courtesy of I Found My Second Sasquatch Studios.{film.note && ` ${film.note}`}</figcaption>
       {film.words?.length > 0 && (
         <details class="film__words" id="film-words">
           <summary>What the film says</summary>
