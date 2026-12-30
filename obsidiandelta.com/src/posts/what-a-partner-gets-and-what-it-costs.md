@@ -78,6 +78,8 @@ Pick the level you want on the form. Before you pay anything, we'll talk, and I'
 
 Then you make a website for somebody you know, and see whether you like it. I walked this road myself on 26 December, as a stranger with a new email address, and came out the other end with a live website.
 
+*Added 30 December 2026: Delta Nexus is now the name for everything we make, behind one door. Websites, and the phone and agents that go with them, are Delta Neo. It makes videos too, in Delta Studio, courtesy of I Found My Second Sasquatch Studios.*
+
 **JR**
 
 *△→*

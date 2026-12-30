@@ -22,7 +22,7 @@ const id = `film-${file}`;
     <source src={`/videos/${file}.mp4`} type="video/mp4" />
     <a href={`/videos/${file}.mp4`}>Download the film</a>
   </video>
-  <p class="pfilm__note">{title} · {length} · Delta Studio, a division of Obsidian Delta.{note && ` ${note}`}</p>
+  <p class="pfilm__note">{title} · {length} · Delta Studio, courtesy of I Found My Second Sasquatch Studios.{note && ` ${note}`}</p>
   {words.length > 0 && (
     <details class="pfilm__words" id={`${id}-words`}>
       <summary>What the film says</summary>
