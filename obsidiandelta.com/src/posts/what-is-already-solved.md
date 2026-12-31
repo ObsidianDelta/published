@@ -56,7 +56,7 @@ Pick one piece and open it this week: the library to see the output, the reposit
 
 This is the first of five parts on building on open infrastructure. Next, [A tutoring practice with a kit for every hard topic](https://www.obsidiandelta.com/blog/a-tutoring-practice-with-a-kit-for-every-hard-topic/) takes one piece, the kit, and shows what a tutor sells when the preparing is done. The experiments behind the stack are written up in [fourteen small experiments](https://daxfoundation.org/writing/fourteen-small-experiments/), the ground it stands on in [what a declared constraint is](https://daxfoundation.org/writing/what-a-declared-constraint-is/), and [the library](https://daxfoundation.org/metadax/showcases/) holds what they produced.
 
-What do you know that no recipe does? [Message Jason on LinkedIn](https://www.linkedin.com/in/jasonjeyanandan) with your answer.
+What do you know that no recipe does? Write to us at [info@obsidiandelta.com](mailto:info@obsidiandelta.com) with your answer. A human being reads it.
 
 ## Sources
 

@@ -50,7 +50,7 @@ Here is a partner we have sketched and not run. A volunteer teachers' collective
 
 The intake is on this site. Click the logo at the bottom right of any page and the [widget](https://www.obsidiandelta.com/) offers to "Record a message" or "Type a message"; it is the desk's front door. The desk runs as its own deployment, apart from the formaddie product, with the checks that keep one initiative's documents from another's switched on.
 
-Skippy is the one automated responder today. Letting a partner plug in their own AI is designed, not built. There is no self-serve sign-up: a partner is added by hand, which is why the door ends in a message to Jason. We make no claim about scale; the desk has so far carried our own work.
+Skippy is the one automated responder today. Letting a partner plug in their own AI is designed, not built. There is no self-serve sign-up: a partner is added by hand, which is why the door ends in a message to us. We make no claim about scale; the desk has so far carried our own work.
 
 Contributors have a plainer entry. The repository's [contributing guide](https://github.com/daxfoundation/metadax/blob/main/CONTRIBUTING.md) says: "You do not need an account on anything but GitHub, and most contributions never touch code." It lists four ways in, from sharing a sample to fixing a prompt or the checker, and holds AI-assisted work to the test the desk applies: "AI output you have not read and tried is not ready to submit."
 
@@ -60,7 +60,7 @@ The hackathon is [planned, with no date set yet](https://www.obsidiandelta.com/o
 
 Write your initiative in five lines. Who asks. What they ask for, in their own words. Who does the work. Who checks it before it leaves. What must stay inside. If you cannot write the fourth or the fifth, you have found the gap the desk closes. You bring the expertise; the desk, the open recipe and Skippy's building are already there.
 
-Then send the five lines. [Message Jason on LinkedIn](https://www.linkedin.com/in/jasonjeyanandan), say which of the three doors you mean, and say so if you want to hear when the hackathon has a date.
+Then send the five lines. Write to us at [info@obsidiandelta.com](mailto:info@obsidiandelta.com), where a human being reads it. Say which of the three doors you mean, and say so if you want to hear when the hackathon has a date.
 
 This closes the Opportunities series. [The first week on the job, from one page](https://www.obsidiandelta.com/blog/the-first-week-on-the-job-from-one-page/) showed the simplest request a desk takes, one page in and a five-day course out. [What is already solved](https://www.obsidiandelta.com/blog/what-is-already-solved/) listed the free pieces, this desk among them. Past the series, the Foundation's [Run it with us](https://daxfoundation.org/writing/run-it-with-us/) says what a second run of the Constraint Protocol needs from a named outside party. Obsidian Delta has committed to run what it operates under a declared constraint, but the protocol's [README](https://github.com/daxfoundation/constraint-protocol) calls these "commitments, not a description of current practice", so we do not say the desk runs on it today. On formaddie, [the recipe is the story](https://formaddie.com/blog/the-recipe-is-the-story/) keeps the same rule at the scale of one family: the chapter "belongs to the person who tells it", and whoever set up the account "cannot read a word of it unless the narrator chooses to share".
 

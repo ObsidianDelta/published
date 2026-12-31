@@ -75,7 +75,7 @@ Out of that run, a few things survived and became the actual work. None of them 
 
 **Delta Signal** is a sound engine: it writes sound in code, hides a short message inside it, and reads it back. It has [also been donated to the Foundation](/#opening-up), with its revenue meant to support the Foundation's work. It is offline for now. *(Updated 27 December 2026: Delta Signal was not donated after all. It stays with Obsidian Delta, and the Foundation gets it as a white-label product, as the update at the top says.)*
 
-**The Constraint Protocol** is the accountability layer — a formal way for two parties to declare what they are bound by, sign what they do, and keep an append-only record with the judge and the witness held apart. It is published as a [public working draft](https://daxfoundation.org/constraint-protocol/), with the [specification open](https://github.com/daxfoundation/constraint-protocol) for anyone to read. We will not overstate what it has done: the Constraint Protocol has run in full once, on 4 May 2026, across three instances on separate machines, all of them Jason's. No second organisation took part.
+**The Constraint Protocol** is the accountability layer — a formal way for two parties to declare what they are bound by, sign what they do, and keep an append-only record with the judge and the witness held apart. It is published as a [public working draft](https://daxfoundation.org/constraint-protocol/), with the [specification open](https://github.com/daxfoundation/constraint-protocol) for anyone to read. We will not overstate what it has done: the Constraint Protocol has run in full once, on 4 May 2026, across three instances on separate machines, all of them ours. No second organisation took part.
 
 **Re UI** is the interface layer that sits over this work — the part a person actually touches. It is the newest and the least finished.
 
@@ -95,7 +95,7 @@ We would rather you notice the gaps than have us paper over them.
 
 - **The Foundation's paperwork is in transit.** It filed articles on 4 November 2026 and the certificate is on its way. Until it lands, we are not reaching for the words people usually attach to a thing like this, because it is not yet those words. *(Updated 27 December 2026: the Foundation is incorporated now.)*
 - **Most of the intellectual property has not been transferred.** Meta DAX and Delta Signal are donated. Everything else is in the process of being donated. "In the process" is doing real work in that sentence.
-- **The Constraint Protocol has run in full exactly once.** Three instances, three machines, all Jason's. No outside party has yet taken part, and we will say so until one does.
+- **The Constraint Protocol has run in full exactly once.** Three instances, three machines, all ours. No outside party has yet taken part, and we will say so until one does.
 - **We do not name who builds the cognition underneath.** The public line is that it is provided by Obsidian Delta, and that is the whole line.
 - **The old products are receipts, not claims.** Delta Suite 1.0 and 2.0 are real and dated; the figures on them are the ones that were published at the time, and we have not re-measured them for this piece.
 - **Nothing here depends on believing us.** The published history, the protocol spec, the learning platform, and the Foundation's own site are all open. If a claim in this post is not backed by one of those, treat it as a claim and nothing more.

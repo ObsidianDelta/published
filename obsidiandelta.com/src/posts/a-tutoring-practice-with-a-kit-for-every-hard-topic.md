@@ -63,7 +63,7 @@ What the kit cannot do is the part you keep. Its tutor's page says it cannot rea
 
 This is part two of five on building on open infrastructure. Part one, [What is already solved](https://www.obsidiandelta.com/blog/what-is-already-solved/), lists the free pieces under all of this; part three, [French editions: a business in a gap](https://www.obsidiandelta.com/blog/french-editions-a-business-in-a-gap/), takes the Edition idea into a second language. The same seat, read from a parent's table, is in the Foundation's piece, [If you are the tutor in the group](https://daxfoundation.org/writing/if-you-are-the-tutor-in-the-group/).
 
-What would you do with the two hours a week you no longer spend preparing? [Message Jason on LinkedIn](https://www.linkedin.com/in/jasonjeyanandan) with your answer.
+What would you do with the two hours a week you no longer spend preparing? Write to us at [info@obsidiandelta.com](mailto:info@obsidiandelta.com) with your answer. A human being reads it.
 
 ## Sources
 

@@ -57,9 +57,9 @@ When the concierge does open, it opens in Canada and the United States first.
 
 We are finding out how far one system for the web, the telephone and AI agents can go, and Certified partners find out with us. You use it and push it. You hear what we learn, from us and from the other partners' tests. What you run into goes on the list of what we improve.
 
-It is a service, not an investment. The C$990 buys no share in the company, and I promise no income from it.
+It is a service, not an investment. The C$990 buys no share in the company, and we promise no income from it.
 
-**The first ten also work with me directly** for their first 90 days. We start with an hour on your market and your first client. You build that client's website, and I go through it with you before it goes live. When you're stuck, you ask me. I can't do that for a hundred people, so it stops at ten. The research stays open until all 50 places are taken.
+**The first ten also get an hour with me**, on your market and your first client. You build that client's website, and we go through it with you before it goes live. For your first 90 days, when you're stuck, you ask us and a human being answers. We can't do that for a hundred people, so it stops at ten. The research stays open until all 50 places are taken.
 
 **You can get your money back.** Write to [info@obsidiandelta.com](mailto:info@obsidiandelta.com) within 30 days of paying and you get the full amount back. There is one exception: once you have had your hour with me, the payment is not refunded.
 
@@ -67,12 +67,12 @@ It is a service, not an investment. The C$990 buys no share in the company, and 
 
 Leads and a Certified listing in the directory come with it once those open. They aren't open today.
 
-Pick the level you want on the form. Before you pay anything, we'll talk, and I'll tell you which parts are ready and which aren't. If the free level is enough for you, stay on it. It doesn't turn into a paid one by itself.
+Pick the level you want on the form. Before you pay anything, we'll talk, and we'll tell you which parts are ready and which aren't. If the free level is enough for you, stay on it. It doesn't turn into a paid one by itself.
 
 ## What happens after you register
 
 1. You fill in the form. An email tells you what comes next.
-2. I read it. When I say yes, a second email gives you the steps.
+2. A human being reads it. When we say yes, a second email gives you the steps.
 3. You connect Delta Nexus, once, in your web browser. It asks for a code we send to your email.
 4. You open a new chat and say *abracadabra*. Yes, really.
 

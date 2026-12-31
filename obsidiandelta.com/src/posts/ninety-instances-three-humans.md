@@ -54,4 +54,4 @@ The idea that a large organisation can run on three people rests on one design d
 
 A department is meant to be a folder of such profiles. What an instance may touch is decided at the moment of the call, from the kind of instance it is, who is asking and which lane they came in on, never baked into the instance itself. That is why adding instances adds no new rules.
 
-The rule in this piece is what keeps a department on the far side of the unit a person forms with their companion. Which call into your business would you want traced first, and at what point should a machine be unable to go further without a person? [Message Jason on LinkedIn](https://www.linkedin.com/in/jasonjeyanandan) with your answer.
+The rule in this piece is what keeps a department on the far side of the unit a person forms with their companion. Which call into your business would you want traced first, and at what point should a machine be unable to go further without a person? Write to us at [info@obsidiandelta.com](mailto:info@obsidiandelta.com) with your answer. A human being reads it.

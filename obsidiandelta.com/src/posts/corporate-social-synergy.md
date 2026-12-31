@@ -74,7 +74,7 @@ Which brings us to the thing that looks like a pivot and is not.
 
 Obsidian Delta is in the process of donating intellectual property to the [DAX Foundation](https://daxfoundation.org). That sentence is the fourth run at the 2004 idea, and it is the most literal one yet.
 
-> **Update, 26 December 2026.** The plan in that sentence has changed, and the original words stay here so the change can be seen. Meta DAX was donated and stays donated. Everything else Obsidian Delta builds, Delta Signal included, stays with the company, and the Foundation gets it as a white-label product, with Obsidian Delta as its cognition provider. Jason intends to put the code in escrow with a third party that has no tie to him, to be released if something happens to the company. The escrow is not set up yet.
+> **Update, 26 December 2026.** The plan in that sentence has changed, and the original words stay here so the change can be seen. Meta DAX was donated and stays donated. Everything else Obsidian Delta builds, Delta Signal included, stays with the company, and the Foundation gets it as a white-label product, with Obsidian Delta as its cognition provider. We intend to put the code in escrow with a third party that has no tie to us, to be released if something happens to the company. The escrow is not set up yet.
 >
 > The idea of this post survives the change. The party that makes a promise should not be the only one holding it, and an escrow holder is that neutral party again. Where the text below says "donating" or "the donation", read it with this note.
 
