@@ -9,7 +9,7 @@ import { films } from '../../data/studio-films.js';
 <Explain title="Films · DAX Foundation" description="Short films by MetaDAX Studios: what the DAX Foundation is for, what we’re researching, and what we’ve made so far.">
   <section class="films" aria-labelledby="films-h">
     <h1 id="films-h">Watch it instead</h1>
-    <p class="lede">Short films, about two minutes each. They say what this site says, so you don&rsquo;t have to read it.</p>
+    <p class="lede">Short films, about two minutes each, and a longer one to start with. They say what this site says, so you don&rsquo;t have to read it.</p>
     <ol>
       {films.map((f, i) => (
         <li id={f.slug}>
@@ -24,7 +24,7 @@ import { films } from '../../data/studio-films.js';
         </li>
       ))}
     </ol>
-    <p class="made">Made by MetaDAX Studios. No camera and no actors: every picture is points of light, drawn by code. The voice is made by a computer. Nobody is drawn to look like a real person. Two of the films are tributes to real people, Geoffrey Hinton and Arnold Schwarzenegger. They are only named, and they had no part in making them.</p>
+    <p class="made">Made by MetaDAX Studios. No camera and no actors: every picture is points of light, drawn by code. The voice is made by a computer. Nobody is drawn to look like a real person. The first one is partly in colour, where it goes inside Obsidian Delta. Two of the films are tributes to real people, Geoffrey Hinton and Arnold Schwarzenegger. They are only named, and they had no part in making them.</p>
   </section>
   <FilmPlayer />
 </Explain>

@@ -4,6 +4,8 @@
 // straight to the gift, which is unchanged at /gift/ and is a button here. Since 2026-12-27 the first
 // button is a film, and two of the ideas have one beside them, for people who would rather watch
 // than read (Jason: "so people don't have to read anymore so much").
+// Since 2026-12-31 the first film is "Who answers for it?", with a short intro (Jason: it "goes on the first
+// page", "my focus first and foremost right now"); the film about the mark moved down to the mark.
 //
 // One canvas of light sits behind the page (src/lib/light/). It opens on a black hole with a
 // dot kept at its centre and a delta opening from it, and the same light then becomes each
@@ -33,7 +35,7 @@ const chairs = [
 const title = 'DAX Foundation';
 const line = 'DAX: preservation and expansion of life, humanity, and consciousness.';
 const says = 'We research how people learn, feel and remember. What we make is free, and we share it in the open.';
-const [whole, words, outs] = ['the-ring-the-dot-and-the-delta', 'before-words', 'its-just-outs'].map(film);
+const [who, whole, words, outs] = ['who-answers-for-it', 'the-ring-the-dot-and-the-delta', 'before-words', 'its-just-outs'].map(film);
 const card = 'https://daxfoundation.org/figures/front/card.jpg';
 ---
 <!doctype html>
@@ -85,8 +87,15 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
     <div class="say">
       <h1 id="dax">{line}</h1>
       <p class="lead">{says}</p>
+      <div class="focus">
+        <a class="still" href={`/films/#${who.slug}`} data-film={who.slug} tabindex="-1" aria-hidden="true"><img src={`/figures/films/${who.slug}.jpg`} width="1280" height="720" alt="" /></a>
+        <div>
+          <h2>Our focus right now, first and foremost: accountability and responsibility.</h2>
+          <p>When AI acts for somebody, who answers for it? The Constraint Protocol is how we mean to answer that.</p>
+          <p class="go"><a class="btn full play" href={`/films/#${who.slug}`} data-film={who.slug} aria-label={`Watch the film: ${who.title} ${who.length}`}>Watch the film<span>{who.length}</span></a></p>
+        </div>
+      </div>
       <p class="go">
-        <a class="btn full play" href={`/films/#${whole.slug}`} data-film={whole.slug}>Watch the film<span>{whole.length}</span></a>
         <a class="btn" href="/gift/#app">Hear what love sounds like</a>
         <a class="btn" href="/metadax/">Learn any subject, free</a>
       </p>
@@ -100,7 +109,7 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
     <p class="step"><span>The ring is the ground we all stand on.</span></p>
     <p class="step"><span>The dot is a life. We keep it whole. <b>That is preservation.</b></span></p>
     <p class="step"><span>The delta is everything that life can grow into. <b>That is expansion.</b></span></p>
-    <p class="step"><span>From the side they look like three things. Turn, and they are one.</span></p>
+    <p class="step"><span>From the side they look like three things. Turn, and they are one. <a class="btn play" href={`/films/#${whole.slug}`} data-film={whole.slug}>Watch the film<span>{whole.length}</span></a></span></p>
   </section>
 
   <section class="panel" data-light="sound" aria-labelledby="sound">
@@ -188,7 +197,7 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
   import { start } from '../lib/light/front.js';
   const root = document.documentElement;
   const sections = [...document.querySelectorAll<HTMLElement>('[data-light]')].map((el) => ({ el, kind: el.dataset.light }));
-  const light = start(document.getElementById('light') as HTMLCanvasElement, { sections, texts: [...document.querySelectorAll<HTMLElement>('.hero .say, .step span, .panel .say')], button: document.getElementById('hold'), data: '/figures/front/light.bin' });
+  const light = start(document.getElementById('light') as HTMLCanvasElement, { sections, texts: [...document.querySelectorAll<HTMLElement>('.hero .say, .step > span, .panel .say')], button: document.getElementById('hold'), data: '/figures/front/light.bin' });
   if (light) root.classList.add('lit');
   // "Moment" links in checks and stills: /?t=30 holds the picture at second 30.
   const t = new URLSearchParams(location.search).get('t');
@@ -251,13 +260,30 @@ const card = 'https://daxfoundation.org/figures/front/card.jpg';
   .play::before { content: ""; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
   .play span { font-weight: 400; opacity: .7; }
 
+  /* What comes first right now: the film, and a few words beside it. */
+  .hero .focus { display: grid; gap: 20px 28px; align-items: center; margin-top: 1.5rem; padding: 18px 20px; border: 1px solid rgb(255 255 255 / .3); border-radius: 14px; background: rgb(0 0 0 / .72); text-align: left; }
+  .focus h2 { margin: 0; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.8rem); line-height: 1.18; }
+  .focus p { margin: .5rem 0 0; }
+  .hero .focus .go { justify-content: flex-start; padding-top: .35rem; }
+  .still { display: none; }
+  .still img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  @media (min-width: 48rem) { .hero .focus { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .still { display: block; } }
+  .focus p, .lead { text-wrap: pretty; }
+  /* On a phone the words sit on the bright ring: more dark around the letters, and on a short one the button comes first. */
+  @media (max-width: 47.99rem) {
+    .hero h1, .hero .lead { text-shadow: 0 0 3px #000, 0 0 8px #000, 0 0 16px #000, 0 0 28px #000; }
+    .hero .lead { color: #fff; }
+  }
+  @media (max-width: 47.99rem) and (max-height: 700px) { .hero .lead { display: none; } }
+  .step .btn { display: flex; width: fit-content; margin-inline: auto; font-size: 1.0625rem; letter-spacing: 0; line-height: 1.5; margin-top: 1.1rem; }
+
   .fall { height: 170svh; }
   @media (prefers-reduced-motion: reduce) { .fall { height: 60svh; } }
 
   /* Four lines, one screen each, over the mark coming together. */
   .mark { padding-bottom: 30svh; }
   .step { margin: 0; min-height: 105svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 clamp(20px, 4vw, 56px) 16svh; box-sizing: border-box; text-align: center; }
-  .step span { max-width: 24em; font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.35rem); line-height: 1.25; font-weight: 300; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 0 18px #000, 0 0 4px #000; }
+  .step > span { max-width: 24em; font-size: clamp(1.4rem, 1.1rem + 1.6vw, 2.35rem); line-height: 1.25; font-weight: 300; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 0 18px #000, 0 0 4px #000; }
   .step b { font-weight: 600; display: block; }
 
   .learn .say { max-width: min(40rem, 100%); }

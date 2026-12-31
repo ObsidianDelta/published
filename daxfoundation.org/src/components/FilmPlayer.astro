@@ -1,6 +1,6 @@
 ---
 // The film player: one full screen dialog per page. Any link with data-film="<slug>" opens it; without
-// JavaScript the link goes to /films/. A phone held upright gets the tall film.
+// JavaScript the link goes to /films/. A phone held upright gets the tall film, if there is one.
 import { films } from '../data/studio-films.js';
 ---
 <dialog class="film" id="film" aria-labelledby="film-name">
@@ -11,7 +11,7 @@ import { films } from '../data/studio-films.js';
     <button type="button" id="film-close">Close</button>
   </div>
 </dialog>
-<script type="application/json" id="film-list" is:inline set:html={JSON.stringify(films.map(({ slug, title, next }) => ({ slug, title, next }))).replace(/</g, '\\u003c')} />
+<script type="application/json" id="film-list" is:inline set:html={JSON.stringify(films.map(({ slug, title, next, wide }) => ({ slug, title, next, wide }))).replace(/</g, '\\u003c')} />
 <script>
   // Set up once: the guided pages swap their body on navigation, so everything is looked up on use.
   const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -26,10 +26,10 @@ import { films } from '../data/studio-films.js';
       if (stop && !on) { b.click(); held = true; } else if (!stop && held) { if (on) b.click(); held = false; }
     };
     const open = (slug: string) => {
-      const list = JSON.parse(el('film-list').textContent || '[]') as { slug: string; title: string; next: [string, string] }[];
+      const list = JSON.parse(el('film-list').textContent || '[]') as { slug: string; title: string; next: [string, string]; wide?: boolean }[];
       const f = list.find((x) => x.slug === slug), d = el<HTMLDialogElement>('film'), v = el<HTMLVideoElement>('film-screen');
       if (!f || !d.showModal) return false;
-      const tall = matchMedia('(max-aspect-ratio: 3/4)').matches ? '-tall' : '';
+      const tall = !f.wide && matchMedia('(max-aspect-ratio: 3/4)').matches ? '-tall' : '';
       v.poster = `/figures/films/${slug}${tall}.jpg`;
       v.src = `/films/${slug}${tall}.mp4`;
       el('film-name').textContent = f.title;
