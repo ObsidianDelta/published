@@ -56,4 +56,4 @@ Every learner who reaches that misconception after Marisol, in any language, is 
 
 ## Try to break it
 
-This is written precisely enough to be argued with. If you can think of a move that would not travel, a technique offered when it should not be, or a learner it would lead, send the case to Jason on [LinkedIn](https://www.linkedin.com/in/jasonjeyanandan) or open it as an issue on [GitHub](https://github.com/daxfoundation/metadax/issues). All twelve experiments are here: https://github.com/daxfoundation/metadax/blob/main/docs/NEXT-EXPERIMENTS.md
+This is written precisely enough to be argued with. If you can think of a move that would not travel, a technique offered when it should not be, or a learner it would lead, send the case to us at [dax@daxfoundation.org](mailto:dax@daxfoundation.org) or open it as an issue on [GitHub](https://github.com/daxfoundation/metadax/issues). All twelve experiments are here: https://github.com/daxfoundation/metadax/blob/main/docs/NEXT-EXPERIMENTS.md

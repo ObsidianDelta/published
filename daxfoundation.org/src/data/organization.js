@@ -34,7 +34,6 @@ export const ORG = {
   image: SITE + '/og.png',
   description: 'DAX: preservation and expansion of life, humanity, and consciousness.',
   sameAs: [
-    'https://www.linkedin.com/in/jasonjeyanandan',
     'https://github.com/daxfoundation',
   ],
 };

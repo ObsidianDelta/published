@@ -145,8 +145,8 @@
           after: { en: "Then the factory did the rest: an outline, the lessons, the misconceptions, the game, the package, the checker, this page." }
         },
         scenario: {
-          h: { en: "Send me a scenario", ta: "எனக்கு ஒரு சூழ்நிலையை அனுப்புங்கள்" },
-          body: { en: "A dish — or any subject — a learner and a guide, in three lines, and I will build it in the open, the way this one was built. Reply wherever you found this, or open an issue at <a href=\"https://github.com/daxfoundation/metadax/issues\">github.com/daxfoundation/metadax/issues</a>. The first ten." },
+          h: { en: "Send us a scenario", ta: "எங்களுக்கு ஒரு சூழ்நிலையை அனுப்புங்கள்" },
+          body: { en: "A dish — or any subject — a learner and a guide, in three lines, and we will build it in the open, the way this one was built. Reply wherever you found this, or open an issue at <a href=\"https://github.com/daxfoundation/metadax/issues\">github.com/daxfoundation/metadax/issues</a>. The first ten." },
           extra: { en: "Or run the recipe yourself: the repository has the skill and the prompt; a paste-ready version for any chat is being finished." }
         }
       },
