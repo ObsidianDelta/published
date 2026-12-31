@@ -42,10 +42,10 @@ export default {
     "seconds": 121,
     "alt": "A dark street with a flower shop; the word abracadabra bursts and builds the shop's website, and the shop lights come on.",
     "words": [
-      "A partner knows a flower shop down the street that deserves a better website. The partner does not write code, and does not need to. They can even do it on their phone. Delta Nexus is our builder. It is one door: a link the partner adds to their AI assistant, once. They sign in with a code that we send to their email.",
+      "A partner knows a flower shop down the street that deserves a better website. The partner does not write code, and does not need to. They can even do it on their phone. Delta Nexus is everything we offer, behind one door: a link the partner adds to their AI assistant, once. They sign in with a code that we send to their email.",
       "Then they open a new chat and say the magic word, abracadabra. They tell it about the shop: what it sells, what it charges, and what it should look like. And there it is, a first website, made out of one message. Do they want a warmer colour, or a page with the prices? They just say so, and it changes as they talk. If they get stuck, they ask us from the same chat, and the answer comes back there.",
       "When the shop is happy, the partner puts the site live in their own hosting account. Making the website costs the partner nothing. It is theirs, and so is what the client pays them. What comes next is a concierge for the shop’s customers, and a personal liaison that remembers each one. That part is not open yet. It opens first in Canada and the United States.",
-      "For now the studio is open to partners we invite, and a person reads every registration. It starts with one shop, and then the next one along the street. This is Delta Nexus, from Obsidian Delta."
+      "For now Delta Nexus is open to partners we invite, and a person reads every registration. It starts with one shop, and then the next one along the street. This is Delta Nexus, from Obsidian Delta."
     ],
     "path": "/partners/"
   },
