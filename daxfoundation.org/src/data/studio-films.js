@@ -14,7 +14,6 @@ export const films = [
     "slug": "who-answers-for-it",
     "title": "Who answers for it?",
     "length": "7:32",
-    "wide": true,
     "blurb": "The Constraint Protocol, an introduction: accountability and responsibility first, and how we mean to use it ourselves first.",
     "alt": "A row of lights running into the distance, each one in a ring and linked to the one before it.",
     "next": [
